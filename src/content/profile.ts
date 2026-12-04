@@ -1,8 +1,11 @@
-// Company content from the "GSS profile 2026" deck (English original).
-// The Mongolian translation comes from the senior sales manager; until then the
-// Mongolian pages show this English text with a staging-only note.
+// Company content from the "GSS profile 2026" deck. English is the original; the Mongolian
+// comes from the director's solution texts and the "Website_orchuulga" translation (Dec 2026).
+import type { Text } from "@/content/site";
 
 export type SolutionKey = "broadcast" | "audio" | "display" | "lighting" | "conference";
+
+/** The same list in both languages. */
+export type TextList = { mn: string[]; en: string[] };
 
 export const contact = {
   phones: [
@@ -14,155 +17,318 @@ export const contact = {
   address: "5th floor, UB Platinum building, Peace Avenue, Bayangol district, Ulaanbaatar 16052, Mongolia",
 };
 
-export const vision =
-  "We strive to promote healthy lifestyles, technological innovation, and cultural creativity while contributing to the sustainable development of society.";
+export const vision: Text = {
+  mn: "Эрүүл амьдралын хэв маяг, технологийн шинэчлэл, соёлын бүтээлч үйлдвэрлэлийг цогцлоон, нийгмийн тогтвортой хөгжлийн төлөө манлайлагч байх алсын хараатай.",
+  en: "We strive to promote healthy lifestyles, technological innovation, and cultural creativity while contributing to the sustainable development of society.",
+};
 
-export const mission =
-  "Globalsmart Solution LLC specializes in supplying, installing, and integrating comprehensive solutions for television and broadcasting equipment, film and content production systems, professional audio and video systems, interpretation systems, and public address (PA) systems. We bring leading global brands and technologies to the Mongolian market, delivering high-quality audiovisual solutions, system integration, and installation services.";
+export const mission: TextList = {
+  mn: [
+    "Глобал Смарт Солюшн ХХК нь телевиз, өргөн нэвтрүүлэг, кино болон контент үйлдвэрлэлийн тоног төхөөрөмж, мэргэжлийн аудио, видео систем шийдэл, орчуулгын болон зарлан мэдээлэх (PA) системийн төлөвлөлт, нийлүүлэлт, суурилуулалт, системийн интеграцийн чиглэлээр мэргэшсэн компани юм.",
+    "Бид салбартаа тэргүүлэгч брэндүүдийн дэвшилтэт технологи, тоног төхөөрөмжийг Монголын зах зээлд нэвтрүүлж, хэрэглэгчдийн хэрэгцээ, шаардлагад нийцсэн шийдэл, системийн цогц интеграци, мэргэжлийн суурилуулалт болон засвар үйлчилгээний үйлчилгээг хүргэдэг.",
+  ],
+  en: [
+    "Globalsmart Solution LLC specializes in supplying, installing, and integrating comprehensive solutions for television and broadcasting equipment, film and content production systems, professional audio and video systems, interpretation systems, and public address (PA) systems. We bring leading global brands and technologies to the Mongolian market, delivering high-quality audiovisual solutions, system integration, and installation services.",
+  ],
+};
 
-export const activities = [
-  "Television and broadcasting equipment and solutions",
-  "Film and content production equipment and solutions",
-  "Professional audio equipment and solutions",
-  "Video equipment and solutions",
-  "Interpretation and multilingual conference systems",
-  "Public address (PA) systems",
-];
+export const activities: TextList = {
+  mn: [
+    "Телевиз, өргөн нэвтрүүлгийн тоног төхөөрөмж ба шийдэл",
+    "Кино, контент бүтээлийн тоног төхөөрөмж ба шийдэл",
+    "Мэргэжлийн аудио тоног төхөөрөмж ба шийдэл",
+    "Видео тоног төхөөрөмж ба шийдэл",
+    "Орчуулгын болон олон хэлний хурлын систем",
+    "Зарлан мэдээлэх (PA) систем",
+  ],
+  en: [
+    "Television and broadcasting equipment and solutions",
+    "Film and content production equipment and solutions",
+    "Professional audio equipment and solutions",
+    "Video equipment and solutions",
+    "Interpretation and multilingual conference systems",
+    "Public address (PA) systems",
+  ],
+};
 
-export const approach = [
+export const approachLead: Text = {
+  mn: "Төслийн анхны санаанаас эхлэн бүрэн хэрэгжүүлж, ашиглалтад хүлээлгэн өгөх хүртэлх үйл явц.",
+  en: "How we deliver successful projects from concept to completion.",
+};
+
+export const approach: { title: Text; body: Text }[] = [
   {
-    title: "Understanding our clients",
-    body: "Understanding our clients' objectives and challenges is the foundation of every successful project. We identify requirements clearly to deliver solutions that meet operational and business needs.",
+    title: { mn: "Харилцагчаа ойлгох", en: "Understanding our clients" },
+    body: {
+      mn: "Үр дүнтэй шийдлийн суурь нь үйлчлүүлэгчийн зорилго, хэрэгцээ, тулгамдаж буй асуудлыг зөв тодорхойлохоос эхэлдэг. Бид харилцагчийн шаардлагыг нарийвчлан судалж, байгууллагын үйл ажиллагаа болон бизнесийн зорилгод нийцсэн оновчтой шийдлийг боловсруулдаг.",
+      en: "Understanding our clients' objectives and challenges is the foundation of every successful project. We identify requirements clearly to deliver solutions that meet operational and business needs.",
+    },
   },
   {
-    title: "Design & engineering",
-    body: "Using professional audio, video and lighting simulation tools, we design reliable, efficient and tailored solutions that ensure optimal system performance.",
+    title: { mn: "Зураг төсөл, шийдэл", en: "Design & engineering" },
+    body: {
+      mn: "Төслийн техникийн шаардлага, орчны нөхцөл, хэрэглээний онцлогт үндэслэн мэргэжлийн программ хангамжийн тусламжтайгаар системийн нарийвчилсан загварчлал, төлөвлөлтийг гүйцэтгэнэ.",
+      en: "Using professional audio, video and lighting simulation tools, we design reliable, efficient and tailored solutions that ensure optimal system performance.",
+    },
   },
   {
-    title: "Installation & commissioning",
-    body: "Our team ensures proper installation, integration and testing of all systems, delivering stable operation and minimising risks throughout production and daily use.",
+    title: { mn: "Суурилуулалт, тохируулга", en: "Installation & commissioning" },
+    body: {
+      mn: "Бид тоног төхөөрөмж, системийн суурилуулалт, холболт, тохируулга болон туршилтыг техникийн стандартын дагуу гүйцэтгэнэ. Ингэснээр системийн найдвартай, тогтвортой ажиллагааг хангаж, үйлдвэрлэлийн үйл явц болон өдөр тутмын ашиглалтын явцад үүсэх эрсдэлийг бууруулна.",
+      en: "Our team ensures proper installation, integration and testing of all systems, delivering stable operation and minimising risks throughout production and daily use.",
+    },
   },
   {
-    title: "After-sales support",
-    body: "We provide ongoing technical support and maintenance to maximise system performance and protect our clients' investment, building long-term partnerships based on trust and reliability.",
+    title: { mn: "Борлуулалтын дараах үйлчилгээ", en: "After-sales support" },
+    body: {
+      mn: "Бид системийн найдвартай, тогтвортой ажиллагааг хангах зорилгоор техникийн дэмжлэг, засвар үйлчилгээг үзүүлдэг. Ингэснээр тоног төхөөрөмжийн ашиглалтын хугацааг уртасгаж, харилцагчийн хөрөнгө оруулалтын үнэ цэнийг хадгалах, урт хугацааны найдвартай хамтын ажиллагааг бүрдүүлэх нөхцөл бий болдог.",
+      en: "We provide ongoing technical support and maintenance to maximise system performance and protect our clients' investment, building long-term partnerships based on trust and reliability.",
+    },
   },
 ];
 
 export type Milestone = {
   year: string;
-  title: string;
-  items: string[];
+  title: Text;
+  items: Text[];
   /** "group" = Global Telecom / Global Negdel before GSS; "gss" = GSS from 2015 */
   era: "group" | "gss";
 };
 
-/** Company history, one card per year (from the profile deck). */
+/**
+ * Company history, one card per year (from the profile deck).
+ * Mongolian for 2024 and 2025 is from the translation doc; the other years were translated
+ * by the developer and still need the senior sales manager's check.
+ */
 export const history: Milestone[] = [
-  { year: "1991", era: "group", title: "The beginning", items: ["One of the first IT companies established in Mongolia."] },
+  {
+    year: "1991",
+    era: "group",
+    title: { mn: "Эхлэл", en: "The beginning" },
+    items: [{ mn: "Монголын анхны IT компаниудын нэг болж байгуулагдсан.", en: "One of the first IT companies established in Mongolia." }],
+  },
   {
     year: "1993",
     era: "group",
-    title: "First PBX",
+    title: { mn: "Анхны PBX", en: "First PBX" },
     items: [
-      "Imported the first PBX from Panasonic.",
-      "Intercom system station: designed and manufactured the first PBX in Mongolia, installed in 21 aimags and 3 cities.",
+      { mn: "Panasonic-ийн анхны PBX станцыг импортолсон.", en: "Imported the first PBX from Panasonic." },
+      {
+        mn: "Интерком системийн станц: Монголд анхны PBX-ийг зохион бүтээж үйлдвэрлэн, 21 аймаг, 3 хотод суурилуулсан.",
+        en: "Intercom system station: designed and manufactured the first PBX in Mongolia, installed in 21 aimags and 3 cities.",
+      },
     ],
   },
-  { year: "2001", era: "group", title: "Panasonic", items: ["Established to distribute Panasonic consumer products to the Mongolian market."] },
-  { year: "2007", era: "group", title: "Service center", items: ["Established and opened the first Panasonic service center in Mongolia."] },
-  { year: "2008", era: "group", title: "Home appliances", items: ["Started to distribute home appliances officially."] },
+  {
+    year: "2001",
+    era: "group",
+    title: { mn: "Panasonic", en: "Panasonic" },
+    items: [
+      {
+        mn: "Panasonic-ийн хэрэглээний бүтээгдэхүүнийг Монголын зах зээлд нийлүүлэх зорилгоор байгуулагдсан.",
+        en: "Established to distribute Panasonic consumer products to the Mongolian market.",
+      },
+    ],
+  },
+  {
+    year: "2007",
+    era: "group",
+    title: { mn: "Үйлчилгээний төв", en: "Service center" },
+    items: [{ mn: "Монголд анхны Panasonic-ийн үйлчилгээний төвийг байгуулж нээсэн.", en: "Established and opened the first Panasonic service center in Mongolia." }],
+  },
+  {
+    year: "2008",
+    era: "group",
+    title: { mn: "Гэр ахуйн бараа", en: "Home appliances" },
+    items: [{ mn: "Гэр ахуйн цахилгаан барааг албан ёсоор нийлүүлж эхэлсэн.", en: "Started to distribute home appliances officially." }],
+  },
   {
     year: "2012–2013",
     era: "group",
-    title: "TV & broadcasting business",
+    title: { mn: "Телевиз, өргөн нэвтрүүлгийн бизнес", en: "TV & broadcasting business" },
     items: [
-      "Started the broadcast and professional audio-video business.",
-      "Transformed the MNB studio and TV master control system into HD.",
+      { mn: "Өргөн нэвтрүүлэг, мэргэжлийн аудио, видеоны бизнесийг эхлүүлсэн.", en: "Started the broadcast and professional audio-video business." },
+      { mn: "МҮОНРТ-ийн студи болон мастер контролын системийг HD болгон шинэчилсэн.", en: "Transformed the MNB studio and TV master control system into HD." },
     ],
   },
-  { year: "2014", era: "group", title: "MNB OB van", items: ["Solution, integration and installation of Mongolia's first fibre-optic camera OB van."] },
+  {
+    year: "2014",
+    era: "group",
+    title: { mn: "МҮОНРТ-ийн явуулын станц", en: "MNB OB van" },
+    items: [
+      {
+        mn: "Монголын анхны оптик кабелийн камертай явуулын станцын (OB van) шийдэл, интеграц, суурилуулалт.",
+        en: "Solution, integration and installation of Mongolia's first fibre-optic camera OB van.",
+      },
+    ],
+  },
   {
     year: "2015",
     era: "gss",
-    title: "GSS is founded",
+    title: { mn: "GSS байгуулагдав", en: "GSS is founded" },
     items: [
-      "Global Telecom LLC established GSS to broaden its business scope.",
-      "Nomads of the Steppes — The Silk Road: sponsored the Chinese–Mongolian exhibition for the 10th anniversary of archaeological research with Panasonic visual products.",
+      { mn: "Глобал Телеком ХХК үйл ажиллагааныхаа цар хүрээг тэлэх зорилгоор GSS-ийг байгуулсан.", en: "Global Telecom LLC established GSS to broaden its business scope." },
+      {
+        mn: "«Талын нүүдэлчид — Торгоны зам»: археологийн судалгааны 10 жилийн ойд зориулсан Хятад–Монголын хамтарсан үзэсгэлэнг Panasonic-ийн дүрс дүрслэлийн бүтээгдэхүүнээр ивээн тэтгэсэн.",
+        en: "Nomads of the Steppes — The Silk Road: sponsored the Chinese–Mongolian exhibition for the 10th anniversary of archaeological research with Panasonic visual products.",
+      },
     ],
   },
   {
     year: "2015–2016",
     era: "gss",
-    title: "Content production",
-    items: ["Entered the content production business as an official distributor of ARRI, the leading brand of motion picture cameras and lighting."],
+    title: { mn: "Контент үйлдвэрлэл", en: "Content production" },
+    items: [
+      {
+        mn: "Кино камер, гэрэлтүүлгийн тэргүүлэгч брэнд ARRI-ийн албан ёсны дистрибьютер болж, контент үйлдвэрлэлийн салбарт орсон.",
+        en: "Entered the content production business as an official distributor of ARRI, the leading brand of motion picture cameras and lighting.",
+      },
+    ],
   },
   {
     year: "2018",
     era: "gss",
-    title: "MNB World & Sennheiser",
+    title: { mn: "MNB World ба Sennheiser", en: "MNB World & Sennheiser" },
     items: [
-      "Solution, integration and installation of the audio and video system for MNB's new studio.",
-      "Became the official exclusive distributor of Sennheiser.",
+      { mn: "МҮОНРТ-ийн шинэ студийн аудио, видео системийн шийдэл, интеграц, суурилуулалт.", en: "Solution, integration and installation of the audio and video system for MNB's new studio." },
+      { mn: "Sennheiser-ийн албан ёсны онцгой дистрибьютер болсон.", en: "Became the official exclusive distributor of Sennheiser." },
     ],
   },
-  { year: "2020", era: "gss", title: "Mackie", items: ["Became the official exclusive distributor of Mackie."] },
-  { year: "2021", era: "gss", title: "Global Negdel", items: ["Global Negdel was established, bringing together GT, GE, GSS and GTE."] },
-  { year: "2022", era: "gss", title: "Music Tribe & Universal Audio", items: ["Became an official authorised distributor of Music Tribe and Universal Audio, leading brands in the audio industry."] },
-  { year: "2024", era: "gss", title: "Consumer hearing", items: ["Became an official distributor of Sennheiser–Sonova Consumer Hearing."] },
-  { year: "2025", era: "gss", title: "10th anniversary", items: ["GSS celebrated its 10th anniversary."] },
+  {
+    year: "2020",
+    era: "gss",
+    title: { mn: "Mackie", en: "Mackie" },
+    items: [{ mn: "Mackie-ийн албан ёсны онцгой дистрибьютер болсон.", en: "Became the official exclusive distributor of Mackie." }],
+  },
+  {
+    year: "2021",
+    era: "gss",
+    title: { mn: "Глобал Нэгдэл", en: "Global Negdel" },
+    items: [{ mn: "GT, GE, GSS, GTE компаниудыг нэгтгэсэн Глобал Нэгдэл байгуулагдсан.", en: "Global Negdel was established, bringing together GT, GE, GSS and GTE." }],
+  },
+  {
+    year: "2022",
+    era: "gss",
+    title: { mn: "Music Tribe ба Universal Audio", en: "Music Tribe & Universal Audio" },
+    items: [
+      {
+        mn: "Аудио салбарын тэргүүлэгч брэнд Music Tribe болон Universal Audio-ийн албан ёсны эрх бүхий дистрибьютер болсон.",
+        en: "Became an official authorised distributor of Music Tribe and Universal Audio, leading brands in the audio industry.",
+      },
+    ],
+  },
+  {
+    year: "2024",
+    era: "gss",
+    title: { mn: "Consumer Hearing", en: "Consumer hearing" },
+    items: [{ mn: "Sennheiser–Sonova Consumer Hearing-ийн албан ёсны дистрибьютер болов.", en: "Became an official distributor of Sennheiser–Sonova Consumer Hearing." }],
+  },
+  {
+    year: "2025",
+    era: "gss",
+    title: { mn: "10 жилийн ой", en: "10th anniversary" },
+    items: [{ mn: "GSS 10 жилийн ойгоо тэмдэглэв.", en: "GSS celebrated its 10th anniversary." }],
+  },
 ];
 
-export type SolutionText = { title: string; paragraphs: string[]; includes?: string[]; brands: string[] };
+export type SolutionText = { title: Text; paragraphs: TextList; includes?: TextList; brands: string[] };
 
+/** Mongolian paragraphs: the director's solution texts (Dec 2026). English: the profile deck. */
 export const solutionText: Record<SolutionKey, SolutionText> = {
   broadcast: {
-    title: "Broadcast and film",
-    paragraphs: [
-      "As an authorised distributor of world-renowned manufacturers from Japan, Germany, the United States and other leading markets, we supply professional broadcast, film and studio equipment to the Mongolian market. Our expertise extends beyond product supply, offering end-to-end solutions that support every stage of content production and broadcasting.",
-      "We work closely with our clients to understand their operational requirements and objectives, enabling us to design and implement tailored systems that deliver optimal performance and reliability. Our services include system design, equipment integration, technical consultation, installation support and after-sales service.",
-      "With extensive experience collaborating with television broadcasters, production studios, film companies and media organisations across Mongolia, we have established ourselves as a trusted partner in delivering innovative and future-ready broadcast and film technology solutions.",
-    ],
+    title: { mn: "Өргөн нэвтрүүлэг ба кино", en: "Broadcast and film" },
+    paragraphs: {
+      mn: [
+        "Бид дэлхийн тэргүүлэгч үйлдвэрлэгчдийн албан ёсны дистрибьютерийн хувьд олон улсын стандартад нийцсэн, таны хэрэгцээнд тохирсон broadcast, кино үйлдвэрлэл болон студийн мэргэжлийн тоног төхөөрөмж, технологийг санал болгодог.",
+        "Телевиз, студи, кино үйлдвэрлэл болон медиа байгууллагуудад зориулан системийн зураг төсөл, тоног төхөөрөмжийн интеграц, техникийн зөвлөгөө, суурилуулалт болон борлуулалтын дараах үйлчилгээг цогцоор нь хүргэнэ.",
+        "Салбарын туршлага, мэргэшсэн инженерийн багийн ур чадварт тулгуурлан найдвартай, үр ашигтай, ирээдүйд өргөжих боломжтой мэргэжлийн шийдлүүдийг боловсруулж хэрэгжүүлдэг.",
+      ],
+      en: [
+        "As an authorised distributor of world-renowned manufacturers from Japan, Germany, the United States and other leading markets, we supply professional broadcast, film and studio equipment to the Mongolian market. Our expertise extends beyond product supply, offering end-to-end solutions that support every stage of content production and broadcasting.",
+        "We work closely with our clients to understand their operational requirements and objectives, enabling us to design and implement tailored systems that deliver optimal performance and reliability. Our services include system design, equipment integration, technical consultation, installation support and after-sales service.",
+        "With extensive experience collaborating with television broadcasters, production studios, film companies and media organisations across Mongolia, we have established ourselves as a trusted partner in delivering innovative and future-ready broadcast and film technology solutions.",
+      ],
+    },
     brands: ["ARRI", "Ross Video", "Panasonic", "Blackmagic Design", "Fujinon", "AJA", "Teradek"],
   },
   audio: {
-    title: "Professional audio",
-    paragraphs: [
-      "We deliver comprehensive professional audio solutions designed to meet the demanding requirements of live entertainment, broadcasting, content production and professional recording environments. Partnering with globally recognised manufacturers, including Sennheiser, we bring industry-leading technologies and world-class audio systems to the Mongolian market.",
-      "Our solutions support a wide range of applications, including live performance venues, concert stages, broadcast studios, film and video production, recording facilities, houses of worship, educational institutions and corporate media environments.",
-      "From intimate venues to large-scale productions, our solutions are engineered to deliver exceptional audio quality, reliability and operational efficiency. Backed by experienced engineers and industry expertise, we provide end-to-end consultation, system design, implementation and after-sales support to ensure the success of every project.",
-    ],
+    title: { mn: "Мэргэжлийн аудио шийдэл", en: "Professional audio" },
+    paragraphs: {
+      mn: [
+        "Бид таны хэрэгцээ, орчин, ашиглалтын онцлогт нийцсэн мэргэжлийн аудио шийдлийг дэлхийн тэргүүлэгч брэндүүдийн бүтээгдэхүүн, технологид тулгуурлан санал болгодог.",
+        "Спикер систем, бүх төрлийн микрофон, студийн тоног төхөөрөмжөөс эхлээд мэдээ, сурвалжлага болон контент бүтээгчдэд зориулсан мэргэжлийн тоног төхөөрөмж хүртэл өргөн хүрээний шийдлийг нийлүүлнэ.",
+        "Бид олон улсын стандартад нийцүүлэн системийг төлөвлөж, зөвлөгөө, зураг төсөл, суурилуулалт, баталгаат болон засвар үйлчилгээ үзүүлж, шийдэл бүрийн найдвартай ажиллагааг ханган ажилладаг.",
+      ],
+      en: [
+        "We deliver comprehensive professional audio solutions designed to meet the demanding requirements of live entertainment, broadcasting, content production and professional recording environments. Partnering with globally recognised manufacturers, including Sennheiser, we bring industry-leading technologies and world-class audio systems to the Mongolian market.",
+        "Our solutions support a wide range of applications, including live performance venues, concert stages, broadcast studios, film and video production, recording facilities, houses of worship, educational institutions and corporate media environments.",
+        "From intimate venues to large-scale productions, our solutions are engineered to deliver exceptional audio quality, reliability and operational efficiency. Backed by experienced engineers and industry expertise, we provide end-to-end consultation, system design, implementation and after-sales support to ensure the success of every project.",
+      ],
+    },
     brands: ["Sennheiser", "Neumann", "Turbosound", "Tannoy", "Midas", "Williams AV", "Lab.gruppen"],
   },
   display: {
-    title: "Indoor/outdoor LED, projection, video wall",
-    paragraphs: [
-      "We provide advanced visual display solutions that enable organisations to deliver impactful and immersive visual experiences. Our professional-grade technologies are engineered for reliability, performance and exceptional image quality across a wide range of applications.",
-      "Our solutions serve diverse sectors including broadcasting, live events, corporate environments, education, government institutions, retail, hospitality, command and control centres, and public venues.",
-    ],
+    title: { mn: "Дэлгэц, дүрс дүрслэлийн шийдэл", en: "Indoor/outdoor LED, projection, video wall" },
+    paragraphs: {
+      mn: [
+        "Бид байгууллагын хэрэгцээ, орчны онцлогт тохирсон дэлгэц, дүрс дүрслэлийн дэвшилтэт технологи, мэргэжлийн шийдлүүдийг санал болгодог.",
+        "Broadcast, эвент, корпоратив орчин, боловсрол, төрийн байгууллага, худалдаа үйлчилгээ болон удирдлага, хяналтын төвүүдэд зориулан LED дэлгэц, проекц, мэдээллийн дэлгэцийн системийн зураг төсөл, тоног төхөөрөмжийн интеграц, суурилуулалт болон техникийн үйлчилгээг цогцоор нь хүргэнэ.",
+        "Дүрсний өндөр чанар, найдвартай ажиллагаа, ашиглалтын үр ашигт тулгуурлан төрөл бүрийн орчинд тохирсон, өргөжүүлэх боломжтой мэргэжлийн шийдлүүдийг боловсруулж хэрэгжүүлдэг.",
+      ],
+      en: [
+        "We provide advanced visual display solutions that enable organisations to deliver impactful and immersive visual experiences. Our professional-grade technologies are engineered for reliability, performance and exceptional image quality across a wide range of applications.",
+        "Our solutions serve diverse sectors including broadcasting, live events, corporate environments, education, government institutions, retail, hospitality, command and control centres, and public venues.",
+      ],
+    },
     brands: ["Panasonic", "Dataton", "Absen", "ITC", "DDW"],
   },
   lighting: {
-    title: "Stage and studio lighting",
-    paragraphs: [
-      "We provide professional lighting solutions for live events, broadcast productions, film productions, television studios, theatres, performance venues and corporate environments.",
-      "From concert stages and theatrical productions to television studios and film sets, we provide complete turnkey lighting solutions that combine cutting-edge technology, operational reliability and creative flexibility.",
-    ],
+    title: { mn: "Мэргэжлийн гэрэлтүүлгийн шийдэл", en: "Stage and studio lighting" },
+    paragraphs: {
+      mn: [
+        "Бид тоглолт, тайзны урлаг, телевиз, кино үйлдвэрлэл болон студийн орчинд зориулсан мэргэжлийн гэрэлтүүлгийн тоног төхөөрөмж, технологийн шийдлүүдийг санал болгодог.",
+        "Концерт, театр, телевизийн студи, кино зураг авалт болон корпоратив арга хэмжээнд зориулан гэрэлтүүлгийн системийн зураг төсөл, тоног төхөөрөмжийн интеграц, суурилуулалт, тохируулга болон техникийн үйлчилгээг цогцоор нь хүргэнэ.",
+        "Гэрлийн чанар, уран бүтээлийн уян хатан байдал, найдвартай ажиллагааг хослуулсан, орчны онцлог болон мэргэжлийн шаардлагад нийцсэн цогц шийдлүүдийг боловсруулж хэрэгжүүлдэг.",
+      ],
+      en: [
+        "We provide professional lighting solutions for live events, broadcast productions, film productions, television studios, theatres, performance venues and corporate environments.",
+        "From concert stages and theatrical productions to television studios and film sets, we provide complete turnkey lighting solutions that combine cutting-edge technology, operational reliability and creative flexibility.",
+      ],
+    },
     brands: ["Claypaky", "Aputure", "ITC"],
   },
   conference: {
-    title: "Conference room and PA",
-    paragraphs: [
-      "We provide integrated conference room and public address (PA) solutions designed to enhance communication, collaboration and information delivery across corporate, government, educational, hospitality and public-sector environments.",
-      "Our solutions are tailored to the specific requirements of each project, ensuring exceptional speech intelligibility, seamless collaboration, intuitive operation and long-term reliability.",
-    ],
-    includes: [
-      "Conference and discussion systems",
-      "Video conferencing systems",
-      "PTZ and conference cameras",
-      "Public address (PA) and voice evacuation systems",
-      "Interpretation and language distribution systems",
-      "System design, integration, installation and technical support",
-    ],
+    title: { mn: "Хурлын танхимын шийдэл", en: "Conference room and PA" },
+    paragraphs: {
+      mn: [
+        "Бид байгууллагын уулзалт, хурал зөвлөгөөн болон олон нийтэд мэдээлэл хүргэх хэрэгцээнд зориулсан аудио, дүрс болон хурлын нэгдсэн системийн мэргэжлийн шийдлүүдийг санал болгодог.",
+        "Оффисын орчин, боловсрол, зочлох үйлчилгээ болон олон нийтийн барилга байгууламжид зориулан хурлын өрөө, дуу хоолой өсгөлт, зарлан мэдээлэх системийн зураг төсөл, тоног төхөөрөмжийн интеграц, суурилуулалт болон техникийн үйлчилгээг цогцоор нь хүргэнэ.",
+        "Дуу, дүрсний өндөр чанар, ойлгомжтой харилцаа холбоо, хялбар удирдлага болон найдвартай ажиллагааг хослуулсан, хэрэгцээ шаардлагад нийцсэн өргөжүүлэх боломжтой шийдлүүдийг боловсруулж хэрэгжүүлдэг.",
+      ],
+      en: [
+        "We provide integrated conference room and public address (PA) solutions designed to enhance communication, collaboration and information delivery across corporate, government, educational, hospitality and public-sector environments.",
+        "Our solutions are tailored to the specific requirements of each project, ensuring exceptional speech intelligibility, seamless collaboration, intuitive operation and long-term reliability.",
+      ],
+    },
+    // Mongolian list translated by the developer; to be checked.
+    includes: {
+      mn: [
+        "Хурал, хэлэлцүүлгийн систем",
+        "Видео хурлын систем",
+        "PTZ болон хурлын камер",
+        "Зарлан мэдээлэх (PA) болон яаралтай үед нүүлгэн шилжүүлэх дуут систем",
+        "Орчуулгын болон хэл түгээх систем",
+        "Системийн зураг төсөл, интеграц, суурилуулалт, техникийн дэмжлэг",
+      ],
+      en: [
+        "Conference and discussion systems",
+        "Video conferencing systems",
+        "PTZ and conference cameras",
+        "Public address (PA) and voice evacuation systems",
+        "Interpretation and language distribution systems",
+        "System design, integration, installation and technical support",
+      ],
+    },
     brands: ["Extron", "Taiden", "TOA", "ITC", "AVer"],
   },
 };
@@ -170,60 +336,58 @@ export const solutionText: Record<SolutionKey, SolutionText> = {
 /** Site page path → which profile solution text it shows. */
 export const solutionPages: Record<string, SolutionKey> = {
   "solutions/proav/broadcast-video-production": "broadcast",
-  "solutions/proav/live-audio": "audio",
-  "solutions/proav/audio-studio": "audio",
-  "solutions/proav/stage-studio-lighting": "lighting",
+  "solutions/proav/professional-audio": "audio",
+  "solutions/corporate/lighting": "lighting",
   "solutions/corporate/displays-led-projection": "display",
   "solutions/corporate/conference-rooms": "conference",
-  "solutions/corporate/pa-systems": "conference",
 };
 
-export const categoryLabel: Record<SolutionKey, string> = {
-  broadcast: "Broadcast & film",
-  audio: "Professional audio",
-  display: "LED & display",
-  lighting: "Lighting",
-  conference: "Conference & PA",
+export const categoryLabel: Record<SolutionKey, Text> = {
+  broadcast: { mn: "Өргөн нэвтрүүлэг, кино", en: "Broadcast & film" },
+  audio: { mn: "Мэргэжлийн аудио", en: "Professional audio" },
+  display: { mn: "LED, дэлгэц", en: "LED & display" },
+  lighting: { mn: "Гэрэлтүүлэг", en: "Lighting" },
+  conference: { mn: "Хурал, PA", en: "Conference & PA" },
 };
 
 export type Project = {
   id: number;
-  name: string;
-  customer?: string;
+  name: Text;
+  customer?: Text;
   year: number;
-  place: string;
+  place: Text;
   brands: string[];
   category: SolutionKey;
 };
 
-const UB = "Ulaanbaatar";
+const UB: Text = { mn: "Улаанбаатар", en: "Ulaanbaatar" };
 
 export const projects: Project[] = [
-  { id: 1, name: "Supply and installation of master control room equipment", customer: "Mongolian National Broadcaster", year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
-  { id: 2, name: "Supply and installation of newsroom equipment", customer: "Mongolian National Broadcaster", year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
-  { id: 3, name: "HD outside broadcasting van", customer: "Mongolian National Broadcaster", year: 2014, place: UB, brands: ["Panasonic"], category: "broadcast" },
-  { id: 4, name: "Supply and installation of master control room equipment", customer: "SBN TV", year: 2014, place: UB, brands: ["Ross Video"], category: "broadcast" },
-  { id: 5, name: "Supply and installation of professional displays", customer: "Education TV", year: 2015, place: UB, brands: ["Panasonic"], category: "display" },
-  { id: 6, name: "Supply of a professional broadcast camera system", customer: "Mongol HD TV", year: 2015, place: UB, brands: ["Panasonic"], category: "broadcast" },
-  { id: 7, name: "Supply and installation of a public address system", customer: "National University of Mongolia", year: 2016, place: UB, brands: ["Inter-M"], category: "conference" },
-  { id: 8, name: "Supply and installation of a public address system", customer: "New Airport", year: 2016, place: UB, brands: ["Inter-M"], category: "conference" },
-  { id: 9, name: "Supply and installation of a lighting system", customer: "Mongolian National Broadcaster", year: 2017, place: UB, brands: ["Canara Lighting"], category: "lighting" },
-  { id: 10, name: "Supply and installation of a video wall", customer: "Mongolian National University", year: 2020, place: UB, brands: ["DDW"], category: "display" },
-  { id: 11, name: "Supply and installation of LED", customer: "Government Palace", year: 2020, place: UB, brands: ["DDW"], category: "display" },
-  { id: 12, name: "Broadcast system solution", customer: "Central TV", year: 2021, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Clear-Com", "Sennheiser", "Canare", "Crestron"], category: "broadcast" },
-  { id: 13, name: "Broadcast camera and audio system", customer: "Central TV", year: 2022, place: UB, brands: ["Panasonic", "Turbosound", "Sound Devices", "Sennheiser"], category: "broadcast" },
-  { id: 14, name: "Studio camera system", customer: "Bloomberg TV Mongolia", year: 2022, place: UB, brands: ["Fujinon", "Panasonic"], category: "broadcast" },
-  { id: 15, name: "Audio and visual systems for the digital exhibition on floors 3–8", customer: "Chinggis Khaan National Museum", year: 2022, place: UB, brands: ["Panasonic", "Watchout", "Holosonic"], category: "display" },
-  { id: 16, name: "Studio camera setup and audio system", customer: "Ulaanbaatar Broadcasting System", year: 2022, place: UB, brands: ["Blackmagic Design", "Midas", "Sennheiser"], category: "broadcast" },
-  { id: 17, name: "Supply and installation of broadcast television equipment", customer: "Tenger TV", year: 2022, place: UB, brands: ["Blackmagic Design", "Panasonic", "Midas", "Sennheiser"], category: "broadcast" },
-  { id: 18, name: "Event hall AV system", customer: "Dostyk Restaurant", year: 2022, place: "Bayan-Ölgii", brands: ["Turbosound", "Midas", "Sennheiser", "ITC"], category: "audio" },
-  { id: 19, name: "Supply and installation of a broadcast system", customer: "Premier Sports Network", year: 2023, place: UB, brands: ["Ross Video", "AJA", "Blackmagic Design", "Panasonic", "Canare"], category: "broadcast" },
-  { id: 20, name: "Supply of a broadcast camera system", customer: "TM Television", year: 2024, place: UB, brands: ["Blackmagic Design", "Fujinon", "X-Pert", "YoloLiv"], category: "broadcast" },
-  { id: 21, name: "Hyper-converged broadcast system", year: 2024, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Midas"], category: "broadcast" },
-  { id: 22, name: "Audio conference system", customer: "World Bank", year: 2025, place: UB, brands: ["Taiden"], category: "conference" },
-  { id: 23, name: "Indoor and outdoor LED system", customer: "Eco Car", year: 2025, place: UB, brands: ["ITC"], category: "display" },
-  { id: 24, name: "Video system", customer: "Supreme Court of Mongolia", year: 2025, place: UB, brands: ["Blackmagic Design"], category: "broadcast" },
-  { id: 25, name: "E-sport broadcast system", customer: "ESN Television", year: 2025, place: UB, brands: ["Blackmagic Design", "Sennheiser", "Clear-Com"], category: "broadcast" },
+  { id: 1, name: { mn: "Мастер контрол өрөөний тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of master control room equipment" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
+  { id: 2, name: { mn: "Мэдээллийн албаны тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of newsroom equipment" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
+  { id: 3, name: { mn: "HD Явуулын станц (OB VAN)", en: "HD outside broadcasting van" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2014, place: UB, brands: ["Panasonic"], category: "broadcast" },
+  { id: 4, name: { mn: "Мастер контролын өрөөний тоног төхөөрөмж нийлүүлэлт болон угсралт", en: "Supply and installation of master control room equipment" }, customer: { mn: "SBN телевиз", en: "SBN TV" }, year: 2014, place: UB, brands: ["Ross Video"], category: "broadcast" },
+  { id: 5, name: { mn: "Мэргэжлийн дэлгэц нийлүүлэлт болон угсралт", en: "Supply and installation of professional displays" }, customer: { mn: "Боловсрол телевиз", en: "Education TV" }, year: 2015, place: UB, brands: ["Panasonic"], category: "display" },
+  { id: 6, name: { mn: "Камерын систем нийлүүлэх", en: "Supply of a professional broadcast camera system" }, customer: { mn: "Mongol HD телевиз", en: "Mongol HD TV" }, year: 2015, place: UB, brands: ["Panasonic"], category: "broadcast" },
+  { id: 7, name: { mn: "Зарлан мэдээлэх системийн нийлүүлэлт болон угсралт", en: "Supply and installation of a public address system" }, customer: { mn: "Монгол Улсын Их Сургууль", en: "National University of Mongolia" }, year: 2016, place: UB, brands: ["Inter-M"], category: "conference" },
+  { id: 8, name: { mn: "Зарлан мэдээлэх системийн нийлүүлэлт болон угсралт", en: "Supply and installation of a public address system" }, customer: { mn: "Шинэ нисэх онгоцны буудал", en: "New Airport" }, year: 2016, place: UB, brands: ["Inter-M"], category: "conference" },
+  { id: 9, name: { mn: "Гэрэлтүүлгийн систем нийлүүлэлт болон угсралт", en: "Supply and installation of a lighting system" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2017, place: UB, brands: ["Canara Lighting"], category: "lighting" },
+  { id: 10, name: { mn: "Видео хана нийлүүлэлт болон угсралт", en: "Supply and installation of a video wall" }, customer: { mn: "Монголын Үндэсний Их Сургууль", en: "Mongolian National University" }, year: 2020, place: UB, brands: ["DDW"], category: "display" },
+  { id: 11, name: { mn: "LED дэлгэц нийлүүлэлт болон угсралт", en: "Supply and installation of LED" }, customer: { mn: "Төрийн ордон", en: "Government Palace" }, year: 2020, place: UB, brands: ["DDW"], category: "display" },
+  { id: 12, name: { mn: "Студийн системийн шийдэл", en: "Broadcast system solution" }, customer: { mn: "Сентрал ТВ", en: "Central TV" }, year: 2021, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Clear-Com", "Sennheiser", "Canare", "Crestron"], category: "broadcast" },
+  { id: 13, name: { mn: "Студийн камер ба аудио систем", en: "Broadcast camera and audio system" }, customer: { mn: "Сентрал ТВ", en: "Central TV" }, year: 2022, place: UB, brands: ["Panasonic", "Turbosound", "Sound Devices", "Sennheiser"], category: "broadcast" },
+  { id: 14, name: { mn: "Студийн камерын систем", en: "Studio camera system" }, customer: { mn: "Bloomberg TV Mongolia", en: "Bloomberg TV Mongolia" }, year: 2022, place: UB, brands: ["Fujinon", "Panasonic"], category: "broadcast" },
+  { id: 15, name: { mn: "3–8 давхрын дижитал үзэсгэлэнгийн аудио, видео систем", en: "Audio and visual systems for the digital exhibition on floors 3–8" }, customer: { mn: "Чингис хааны үндэсний музей", en: "Chinggis Khaan National Museum" }, year: 2022, place: UB, brands: ["Panasonic", "Watchout", "Holosonic"], category: "display" },
+  { id: 16, name: { mn: "Студийн камерын тохиргоо ба аудио систем", en: "Studio camera setup and audio system" }, customer: { mn: "Улаанбаатар Бродкастинг Систем (UBS)", en: "Ulaanbaatar Broadcasting System" }, year: 2022, place: UB, brands: ["Blackmagic Design", "Midas", "Sennheiser"], category: "broadcast" },
+  { id: 17, name: { mn: "Телевизийн нэвтрүүлгийн тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of broadcast television equipment" }, customer: { mn: "Тэнгэр ТВ", en: "Tenger TV" }, year: 2022, place: UB, brands: ["Blackmagic Design", "Panasonic", "Midas", "Sennheiser"], category: "broadcast" },
+  { id: 18, name: { mn: "Арга хэмжээний танхимын аудио, видео систем", en: "Event hall AV system" }, customer: { mn: "Достык ресторан", en: "Dostyk Restaurant" }, year: 2022, place: { mn: "Баян-Өлгий", en: "Bayan-Ölgii" }, brands: ["Turbosound", "Midas", "Sennheiser", "ITC"], category: "audio" },
+  { id: 19, name: { mn: "Студийн систем, тоног төхөөрөмж нийлүүлэлт болон суурилуулалт", en: "Supply and installation of a broadcast system" }, customer: { mn: "Premier Sports Network", en: "Premier Sports Network" }, year: 2023, place: UB, brands: ["Ross Video", "AJA", "Blackmagic Design", "Panasonic", "Canare"], category: "broadcast" },
+  { id: 20, name: { mn: "Студийн камерын систем нийлүүлэх", en: "Supply of a broadcast camera system" }, customer: { mn: "TM телевиз", en: "TM Television" }, year: 2024, place: UB, brands: ["Blackmagic Design", "Fujinon", "X-Pert", "YoloLiv"], category: "broadcast" },
+  { id: 21, name: { mn: "Hyper Converged нэвтрүүлгийн систем", en: "Hyper-converged broadcast system" }, year: 2024, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Midas"], category: "broadcast" },
+  { id: 22, name: { mn: "Аудио хурлын систем", en: "Audio conference system" }, customer: { mn: "Дэлхийн банк", en: "World Bank" }, year: 2025, place: UB, brands: ["Taiden"], category: "conference" },
+  { id: 23, name: { mn: "Дотор, гадна LED систем", en: "Indoor and outdoor LED system" }, customer: { mn: "Эко Кар Центр", en: "Eco Car" }, year: 2025, place: UB, brands: ["ITC"], category: "display" },
+  { id: 24, name: { mn: "Видео систем", en: "Video system" }, customer: { mn: "Монгол Улсын Дээд шүүх", en: "Supreme Court of Mongolia" }, year: 2025, place: UB, brands: ["Blackmagic Design"], category: "broadcast" },
+  { id: 25, name: { mn: "Э-спортын нэвтрүүлгийн систем", en: "E-sport broadcast system" }, customer: { mn: "ESN телевиз", en: "ESN Television" }, year: 2025, place: UB, brands: ["Blackmagic Design", "Sennheiser", "Clear-Com"], category: "broadcast" },
 ];
 
 export const events = [

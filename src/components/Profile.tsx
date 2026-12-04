@@ -3,6 +3,7 @@ import type { Locale, Text } from "@/content/site";
 import {
   activities,
   approach,
+  approachLead,
   contact,
   eventImage,
   events,
@@ -22,7 +23,7 @@ const translation: Text = {
   en: "Mongolian translation — from the senior sales manager",
 };
 
-/** English profile text is the source; Mongolian pages flag that the translation is still coming. */
+/** Staging-only flag on pages whose Mongolian translation has not arrived yet (events). */
 export function TranslationNote({ lang }: { lang: Locale }) {
   return lang === "mn" ? <PendingNote text={translation} lang={lang} /> : null;
 }
@@ -36,10 +37,6 @@ const L = {
   mission: { mn: "Эрхэм зорилго", en: "Mission" },
   whatWeDo: { mn: "Бидний үйл ажиллагаа", en: "What we do" },
   approach: { mn: "Бидний ажлын арга барил", en: "Our approach" },
-  approachLead: {
-    mn: "Санаанаас эхлээд ашиглалт хүртэл төслийг хэрхэн амжилттай хэрэгжүүлдэг вэ.",
-    en: "How we deliver successful projects from concept to completion.",
-  },
   contact: { mn: "Холбоо барих", en: "Contact" },
 };
 
@@ -58,14 +55,16 @@ function Brands({ list, lang }: { list: string[]; lang: Locale }) {
   );
 }
 
-export function ProjectCard({ id }: { id: number }) {
+const customerPending: Text = { mn: "Захиалагч тодорхойлогдоно", en: "Customer to be confirmed" };
+
+export function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
   const p = projects.find((x) => x.id === id)!;
   return (
-    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-white" lang="en">
+    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={basePath + projectImage(p.id)}
-        alt={`${p.name} — ${p.customer ?? ""}`}
+        alt={`${p.name[lang]} — ${p.customer?.[lang] ?? ""}`}
         width={644}
         height={348}
         loading="lazy"
@@ -73,10 +72,10 @@ export function ProjectCard({ id }: { id: number }) {
       />
       <div className="p-5">
         <p className="text-sm text-steel">
-          {p.year}, {p.place}
+          {p.year}, {p.place[lang]}
         </p>
-        <p className="mt-1 font-bold text-ink">{p.customer ?? "Customer to be confirmed"}</p>
-        <p className="mt-1 text-sm text-steel">{p.name}</p>
+        <p className="mt-1 font-bold text-ink">{(p.customer ?? customerPending)[lang]}</p>
+        <p className="mt-1 text-sm text-steel">{p.name[lang]}</p>
       </div>
     </li>
   );
@@ -89,20 +88,19 @@ export function SolutionProfile({ k, lang }: { k: SolutionKey; lang: Locale }) {
   return (
     <section className="container-site py-12 md:py-14">
       <div className="grid gap-10 md:grid-cols-12">
-        <div className="space-y-4 md:col-span-7" lang="en">
-          {s.paragraphs.map((p) => (
+        <div className="space-y-4 md:col-span-7">
+          {s.paragraphs[lang].map((p) => (
             <p key={p.slice(0, 24)} className="measure text-ink/85">
               {p}
             </p>
           ))}
-          <TranslationNote lang={lang} />
         </div>
         <aside className="space-y-8 md:col-span-5">
           {s.includes && (
             <div>
               <h3 className="text-sm font-semibold text-steel">{L.includes[lang]}</h3>
-              <ul className="mt-3 space-y-2" lang="en">
-                {s.includes.map((i) => (
+              <ul className="mt-3 space-y-2">
+                {s.includes[lang].map((i) => (
                   <li key={i} className="flex gap-3">
                     <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
                     {i}
@@ -125,7 +123,7 @@ export function SolutionProfile({ k, lang }: { k: SolutionKey; lang: Locale }) {
           </div>
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.slice(0, 3).map((p) => (
-              <ProjectCard key={p.id} id={p.id} />
+              <ProjectCard key={p.id} id={p.id} lang={lang} />
             ))}
           </ul>
         </div>
@@ -138,18 +136,23 @@ export function AboutProfile({ lang }: { lang: Locale }) {
   return (
     <>
       <section className="container-site py-12 md:py-16">
-        <TranslationNote lang={lang} />
-        <div className="mt-6 grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-7" lang="en">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
             <h2 className="text-sm font-semibold text-steel">{L.vision[lang]}</h2>
-            <p className="mt-2 text-2xl font-bold leading-snug text-ink">{vision}</p>
+            <p className="mt-2 text-2xl font-bold leading-snug text-ink">{vision[lang]}</p>
             <h2 className="mt-10 text-sm font-semibold text-steel">{L.mission[lang]}</h2>
-            <p className="mt-2 measure text-ink/85">{mission}</p>
+            <div className="mt-2 space-y-4">
+              {mission[lang].map((m) => (
+                <p key={m.slice(0, 24)} className="measure text-ink/85">
+                  {m}
+                </p>
+              ))}
+            </div>
           </div>
           <div className="md:col-span-5">
             <h2 className="text-sm font-semibold text-steel">{L.whatWeDo[lang]}</h2>
-            <ul className="mt-3 divide-y divide-line border-y border-line" lang="en">
-              {activities.map((a) => (
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {activities[lang].map((a) => (
                 <li key={a} className="py-3 font-medium">
                   {a}
                 </li>
@@ -162,13 +165,13 @@ export function AboutProfile({ lang }: { lang: Locale }) {
       <section className="border-y border-line bg-white">
         <div className="container-site py-12 md:py-16">
           <h2 className="text-2xl font-bold">{L.approach[lang]}</h2>
-          <p className="mt-2 text-steel">{L.approachLead[lang]}</p>
-          <ol className="mt-8 grid gap-6 md:grid-cols-4" lang="en">
+          <p className="mt-2 text-steel">{approachLead[lang]}</p>
+          <ol className="mt-8 grid gap-6 md:grid-cols-4">
             {approach.map((a, i) => (
-              <li key={a.title} className="border-t-2 border-brand pt-4">
+              <li key={a.title.en} className="border-t-2 border-brand pt-4">
                 <span className="text-sm font-semibold text-brand">{i + 1}</span>
-                <h3 className="mt-1 text-lg font-bold">{a.title}</h3>
-                <p className="mt-2 text-sm text-ink/80">{a.body}</p>
+                <h3 className="mt-1 text-lg font-bold">{a.title[lang]}</h3>
+                <p className="mt-2 text-sm text-ink/80">{a.body[lang]}</p>
               </li>
             ))}
           </ol>

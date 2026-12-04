@@ -7,24 +7,26 @@ import LiveAudioSolution from "@/components/LiveAudioSolution";
 import ConferenceRooms from "@/components/ConferenceRooms";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
-import { AboutProfile, ContactDetails, EventsList, SolutionProfile, TranslationNote } from "@/components/Profile";
+import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
 import { solutionPages } from "@/content/profile";
-import { findByPath, flatten, locales, ui, type Locale, type Text } from "@/content/site";
-import { href, t } from "@/lib/i18n";
+import { findByPath, flatten, locales, redirects, studioOpen, ui, type Locale, type Text } from "@/content/site";
+import { basePath, href, t } from "@/lib/i18n";
 
 const isStaging = process.env.NEXT_PUBLIC_STAGING === "1";
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) => flatten().map((f) => ({ lang, slug: f.path })));
+  const old = Object.keys(redirects).map((k) => k.split("/"));
+  return locales.flatMap((lang) => [...flatten().map((f) => f.path), ...old].map((slug) => ({ lang, slug })));
 }
 
 type Props = { params: Promise<{ lang: Locale; slug: string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
+  if (redirects[slug.join("/")]) return { robots: { index: false } };
   const f = findByPath(slug);
   if (!f) return {};
-  return { title: t(f.node.title, lang), description: t(f.node.summary, lang) };
+  return { title: t(f.node.title, lang), description: t(f.node.summary, lang) || undefined };
 }
 
 const solutionContent: Text = {
@@ -35,7 +37,50 @@ const solutionContent: Text = {
 const formPages = new Set(["contact"]);
 
 // Pages that carry their own quote button; the generic band below would repeat it.
-const ownCta = new Set(["studio", "led-calculator", "solutions/proav/live-audio", "solutions/corporate/conference-rooms"]);
+const ownCta = new Set(["studio", "led-calculator", "solutions/proav/professional-audio", "solutions/corporate/conference-rooms"]);
+
+/** A page that moved in the Dec 2026 menu change: static HTML redirect (works on GitHub Pages). */
+function Moved({ to, lang }: { to: string; lang: Locale }) {
+  const url = basePath + to;
+  return (
+    <section className="container-site py-16">
+      <meta httpEquiv="refresh" content={`0; url=${url}`} />
+      <link rel="canonical" href={url} />
+      <p className="text-steel">
+        {lang === "mn" ? "Энэ хуудас шинэ хаяг руу шилжсэн: " : "This page has moved: "}
+        <a href={url} className="font-semibold text-brand hover:underline">
+          {url}
+        </a>
+      </p>
+    </section>
+  );
+}
+
+/** Shown at /studio while the 3D stage planner is closed. */
+function StudioClosed({ lang }: { lang: Locale }) {
+  return (
+    <section className="container-site py-12 md:py-16">
+      <div className="rounded-lg border border-line bg-white p-6 md:p-10">
+        <p className="text-xl font-bold">
+          {lang === "mn" ? "Тайзны 3D төлөвлөгчийг шинэчилж байна." : "We are updating the 3D stage planner."}
+        </p>
+        <p className="mt-2 text-steel measure">
+          {lang === "mn"
+            ? "Удахгүй дахин нээгдэнэ. Тэр хүртэл LED тооцоолуурыг ашиглах эсвэл манай инженертэй холбогдоорой."
+            : "It will be back soon. Meanwhile, try the LED calculator or talk to one of our engineers."}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href={href(lang, ["led-calculator"])} className="rounded-md border border-line px-5 py-3 font-semibold hover:border-brand">
+            {lang === "mn" ? "LED тооцоолуур" : "LED calculator"}
+          </Link>
+          <Link href={href(lang, ["contact"])} className="rounded-md bg-brand px-5 py-3 font-semibold text-white hover:brightness-110">
+            {t(ui.quote, lang)}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // Pages with their own content below the page title, keyed by path.
 const extras: Record<string, (lang: Locale) => React.ReactNode> = {
@@ -43,10 +88,7 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
   news: (lang) => <EventsList lang={lang} />,
   projects: (lang) => (
     <section className="container-site py-12">
-      <TranslationNote lang={lang} />
-      <div className="mt-6">
-        <ProjectsBrowser lang={lang} />
-      </div>
+      <ProjectsBrowser lang={lang} />
     </section>
   ),
   "led-calculator": (lang) => (
@@ -54,8 +96,8 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
       <LedCalculator lang={lang} />
     </section>
   ),
-  studio: (lang) => <StageStudio lang={lang} />,
-  "solutions/proav/live-audio": (lang) => <LiveAudioSolution lang={lang} />,
+  studio: (lang) => (studioOpen ? <StageStudio lang={lang} /> : <StudioClosed lang={lang} />),
+  "solutions/proav/professional-audio": (lang) => <LiveAudioSolution lang={lang} />,
   "solutions/corporate/conference-rooms": (lang) => <ConferenceRooms lang={lang} />,
   "solutions/corporate/displays-led-projection": (lang) => (
     <section className="container-site pt-12">
@@ -83,6 +125,8 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
 
 export default async function Page({ params }: Props) {
   const { lang, slug } = await params;
+  const moved = redirects[slug.join("/")];
+  if (moved) return <Moved to={href(lang, moved)} lang={lang} />;
   const found = findByPath(slug);
   if (!found) notFound();
   const { node, parents, path } = found;
@@ -115,7 +159,7 @@ export default async function Page({ params }: Props) {
             </ol>
           </nav>
           <h1 className="mt-4 text-3xl md:text-4xl font-[620] measure">{t(node.title, lang)}</h1>
-          <p className="mt-4 text-lg text-steel measure">{t(node.summary, lang)}</p>
+          {t(node.summary, lang) && <p className="mt-4 text-lg text-steel measure">{t(node.summary, lang)}</p>}
           {isStaging && owner && (
             <p className="mt-6 inline-flex items-center gap-2 rounded-sm border border-line bg-paper px-3 py-1.5 text-sm text-steel">
               <span className="h-2 w-2 rounded-full bg-tally" aria-hidden="true" />

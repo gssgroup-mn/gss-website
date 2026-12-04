@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale, Text } from "@/content/site";
+import { studioOpen, type Locale, type Text } from "@/content/site";
 import { href, t } from "@/lib/i18n";
 import PendingNote from "@/components/PendingNote";
 import HallViews from "@/components/HallViews";
@@ -187,14 +187,16 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
             <p className="mt-4 text-white/80 measure">{t(c.easeBody, lang)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                href={href(lang, ["contact"]) + `?interest=live-audio&request=${encodeURIComponent(t(c.easeAskReq, lang))}`}
+                href={href(lang, ["contact"]) + `?interest=professional-audio&request=${encodeURIComponent(t(c.easeAskReq, lang))}`}
                 className="rounded-md bg-brand px-6 py-3 font-semibold text-white hover:brightness-110"
               >
                 {t(c.easeAsk, lang)}
               </Link>
-              <Link href={href(lang, ["studio"])} className="rounded-md border border-white/40 px-6 py-3 font-semibold text-white hover:border-white">
-                {lang === "mn" ? "Тайзаа өөрөө 3D-ээр төлөвлөх" : "Plan your stage in 3D"}
-              </Link>
+              {studioOpen && (
+                <Link href={href(lang, ["studio"])} className="rounded-md border border-white/40 px-6 py-3 font-semibold text-white hover:border-white">
+                  {lang === "mn" ? "Тайзаа өөрөө 3D-ээр төлөвлөх" : "Plan your stage in 3D"}
+                </Link>
+              )}
               <a
                 href="https://www.afmg.eu/en/ease-focus"
                 target="_blank"

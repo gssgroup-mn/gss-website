@@ -8,11 +8,11 @@ import { ProjectCard } from "@/components/Profile";
 // what GSS does and how to get in touch.
 const copy = {
   h1: {
-    mn: "Мэргэжлийн дуу, дүрсний систем — төлөвлөлтөөс засвар хүртэл",
+    mn: "Мэргэжлийн дуу, дүрсний системийн цогц шийдэл",
     en: "Professional audio-visual systems — from design to service",
   },
   lead: {
-    mn: "Студи, тайз, хурлын танхим, дэлгэцийн системийг бид сонгож, нийлүүлж, суурилуулдаг.",
+    mn: "Бид мэргэжлийн дуу, дүрсний системийг төлөвлөлтөөс эхлэн тоног төхөөрөмжийн сонголт, нийлүүлэлт, суурилуулалт, ашиглалт, засвар үйлчилгээ хүртэл цогцоор нь шийднэ.",
     en: "We specify, supply and install systems for studios, stages, meeting rooms and displays.",
   },
   solutionsH: { mn: "Шийдлүүд", en: "Solutions" },
@@ -25,8 +25,8 @@ const copy = {
   },
   projectsH: { mn: "Сүүлийн төслүүд", en: "Recent projects" },
   projectsLead: {
-    mn: "2013 оноос хойш телевиз, музей, их сургууль, төрийн байгууллагад систем суурилуулсан.",
-    en: "Since 2013 we have installed systems for broadcasters, museums, universities and government.",
+    mn: "Бидний хэрэгжүүлсэн төслүүдээс",
+    en: "A selection of the projects we have delivered",
   },
   allProjects: { mn: "Бүх төсөл", en: "All projects" },
   phoneL: { mn: "Утас", en: "Phone" },
@@ -94,7 +94,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           <p className="mt-3 max-w-2xl text-steel">{t(copy.projectsLead, lang)}</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[25, 22, 15].map((id) => (
-              <ProjectCard key={id} id={id} />
+              <ProjectCard key={id} id={id} lang={lang} />
             ))}
           </ul>
         </div>

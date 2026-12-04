@@ -51,7 +51,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
           .filter((k) => counts[k])
           .map((k) => (
             <button key={k} type="button" className={chip(cat === k)} aria-pressed={cat === k} onClick={() => setCat(k)}>
-              {categoryLabel[k]} ({counts[k]})
+              {categoryLabel[k][lang]} ({counts[k]})
             </button>
           ))}
         <label className="ml-auto flex items-center gap-2 text-sm text-steel">
@@ -78,13 +78,13 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
       {shown.length === 0 ? (
         <p className="mt-6 rounded-lg border border-line bg-white p-8 text-steel">{L.none[lang]}</p>
       ) : (
-        <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" lang="en">
+        <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
             <li key={p.id} className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={basePath + projectImage(p.id)}
-                alt={`${p.name} — ${p.customer ?? ""}`}
+                alt={`${p.name[lang]} — ${p.customer?.[lang] ?? ""}`}
                 width={644}
                 height={348}
                 loading="lazy"
@@ -92,10 +92,10 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
               />
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-sm text-steel">
-                  {p.year}, {p.place}
+                  {p.year}, {p.place[lang]}
                 </p>
-                <h3 className="mt-1 text-lg font-bold text-ink">{p.customer ?? L.customerPending[lang]}</h3>
-                <p className="mt-1 text-steel">{p.name}</p>
+                <h3 className="mt-1 text-lg font-bold text-ink">{p.customer?.[lang] ?? L.customerPending[lang]}</h3>
+                <p className="mt-1 text-steel">{p.name[lang]}</p>
                 <p className="mt-auto pt-4 text-sm text-ink/70">{p.brands.join(", ")}</p>
               </div>
             </li>

@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { company, pages, ui, type Locale, type Text } from "@/content/site";
+import { company, pages, studioOpen, ui, type Locale, type Text } from "@/content/site";
 import { href, otherLocale, t } from "@/lib/i18n";
 import Logo from "@/components/Logo";
 
 // Interactive planning tools, grouped under one menu.
-const TOOLS: { path: string[]; title: Text; desc: Text }[] = [
+const ALL_TOOLS: { path: string[]; title: Text; desc: Text }[] = [
   {
     path: ["studio"],
     title: { mn: "Тайзны 3D төлөвлөгч", en: "3D stage planner" },
@@ -25,6 +25,7 @@ const TOOLS: { path: string[]; title: Text; desc: Text }[] = [
     desc: { mn: "Хүний тоогоор өрөөний багц, 3D", en: "Room packages by headcount, in 3D" },
   },
 ];
+const TOOLS = ALL_TOOLS.filter((x) => studioOpen || x.path[0] !== "studio");
 const TOOLS_LABEL: Text = { mn: "Төлөвлөх хэрэгсэл", en: "Planning tools" };
 
 export default function SiteHeader({ lang }: { lang: Locale }) {

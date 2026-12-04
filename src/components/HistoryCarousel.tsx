@@ -133,7 +133,6 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
           >
             <ol
               ref={track}
-              lang="en"
               className="flex w-max"
               style={{
                 gap: GAP,
@@ -177,15 +176,15 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
                       }`}
                       style={{ opacity: 1 - dist * 0.45, transform: `scale(${1 - dist * 0.06})` }}
                     >
-                      <h3 className="px-4 py-3.5 text-center text-lg font-bold">{m.title}</h3>
+                      <h3 className="px-4 py-3.5 text-center text-lg font-bold">{m.title[lang]}</h3>
                       <ul
                         className={`divide-y divide-dashed rounded-xl px-4 text-center text-sm ${
                           on ? "divide-ink/20 bg-white text-ink" : "divide-steel/25 bg-white/50 text-ink/70"
                         }`}
                       >
                         {m.items.map((it) => (
-                          <li key={it.slice(0, 20)} className="py-3">
-                            {it}
+                          <li key={it.en.slice(0, 20)} className="py-3">
+                            {it[lang]}
                           </li>
                         ))}
                       </ul>

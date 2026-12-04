@@ -123,17 +123,23 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
         {t(L.interest, lang)}
         <select ref={interestRef} name="interest" className={field} defaultValue="">
           <option value="">{t(L.notSure, lang)}</option>
-          {groups.map((g) => (
-            <optgroup key={g.slug} label={t(g.title, lang)}>
-              {g.children
-                ?.filter((c) => !c.slug.endsWith("-others"))
-                .map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {t(c.title, lang)}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
+          {groups.map((g) =>
+            g.children?.length ? (
+              <optgroup key={g.slug} label={t(g.title, lang)}>
+                {g.children
+                  .filter((c) => !c.slug.endsWith("-others"))
+                  .map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {t(c.title, lang)}
+                    </option>
+                  ))}
+              </optgroup>
+            ) : (
+              <option key={g.slug} value={g.slug}>
+                {t(g.title, lang)}
+              </option>
+            ),
+          )}
         </select>
       </label>
       <label className={label}>

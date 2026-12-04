@@ -24,8 +24,6 @@ export const company = {
   group: "https://globalgroup.mn",
 };
 
-const tbd: Text = { mn: "Бусад — тодорхойлогдоно", en: "Others — to be defined" };
-
 export const pages: PageNode[] = [
   {
     slug: "solutions",
@@ -40,40 +38,24 @@ export const pages: PageNode[] = [
         slug: "proav",
         title: { mn: "ProAV", en: "ProAV" },
         summary: {
-          mn: "Мэргэжлийн дуу, дүрс, өргөн нэвтрүүлгийн систем.",
-          en: "Professional audio, video and broadcast systems.",
+          mn: "Өргөн нэвтрүүлэг, кино үйлдвэрлэл болон мэргэжлийн аудио систем.",
+          en: "Broadcast, film production and professional audio systems.",
         },
         children: [
           {
             slug: "broadcast-video-production",
-            title: { mn: "Өргөн нэвтрүүлэг ба видео продакшн", en: "Broadcast & Video Production" },
+            title: { mn: "Өргөн нэвтрүүлэг ба кино", en: "Broadcast and Film" },
             summary: {
-              mn: "Телевиз, стрим, продакшн студийн камер, свитчер, дохио дамжуулалт.",
-              en: "Cameras, switchers and signal flow for TV, streaming and production studios.",
+              mn: "Телевиз, студи, кино үйлдвэрлэлийн мэргэжлийн тоног төхөөрөмж, систем.",
+              en: "Professional equipment and systems for TV, studios and film production.",
             },
           },
           {
-            slug: "live-audio",
-            title: { mn: "Амьд дуу", en: "Live Audio" },
+            slug: "professional-audio",
+            title: { mn: "Мэргэжлийн аудио шийдэл", en: "Professional Audio Solutions" },
             summary: {
-              mn: "Тайз, концерт, арга хэмжээний дуу өсгөх систем ба утасгүй микрофон.",
-              en: "Sound reinforcement and wireless microphones for stages, concerts and events.",
-            },
-          },
-          {
-            slug: "audio-studio",
-            title: { mn: "Дууны студи", en: "Audio Studio" },
-            summary: {
-              mn: "Бичлэг, подкаст, пост-продакшны студийн тоног төхөөрөмж.",
-              en: "Recording, podcast and post-production studio equipment.",
-            },
-          },
-          {
-            slug: "stage-studio-lighting",
-            title: { mn: "Тайз, студийн гэрэлтүүлэг", en: "Stage & Studio Lighting" },
-            summary: {
-              mn: "Тайз, концерт, телевиз, кино продакшны мэргэжлийн гэрэлтүүлэг.",
-              en: "Professional lighting for stages, concerts, TV studios and film sets.",
+              mn: "Спикер систем, микрофон, студийн тоног төхөөрөмж, тайз, арга хэмжээний дуу өсгөлт.",
+              en: "Speaker systems, microphones, studio equipment and live sound for stages and events.",
             },
           },
         ],
@@ -82,65 +64,43 @@ export const pages: PageNode[] = [
         slug: "corporate",
         title: { mn: "Байгууллагад", en: "Corporate" },
         summary: {
-          mn: "Хурлын танхим, дэлгэц, зарлалын системийг байгууллагын хэрэгцээнд.",
-          en: "Meeting rooms, displays and public address for organisations.",
+          mn: "Дэлгэц, гэрэлтүүлэг, хурлын танхимын системийг байгууллагын хэрэгцээнд.",
+          en: "Displays, lighting and meeting-room systems for organisations.",
         },
         children: [
           {
-            slug: "conference-rooms",
-            title: { mn: "Хурлын танхим", en: "Conference Rooms" },
-            summary: {
-              mn: "Видео хурал, хурлын микрофон, танхимын удирдлагын систем.",
-              en: "Video conferencing, conference microphones and room control.",
-            },
-          },
-          {
             slug: "displays-led-projection",
-            title: {
-              mn: "Арилжааны дэлгэц, LED, видео хана, проектор",
-              en: "Commercial Displays, LED, Video Walls & Projection",
-            },
+            title: { mn: "Дэлгэц, дүрс дүрслэлийн шийдэл", en: "Visual Display Solutions" },
             summary: {
-              mn: "Танхим, лобби, удирдлагын төвд зориулсан том дэлгэцийн шийдэл.",
-              en: "Large-format display solutions for halls, lobbies and control rooms.",
+              mn: "LED дэлгэц, проекц, видео хана, мэдээллийн дэлгэцийн систем.",
+              en: "LED screens, projection, video walls and information displays.",
             },
           },
           {
-            slug: "pa-systems",
-            title: { mn: "Зарлалын (PA) систем", en: "PA Systems" },
+            slug: "lighting",
+            title: { mn: "Мэргэжлийн гэрэлтүүлгийн шийдэл", en: "Professional Lighting Solutions" },
             summary: {
-              mn: "Барилга, сургууль, худалдааны төвийн зарлал ба арын хөгжмийн систем.",
-              en: "Public address and background music for buildings, schools and malls.",
+              mn: "Тоглолт, театр, телевиз, кино болон корпоратив арга хэмжээний гэрэлтүүлэг.",
+              en: "Lighting for concerts, theatre, TV, film and corporate events.",
             },
           },
-          { slug: "corporate-others", title: tbd, summary: tbd },
+          {
+            slug: "conference-rooms",
+            title: { mn: "Хурлын танхимын шийдэл", en: "Conference Room Solutions" },
+            summary: {
+              mn: "Хурлын өрөө, дуу хоолой өсгөлт, зарлан мэдээлэх (PA) систем.",
+              en: "Meeting rooms, speech reinforcement and public address (PA) systems.",
+            },
+          },
         ],
       },
       {
-        slug: "consumer",
-        title: { mn: "Хэрэглэгчдэд", en: "Consumer" },
+        slug: "sennheiser-hearing",
+        title: { mn: "Sennheiser Hearing", en: "Sennheiser Hearing" },
         summary: {
-          mn: "Sennheiser чихэвч ба AMBEO дуу.",
-          en: "Sennheiser headphones and AMBEO sound.",
+          mn: "Sennheiser-ийн хэрэглээний чихэвч ба AMBEO дуу.",
+          en: "Sennheiser consumer headphones and AMBEO sound.",
         },
-        children: [
-          {
-            slug: "sennheiser-headphones",
-            title: { mn: "Sennheiser чихэвч", en: "Sennheiser Headphones" },
-            summary: {
-              mn: "Гэр, аялал, ажилд зориулсан Sennheiser чихэвчүүд.",
-              en: "Sennheiser headphones for home, travel and work.",
-            },
-          },
-          {
-            slug: "ambeo",
-            title: { mn: "AMBEO", en: "AMBEO" },
-            summary: {
-              mn: "Sennheiser AMBEO орон зайн дуу.",
-              en: "Sennheiser AMBEO immersive sound.",
-            },
-          },
-        ],
       },
     ],
   },
@@ -186,8 +146,8 @@ export const pages: PageNode[] = [
     inNav: true,
     title: { mn: "Бидний тухай", en: "About Us" },
     summary: {
-      mn: "2015 оноос хойш мэргэжлийн дуу, дүрсийн системийг нийлүүлж, суурилуулж байна.",
-      en: "Supplying and installing professional audio-visual systems since 2015.",
+      mn: "",
+      en: "",
     },
     children: [
       {
@@ -217,6 +177,21 @@ export const pages: PageNode[] = [
     },
   },
 ];
+
+/** The 3D stage planner is closed for now (director, Dec 2026). Set to true to bring it back. */
+export const studioOpen = false;
+
+/** Old addresses from before the Dec 2026 menu change, sent on to the page that replaced them. */
+export const redirects: Record<string, string[]> = {
+  "solutions/proav/live-audio": ["solutions", "proav", "professional-audio"],
+  "solutions/proav/audio-studio": ["solutions", "proav", "professional-audio"],
+  "solutions/proav/stage-studio-lighting": ["solutions", "corporate", "lighting"],
+  "solutions/corporate/pa-systems": ["solutions", "corporate", "conference-rooms"],
+  "solutions/corporate/corporate-others": ["solutions", "corporate"],
+  "solutions/consumer": ["solutions", "sennheiser-hearing"],
+  "solutions/consumer/sennheiser-headphones": ["solutions", "sennheiser-hearing"],
+  "solutions/consumer/ambeo": ["solutions", "sennheiser-hearing"],
+};
 
 export type Flat = { node: PageNode; path: string[]; parents: PageNode[] };
 

@@ -97,7 +97,7 @@ export default async function HomeB({ params }: { params: Promise<{ lang: Locale
   const { lang } = await params;
   const solutions = pages.find((p) => p.slug === "solutions")!;
   const featured = solutions.children!.flatMap((g) =>
-    g.children!.filter((c) => !c.slug.endsWith("-others")).map((c) => ({ group: g, item: c })),
+    (g.children ?? []).filter((c) => !c.slug.endsWith("-others")).map((c) => ({ group: g, item: c })),
   );
   const levels = [78, 62, 45];
 
@@ -138,7 +138,7 @@ export default async function HomeB({ params }: { params: Promise<{ lang: Locale
                     <span className="font-display text-xl font-semibold group-hover:text-[#1e4fd8]">{t(g.title, lang)}</span>
                     <p className="mt-1 text-sm text-steel">{t(g.summary, lang)}</p>
                     <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                      {g.children!
+                      {(g.children ?? [])
                         .filter((c) => !c.slug.endsWith("-others"))
                         .map((c) => (
                           <li key={c.slug} className="text-[#14202b]/80">{t(c.title, lang)}</li>
