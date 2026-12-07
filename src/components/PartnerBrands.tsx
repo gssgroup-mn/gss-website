@@ -14,7 +14,7 @@ export function PartnerBrands({ lang }: { lang: Locale }) {
               {g.brands.map((b) => {
                 const body = (
                   <>
-                    <span className="flex h-16 w-full items-center justify-center">
+                    <span className={`flex h-16 w-full items-center justify-center rounded-md ${b.dark ? "bg-ink px-3" : ""}`}>
                       {b.logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={`${basePath}/brands/${b.logo}`} alt={b.name} className="max-h-12 max-w-[85%] object-contain" />

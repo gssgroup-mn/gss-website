@@ -3,7 +3,8 @@
 // logo file yet shows its name until the file arrives.
 import type { Text } from "@/content/site";
 
-export type Brand = { name: string; site: string; logo?: string };
+/** dark: the file is the brand's own version for dark backgrounds, so it sits on a dark tile. */
+export type Brand = { name: string; site: string; logo?: string; dark?: boolean };
 
 export const brandGroups: { title: Text; brands: Brand[] }[] = [
   {
@@ -11,8 +12,8 @@ export const brandGroups: { title: Text; brands: Brand[] }[] = [
     brands: [
       { name: "ARRI", site: "https://www.arri.com", logo: "arri.svg" },
       { name: "Ross Video", site: "https://www.rossvideo.com", logo: "rossvideo.svg" },
-      { name: "Panasonic", site: "https://connect.panasonic.com" },
-      { name: "Blackmagic Design", site: "https://www.blackmagicdesign.com" },
+      { name: "Panasonic", site: "https://connect.panasonic.com", logo: "panasonic.svg" },
+      { name: "Blackmagic Design", site: "https://www.blackmagicdesign.com", logo: "blackmagic.svg", dark: true },
       { name: "Fujinon", site: "https://www.fujifilm.com" },
       { name: "AJA", site: "https://www.aja.com", logo: "aja.svg" },
       { name: "Teradek", site: "https://teradek.com" },
@@ -52,9 +53,9 @@ export const brandGroups: { title: Text; brands: Brand[] }[] = [
     title: { mn: "Хурлын танхим", en: "Conference room" },
     brands: [
       { name: "Extron", site: "https://www.extron.com" },
-      { name: "Taiden", site: "https://www.taiden.com" },
+      { name: "Taiden", site: "https://www.taiden.com", logo: "taiden.svg" },
       { name: "TOA", site: "https://www.toa-global.com" },
-      { name: "AVer", site: "https://www.aver.com" },
+      { name: "AVer", site: "https://www.aver.com", logo: "aver.png" },
     ],
   },
 ];
