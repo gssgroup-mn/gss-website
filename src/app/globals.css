@@ -129,3 +129,28 @@ body:has(.theme-b) .text-tally,
 body:has(.theme-b) .hover\:text-tally:hover {
   color: #1e4fd8;
 }
+
+/* Home page brand strip: one row of logos drifting left → right in a seamless loop.
+   The list is rendered twice; the track slides from -50% to 0 so the copy takes over invisibly. */
+@keyframes brand-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.brand-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee 35s linear infinite;
+}
+.brand-marquee:hover .brand-marquee-track,
+.brand-marquee:focus-within .brand-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee { mask-image: none; }
+  .brand-marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .brand-marquee-track [aria-hidden="true"] { display: none; }
+}

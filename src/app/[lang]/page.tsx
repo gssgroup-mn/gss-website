@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { pages, ui, type Locale, type Text } from "@/content/site";
-import { href, t } from "@/lib/i18n";
+import { basePath, href, t } from "@/lib/i18n";
 import { contact, projects } from "@/content/profile";
 import { ProjectCard } from "@/components/Profile";
+import { brandGroups } from "@/content/brands";
 
 // Minimalist home page: one idea per section, so a first-time visitor understands at a glance
 // what GSS does and how to get in touch.
@@ -18,6 +19,7 @@ const copy = {
   solutionsH: { mn: "Шийдлүүд", en: "Solutions" },
   more: { mn: "Дэлгэрэнгүй", en: "Learn more" },
   brandsH: { mn: "Хамтран ажилладаг брэндүүд", en: "Brands we work with" },
+  allBrands: { mn: "Бүх брэнд", en: "All brands" },
   contactH: { mn: "Төслөө ярилцъя", en: "Let's talk about your project" },
   contactLead: {
     mn: "Хэрэгцээгээ хэлээрэй — манай инженер ажлын 1 өдөрт холбогдоно.",
@@ -37,8 +39,8 @@ const copy = {
   },
 } satisfies Record<string, Text>;
 
-// Text wordmarks until the brand logo files arrive from Marketing.
-const brands = ["Sennheiser", "Blackmagic Design", "Ross Video", "Panasonic", "ARRI", "TOA", "Taiden", "Mackie"];
+// Only brands whose official logo file is in place; the rest stay on the Partner Brands page.
+const brands = brandGroups.flatMap((g) => g.brands).filter((b) => b.logo);
 
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
@@ -104,13 +106,34 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       <section className="border-t border-line bg-white">
         <div className="container-site py-14">
           <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-steel">{t(copy.brandsH, lang)}</h2>
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {brands.map((b) => (
-              <li key={b} className="text-xl font-bold text-ink/45">
-                {b}
-              </li>
-            ))}
-          </ul>
+          <div className="brand-marquee mt-8">
+            <div className="brand-marquee-track">
+              {[0, 1].map((copyIdx) => (
+                <ul key={copyIdx} aria-hidden={copyIdx === 1 ? true : undefined} className="flex shrink-0 items-center">
+                  {brands.map((b) => (
+                    <li key={b.name} className="px-6 md:px-8">
+                      <a
+                        href={b.site}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={b.name}
+                        tabIndex={copyIdx === 1 ? -1 : undefined}
+                        className={`flex h-14 w-36 items-center justify-center rounded-md opacity-80 transition-opacity hover:opacity-100 ${b.dark ? "bg-ink px-3" : ""}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`${basePath}/brands/${b.logo}`} alt={copyIdx === 1 ? "" : b.name} className="max-h-10 max-w-full object-contain" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <p className="mt-8 text-center">
+            <Link href={href(lang, ["partners"])} className="font-semibold text-brand hover:underline">
+              {t(copy.allBrands, lang)}
+            </Link>
+          </p>
         </div>
       </section>
 
