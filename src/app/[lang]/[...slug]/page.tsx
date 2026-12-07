@@ -8,6 +8,7 @@ import ConferenceRooms from "@/components/ConferenceRooms";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
+import { PartnerBrands } from "@/components/PartnerBrands";
 import { solutionPages } from "@/content/profile";
 import { findByPath, flatten, locales, redirects, studioOpen, ui, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
@@ -84,6 +85,7 @@ function StudioClosed({ lang }: { lang: Locale }) {
 
 // Pages with their own content below the page title, keyed by path.
 const extras: Record<string, (lang: Locale) => React.ReactNode> = {
+  partners: (lang) => <PartnerBrands lang={lang} />,
   about: (lang) => <AboutProfile lang={lang} />,
   news: (lang) => <EventsList lang={lang} />,
   projects: (lang) => (
