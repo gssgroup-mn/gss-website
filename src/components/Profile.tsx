@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale, Text } from "@/content/site";
+import { brandGroups } from "@/content/brands";
 import {
   activities,
   approach,
@@ -40,16 +41,38 @@ const L = {
   contact: { mn: "Холбоо барих", en: "Contact" },
 };
 
+// Brand name → official logo/site from the Partner Brands list; names without a logo file stay as text chips.
+const brandByName = new Map(brandGroups.flatMap((g) => g.brands).map((b) => [b.name, b]));
+
 function Brands({ list, lang }: { list: string[]; lang: Locale }) {
   return (
     <div>
       <h3 className="text-sm font-semibold text-steel">{L.brands[lang]}</h3>
       <ul className="mt-3 flex flex-wrap gap-2" lang="en">
-        {list.map((b) => (
-          <li key={b} className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink">
-            {b}
-          </li>
-        ))}
+        {list.map((name) => {
+          const b = brandByName.get(name);
+          if (!b?.logo) {
+            return (
+              <li key={name} className="flex h-12 items-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink">
+                {name}
+              </li>
+            );
+          }
+          return (
+            <li key={name}>
+              <a
+                href={b.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={b.name}
+                className={`flex h-12 w-28 items-center justify-center rounded-md border px-3 transition-colors hover:border-brand ${b.dark ? "border-ink bg-ink" : "border-line bg-white"}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${basePath}/brands/${b.logo}`} alt={b.name} className="max-h-7 max-w-full object-contain" />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
