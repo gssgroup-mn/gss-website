@@ -12,6 +12,8 @@ export type HeroSlide = {
   cta: { label: Text; href: string[] | string };
   image?: string;
   imageAlt?: string;
+  /** A wide, short product (rack unit): the image runs full width under the text. */
+  wide?: boolean;
 };
 
 export const heroSlides: HeroSlide[] = [
@@ -40,17 +42,19 @@ export const heroSlides: HeroSlide[] = [
     imageAlt: "Sennheiser MOMENTUM 5 Wireless",
   },
   {
-    id: "blackmagic-ip",
-    eyebrow: { mn: "Шинэ · Blackmagic Design", en: "New · Blackmagic Design" },
-    title: { mn: "ATEM Constellation IP", en: "ATEM Constellation IP" },
+    id: "blackmagic-switch-820",
+    eyebrow: { mn: "Шинэ · Blackmagic Design 2110 IP", en: "New · Blackmagic Design 2110 IP" },
+    title: { mn: "Blackmagic Ethernet Switch 820", en: "Blackmagic Ethernet Switch 820" },
     lead: {
-      mn: "SMPTE-2110 стандартад бүрэн нийцсэн шууд дамжуулалтын свитчер: 100G Ethernet, 64 хүртэл оролт, бүрэн давхардсан (redundant) холболт. Телевиз, студийн IP шилжилтэд.",
-      en: "A fully SMPTE-2110 native live production switcher: 100G Ethernet, up to 64 inputs and fully redundant connections, for broadcasters moving to IP.",
+      mn: "SMPTE-2110 IP видео сүлжээний 100G свитч: 8 ширхэг 100G порт, 10G болон 1G портуудтай. Камер, свитчер, мониторуудыг нэг IP сүлжээнд холбож, урд самбараасаа шууд чиглүүлнэ.",
+      en: "A 100G switch for SMPTE-2110 IP video: eight 100G ports plus 10G and 1G ports. Connect cameras, switchers and monitors on one IP network and route them from the front panel.",
     },
     cta: {
       label: { mn: "Үнийн санал авах", en: "Request a quote" },
       href: ["contact"],
     },
-    // image: "atem-constellation-ip",
+    image: "bmd-switch-820",
+    imageAlt: "Blackmagic Ethernet Switch 820",
+    wide: true,
   },
 ];

@@ -266,6 +266,11 @@ body:has(.theme-b) .hover\:text-tally:hover {
   aspect-ratio: 1;
   justify-self: center;
 }
+.hero-slide.has-wide .hero-media {
+  width: min(100%, 62rem);
+  aspect-ratio: auto;
+  justify-self: start;
+}
 .hero-slide.is-on .hero-media img { animation: sh-float 6s ease-in-out infinite; }
 .hero-dot {
   display: block;

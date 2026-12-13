@@ -85,7 +85,7 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
           return (
             <div
               key={s.id}
-              className={`hero-slide ${on ? "is-on" : ""} ${s.image ? "has-image" : ""}`}
+              className={`hero-slide ${on ? "is-on" : ""} ${s.image ? (s.wide ? "has-wide" : "has-image") : ""}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${n}`}
@@ -114,7 +114,7 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
                   <img
                     src={`${basePath}/products/${s.image}-800.webp`}
                     srcSet={`${basePath}/products/${s.image}-800.webp 800w, ${basePath}/products/${s.image}-1600.webp 1600w`}
-                    sizes="(min-width: 768px) 480px, 70vw"
+                    sizes={s.wide ? "(min-width: 1216px) 1000px, 90vw" : "(min-width: 768px) 480px, 70vw"}
                     alt={s.imageAlt ?? ""}
                     loading={i === 0 ? "eager" : "lazy"}
                     draggable={false}
