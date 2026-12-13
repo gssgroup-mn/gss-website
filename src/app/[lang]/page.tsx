@@ -4,18 +4,11 @@ import { basePath, href, t } from "@/lib/i18n";
 import { contact, projects } from "@/content/profile";
 import { ProjectCard } from "@/components/Profile";
 import { brandGroups } from "@/content/brands";
+import HeroSlider from "@/components/HeroSlider";
 
 // Minimalist home page: one idea per section, so a first-time visitor understands at a glance
 // what GSS does and how to get in touch.
 const copy = {
-  h1: {
-    mn: "Мэргэжлийн дуу, дүрсний системийн цогц шийдэл",
-    en: "Professional audio-visual systems — from design to service",
-  },
-  lead: {
-    mn: "Бид мэргэжлийн дуу, дүрсний системийг төлөвлөлтөөс эхлэн тоног төхөөрөмжийн сонголт, нийлүүлэлт, суурилуулалт, ашиглалт, засвар үйлчилгээ хүртэл цогцоор нь шийднэ.",
-    en: "We specify, supply and install systems for studios, stages, meeting rooms and displays.",
-  },
   solutionsH: { mn: "Шийдлүүд", en: "Solutions" },
   more: { mn: "Дэлгэрэнгүй", en: "Learn more" },
   brandsH: { mn: "Хамтран ажилладаг брэндүүд", en: "Brands we work with" },
@@ -48,19 +41,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
   return (
     <>
-      {/* 1. Hero */}
-      <section className="bg-white">
-        <div className="container-site py-20 md:py-28">
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight text-ink md:text-5xl">{t(copy.h1, lang)}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-steel">{t(copy.lead, lang)}</p>
-          <Link
-            href={href(lang, ["contact"])}
-            className="mt-10 inline-block rounded-md bg-brand px-7 py-3.5 font-semibold text-white hover:brightness-110"
-          >
-            {t(ui.quote, lang)}
-          </Link>
-        </div>
-      </section>
+      {/* 1. Hero slider (content: src/content/hero.ts) */}
+      <HeroSlider lang={lang} />
 
       {/* 2. Solutions */}
       <section className="border-t border-line bg-paper">

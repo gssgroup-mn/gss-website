@@ -5,6 +5,7 @@ import InquiryForm from "@/components/InquiryForm";
 import LedCalculator from "@/components/LedCalculator";
 import LiveAudioSolution from "@/components/LiveAudioSolution";
 import ConferenceRooms from "@/components/ConferenceRooms";
+import SennheiserShowcase from "@/components/SennheiserShowcase";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
@@ -38,7 +39,13 @@ const solutionContent: Text = {
 const formPages = new Set(["contact"]);
 
 // Pages that carry their own quote button; the generic band below would repeat it.
-const ownCta = new Set(["studio", "led-calculator", "solutions/proav/professional-audio", "solutions/corporate/conference-rooms"]);
+const ownCta = new Set([
+  "studio",
+  "led-calculator",
+  "solutions/proav/professional-audio",
+  "solutions/corporate/conference-rooms",
+  "solutions/sennheiser-hearing",
+]);
 
 /** A page that moved in the Dec 2026 menu change: static HTML redirect (works on GitHub Pages). */
 function Moved({ to, lang }: { to: string; lang: Locale }) {
@@ -101,6 +108,7 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
   studio: (lang) => (studioOpen ? <StageStudio lang={lang} /> : <StudioClosed lang={lang} />),
   "solutions/proav/professional-audio": (lang) => <LiveAudioSolution lang={lang} />,
   "solutions/corporate/conference-rooms": (lang) => <ConferenceRooms lang={lang} />,
+  "solutions/sennheiser-hearing": (lang) => <SennheiserShowcase lang={lang} />,
   "solutions/corporate/displays-led-projection": (lang) => (
     <section className="container-site pt-12">
       <Link
