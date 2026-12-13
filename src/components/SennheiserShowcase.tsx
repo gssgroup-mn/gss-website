@@ -1,19 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sennheiserProducts as products, shopUrl } from "@/content/sennheiser";
 import type { Locale } from "@/content/site";
 import { basePath, t } from "@/lib/i18n";
 
 // Product showcase in the style of a fashion lookbook: the chosen headphone floats in the
 // centre, its neighbours wait blurred at the sides, and the model name sits large below.
-// No autoplay: the visitor moves it with the names, the arrows, a swipe or the arrow keys.
+// It moves on by itself every 2 s and pauses while the mouse is over the product or focus is inside;
+// no arrows or counter (by request); the names, a swipe or the arrow keys still move it.
+
+const INTERVAL = 2000;
 
 const L = {
   label: { mn: "Sennheiser Hearing", en: "Sennheiser Hearing" },
   shop: { mn: "Shop now", en: "Shop now" },
-  prev: { mn: "Өмнөх", en: "Previous" },
-  next: { mn: "Дараах", en: "Next" },
   carousel: { mn: "Sennheiser чихэвчнүүд", en: "Sennheiser headphones" },
 } as const;
 
@@ -29,13 +30,22 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
   const n = products.length;
   const go = (i: number) => setActive(((i % n) + n) % n);
   const startX = useRef<number | null>(null);
+  const [hovered, setHovered] = useState(false);
   const p = products[active];
+
+  useEffect(() => {
+    if (hovered || n < 2) return;
+    const id = window.setTimeout(() => setActive((a) => (a + 1) % n), INTERVAL);
+    return () => window.clearTimeout(id);
+  }, [active, hovered, n]);
 
   return (
     <section
       className="sh-showcase relative overflow-hidden bg-white"
       aria-roledescription="carousel"
       aria-label={t(L.carousel, lang)}
+      onFocus={() => setHovered(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHovered(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") go(active - 1);
         if (e.key === "ArrowRight") go(active + 1);
@@ -64,6 +74,8 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
         {/* Stage */}
         <div
           className="sh-stage relative mx-auto mt-6 lg:mt-0"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
           onPointerDown={(e) => (startX.current = e.clientX)}
           onPointerUp={(e) => {
             if (startX.current === null) return;
@@ -105,10 +117,14 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
 
         {/* Name, type and shop button */}
         <div className="relative z-20 mt-2 text-center">
-          <h2 className="sh-title uppercase" aria-live="polite">
-            {p.name}
-          </h2>
-          <p className="mt-2 text-sm text-steel">Sennheiser · {t(p.type, lang)}</p>
+          <div aria-live={hovered ? "polite" : "off"}>
+            <h2 key={p.id} className="sh-title sh-swap uppercase">
+              {p.name}
+            </h2>
+            <p key={`${p.id}-type`} className="sh-swap mt-2 text-sm text-steel">
+              Sennheiser · {t(p.type, lang)}
+            </p>
+          </div>
           <a
             href={shopUrl}
             target="_blank"
@@ -117,18 +133,6 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
           >
             {t(L.shop, lang)} <span aria-hidden="true">↗</span>
           </a>
-
-          <div className="mt-8 flex items-center justify-center gap-5">
-            <button type="button" onClick={() => go(active - 1)} aria-label={t(L.prev, lang)} className="sh-arrow">
-              ←
-            </button>
-            <span className="min-w-16 text-sm tabular-nums text-steel">
-              {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-            </span>
-            <button type="button" onClick={() => go(active + 1)} aria-label={t(L.next, lang)} className="sh-arrow">
-              →
-            </button>
-          </div>
         </div>
       </div>
     </section>

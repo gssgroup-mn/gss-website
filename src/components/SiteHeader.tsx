@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { company, pages, studioOpen, ui, type Locale, type Text } from "@/content/site";
+import { company, pages, solutionsComingSoon, studioOpen, ui, type Locale, type Text } from "@/content/site";
 import { href, otherLocale, t } from "@/lib/i18n";
 import Logo from "@/components/Logo";
 
@@ -87,7 +87,7 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
         <nav className="ml-auto hidden lg:block" aria-label="Main">
           <ul className="flex items-center gap-1" ref={navRef}>
             {nav.map((p) =>
-              p.slug === "solutions" && solutions ? (
+              p.slug === "solutions" && solutions && !solutionsComingSoon ? (
                 <li key={p.slug} className="relative">
                   <button
                     type="button"
@@ -221,7 +221,7 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
                       {t(p.title, lang)}
                     </Link>
                   )}
-                  {p.slug === "solutions" && "children" in p && (
+                  {p.slug === "solutions" && !solutionsComingSoon && "children" in p && (
                     <ul className="mb-2 ml-3 border-l border-line pl-3">
                       {p.children?.map((g) => (
                         <li key={g.slug}>
