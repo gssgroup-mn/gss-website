@@ -28,6 +28,9 @@ const ALL_TOOLS: { path: string[]; title: Text; desc: Text }[] = [
 const TOOLS = ALL_TOOLS.filter((x) => studioOpen || x.path[0] !== "studio");
 const TOOLS_LABEL: Text = { mn: "Төлөвлөх хэрэгсэл", en: "Planning tools" };
 
+// Sennheiser Hearing has its own top-level menu item (Partner Brands stays in the footer and on the home page).
+const SENNHEISER = { path: "solutions/sennheiser-hearing", title: { mn: "Sennheiser Hearing", en: "Sennheiser Hearing" } satisfies Text };
+
 export default function SiteHeader({ lang }: { lang: Locale }) {
   const pathname = usePathname() || `/${lang}/`;
   const [open, setOpen] = useState(false);
@@ -35,8 +38,14 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
   const navRef = useRef<HTMLUListElement>(null);
 
   const switchHref = pathname.replace(/^\/(mn|en)(?=\/|$)/, `/${otherLocale(lang)}`);
-  const NAV_ORDER = ["solutions", "tools", "projects", "about", "partners"];
-  const nav = NAV_ORDER.map((slug) => (slug === "tools" ? { slug: "tools", title: TOOLS_LABEL } : pages.find((p) => p.slug === slug && p.inNav))).filter(
+  const NAV_ORDER = ["solutions", "tools", "projects", "about", "sennheiser"];
+  const nav = NAV_ORDER.map((slug) =>
+    slug === "tools"
+      ? { slug: "tools", title: TOOLS_LABEL }
+      : slug === "sennheiser"
+        ? { slug: SENNHEISER.path, title: SENNHEISER.title }
+        : pages.find((p) => p.slug === slug && p.inNav),
+  ).filter(
     (p): p is NonNullable<typeof p> => Boolean(p),
   );
   const solutions = pages.find((p) => p.slug === "solutions");
@@ -64,7 +73,8 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
     };
   }, []);
 
-  const isActive = (slug: string) => pathname.startsWith(`/${lang}/${slug}`);
+  const isActive = (slug: string) =>
+    pathname.startsWith(`/${lang}/${slug}`) && !(slug === "solutions" && pathname.startsWith(`/${lang}/${SENNHEISER.path}`));
   const toolActive = TOOLS.some((x) => pathname.startsWith(`/${lang}/${x.path.join("/")}`));
 
   return (

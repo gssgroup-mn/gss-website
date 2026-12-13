@@ -6,16 +6,14 @@ import { heroSlides as slides } from "@/content/hero";
 import type { Locale } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 
-// Home page slider. Rules: 7 s per slide on desktop; pauses on hover or keyboard focus;
-// stops for good once the visitor picks a slide; Pause button (WCAG 2.2.2); no autoplay on
-// phones or with reduced motion (swipe instead). Text is HTML, never baked into images.
+// Home page slider. Rules: 7 s per slide on desktop, always running; pauses while the mouse
+// is over it or keyboard focus is inside it; no autoplay on phones or with reduced motion
+// (swipe instead). Text is HTML, never baked into images.
 
 const L = {
   label: { mn: "Онцлох мэдээлэл", en: "Highlights" },
   prev: { mn: "Өмнөх слайд", en: "Previous slide" },
   next: { mn: "Дараах слайд", en: "Next slide" },
-  pause: { mn: "Түр зогсоох", en: "Pause" },
-  play: { mn: "Үргэлжлүүлэх", en: "Play" },
   goto: { mn: "Слайд", en: "Slide" },
 } as const;
 
@@ -25,7 +23,6 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
   const n = slides.length;
   const [active, setActive] = useState(0);
   const [canAuto, setCanAuto] = useState(false);
-  const [stopped, setStopped] = useState(false); // visitor took over or pressed Pause
   const [hovered, setHovered] = useState(false);
   const startX = useRef<number | null>(null);
 
@@ -42,17 +39,14 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
     };
   }, []);
 
-  const running = canAuto && !stopped && !hovered && n > 1;
+  const running = canAuto && !hovered && n > 1;
   useEffect(() => {
     if (!running) return;
     const id = window.setTimeout(() => setActive((a) => (a + 1) % n), INTERVAL);
     return () => window.clearTimeout(id);
   }, [running, active, n]);
 
-  const pick = (i: number) => {
-    setStopped(true);
-    setActive(((i % n) + n) % n);
-  };
+  const pick = (i: number) => setActive(((i % n) + n) % n);
 
   return (
     <section
@@ -148,15 +142,6 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
               </li>
             ))}
           </ol>
-          {canAuto && (
-            <button
-              type="button"
-              onClick={() => setStopped((v) => !v)}
-              className="ml-auto text-sm font-medium text-steel underline-offset-4 hover:text-ink hover:underline"
-            >
-              {stopped ? t(L.play, lang) : t(L.pause, lang)}
-            </button>
-          )}
         </div>
       )}
     </section>
