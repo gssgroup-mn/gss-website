@@ -272,6 +272,51 @@ body:has(.theme-b) .hover\:text-tally:hover {
   justify-self: start;
 }
 .hero-slide.is-on .hero-media img { animation: sh-float 6s ease-in-out infinite; }
+/* Banner slide: a finished artwork edge to edge, the button under its lettering.
+   It fills the full slider height (set by the tallest slide), so no white bands show. */
+.hero-slide.is-banner {
+  position: relative;
+  padding: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #05070c;
+  overflow: hidden;
+}
+.hero-banner-frame { position: relative; }
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-banner-cta { padding: 1.25rem 1.5rem 1.5rem; }
+/* Wide screens only: below this the slider is much taller than the artwork,
+   and covering it would cut off the lettering, so the image stacks above the button. */
+@media (min-width: 1100px) {
+  .hero-banner-img { height: 100%; object-fit: cover; }
+  .hero-slide.is-banner {
+    display: block;
+    min-height: calc(100vw * 1124 / 2560);
+    container-type: size;
+  }
+  /* A box with the artwork's proportions that covers the slide, centred;
+     the button is placed inside it, so it stays under the lettering. */
+  .hero-banner-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 100cqh * 2560 / 1124);
+    aspect-ratio: 2560 / 1124;
+    transform: translate(-50%, -50%);
+  }
+  .hero-banner-cta {
+    position: absolute;
+    left: 10%;
+    top: 70%;
+    padding: 0;
+  }
+}
 .hero-dot {
   display: block;
   width: 0.625rem;
@@ -291,7 +336,7 @@ body:has(.theme-b) .hover\:text-tally:hover {
 .cs { min-height: calc(100vh - 72px); }
 /* Full-bleed pages run straight into the footer. */
 main:has(> .cs) + footer,
-main:has(> .sh-showcase) + footer { margin-top: 0; }
+main:has(.sh-showcase) + footer { margin-top: 0; }
 .cs-glow {
   position: absolute;
   inset: -20% -10% auto;

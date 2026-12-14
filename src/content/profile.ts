@@ -96,138 +96,175 @@ export type Milestone = {
 };
 
 /**
- * Company history, one card per year (from the profile deck).
- * Mongolian for 2024 and 2025 is from the translation doc; the other years were translated
- * by the developer and still need the senior sales manager's check.
+ * Company history, one card per event, word for word from "Website_orchuulga_1.docx" (the
+ * timeline picture and the 2024/2025 lines). English is the developer's translation.
  */
 export const history: Milestone[] = [
   {
     year: "1991",
     era: "group",
-    title: { mn: "Эхлэл", en: "The beginning" },
-    items: [{ mn: "Монголын анхны IT компаниудын нэг болж байгуулагдсан.", en: "One of the first IT companies established in Mongolia." }],
+    title: { mn: "МОНТЕЛ ХХК", en: "MONTEL LLC" },
+    items: [
+      { mn: "Монголын холбооны чиглэлийн анхны хувийн компани үүсгэн байгуулагдав.", en: "Founded as Mongolia's first private telecommunications company." },
+    ],
   },
   {
     year: "1993",
     era: "group",
-    title: { mn: "Анхны PBX", en: "First PBX" },
+    title: { mn: "ДОТУУР ХОЛБООНЫ СТАНЦ", en: "INTERCOM EXCHANGE" },
     items: [
-      { mn: "Panasonic-ийн анхны PBX станцыг импортолсон.", en: "Imported the first PBX from Panasonic." },
-      {
-        mn: "Интерком системийн станц: Монголд анхны PBX-ийг зохион бүтээж үйлдвэрлэн, 21 аймаг, 3 хотод суурилуулсан.",
-        en: "Intercom system station: designed and manufactured the first PBX in Mongolia, installed in 21 aimags and 3 cities.",
-      },
+      { mn: "Монголдоо анхны дотуур холбооны станцыг зохион бүтээн, үйлдвэрлэж 21 аймаг 3 хотод суурилуулав.", en: "Designed and manufactured Mongolia's first intercom exchange and installed it in 21 provinces and 3 cities." },
+    ],
+  },
+  {
+    year: "1993",
+    era: "group",
+    title: { mn: "PANASONIC", en: "PANASONIC" },
+    items: [
+      { mn: "Panasonic корпорациас Дотуур холбооны станцыг анх удаа импортлов.", en: "Imported an intercom exchange from Panasonic Corporation for the first time." },
     ],
   },
   {
     year: "2001",
     era: "group",
-    title: { mn: "Panasonic", en: "Panasonic" },
+    title: { mn: "ГЛОБАЛ ТЕЛЕКОМ ХХК", en: "GLOBAL TELECOM LLC" },
     items: [
-      {
-        mn: "Panasonic-ийн хэрэглээний бүтээгдэхүүнийг Монголын зах зээлд нийлүүлэх зорилгоор байгуулагдсан.",
-        en: "Established to distribute Panasonic consumer products to the Mongolian market.",
-      },
+      { mn: "Үүсгэн байгуулагдав. Panasonic-н холбооны тоног төхөөрөмжийн албан ёсны засвар үйлчилгээний төвийг байгуулав.", en: "Founded. Established the official service centre for Panasonic communications equipment." },
     ],
   },
   {
     year: "2007",
     era: "group",
-    title: { mn: "Үйлчилгээний төв", en: "Service center" },
-    items: [{ mn: "Монголд анхны Panasonic-ийн үйлчилгээний төвийг байгуулж нээсэн.", en: "Established and opened the first Panasonic service center in Mongolia." }],
+    title: { mn: "ГЛОБАЛ ЭЛЕКТРОНИКС ХХК", en: "GLOBAL ELECTRONICS LLC" },
+    items: [
+      { mn: "Panasonic-н гэр ахуйн барааг хэрэглэгчдэд хүргэх зорилгоор Глобал Электроникс ХХК-г байгуулав.", en: "Established Global Electronics LLC to bring Panasonic home appliances to customers." },
+    ],
   },
   {
     year: "2008",
     era: "group",
-    title: { mn: "Гэр ахуйн бараа", en: "Home appliances" },
-    items: [{ mn: "Гэр ахуйн цахилгаан барааг албан ёсоор нийлүүлж эхэлсэн.", en: "Started to distribute home appliances officially." }],
+    title: { mn: "PANASONIC ТӨВ", en: "PANASONIC CENTER" },
+    items: [
+      { mn: "Panasonic төвийг нээн гэр ахуйн цахилгаан барааг албан ёсны эрхтэйгээр борлуулж эхлэв.", en: "Opened the Panasonic Center and began selling home appliances as an authorised dealer." },
+    ],
   },
   {
-    year: "2012–2013",
+    year: "2012, 2013",
     era: "group",
-    title: { mn: "Телевиз, өргөн нэвтрүүлгийн бизнес", en: "TV & broadcasting business" },
+    title: { mn: "ТЕЛЕВИЗ, ӨРГӨН НЭВТРҮҮЛГИЙН БИЗНЕС", en: "TV AND BROADCASTING BUSINESS" },
     items: [
-      { mn: "Өргөн нэвтрүүлэг, мэргэжлийн аудио, видеоны бизнесийг эхлүүлсэн.", en: "Started the broadcast and professional audio-video business." },
-      { mn: "МҮОНРТ-ийн студи болон мастер контролын системийг HD болгон шинэчилсэн.", en: "Transformed the MNB studio and TV master control system into HD." },
+      { mn: "Өргөн нэвтрүүлэг, Мэргэжлийн дуу дүрсний бизнесийн үйл ажиллагааг эхлэв.", en: "Started the broadcasting and professional audio-visual business." },
+      { mn: "МҮОНРТ-ийн Студи, Телевизийн төв аппаратын системийг HD форматын системд шилжүүлэх төслийг гүйцэтгэв.", en: "Carried out the project to move MNB's studio and central TV control systems to HD." },
     ],
   },
   {
     year: "2014",
     era: "group",
-    title: { mn: "МҮОНРТ-ийн явуулын станц", en: "MNB OB van" },
+    title: { mn: "МҮОНРТ ЯВУУЛЫН СТАНЦ", en: "MNB OUTSIDE BROADCAST VAN" },
     items: [
-      {
-        mn: "Монголын анхны оптик кабелийн камертай явуулын станцын (OB van) шийдэл, интеграц, суурилуулалт.",
-        en: "Solution, integration and installation of Mongolia's first fibre-optic camera OB van.",
-      },
+      { mn: "Монголын анхны Fiber Optic буюу Шилэн кабелийн камертай HD форматын бага оврын Явуулын станцын шийдэл, интеграци, нийлүүлэлт, суурилалтыг гүйцэтгэв.", en: "Designed, integrated, supplied and installed Mongolia's first compact HD outside broadcast van with fibre-optic cameras." },
     ],
   },
   {
     year: "2015",
     era: "gss",
-    title: { mn: "GSS байгуулагдав", en: "GSS is founded" },
+    title: { mn: "ГЛОБАЛСМАРТ СОЛЬЮШН ХХК", en: "GLOBALSMART SOLUTION LLC" },
     items: [
-      { mn: "Глобал Телеком ХХК үйл ажиллагааныхаа цар хүрээг тэлэх зорилгоор GSS-ийг байгуулсан.", en: "Global Telecom LLC established GSS to broaden its business scope." },
-      {
-        mn: "«Талын нүүдэлчид — Торгоны зам»: археологийн судалгааны 10 жилийн ойд зориулсан Хятад–Монголын хамтарсан үзэсгэлэнг Panasonic-ийн дүрс дүрслэлийн бүтээгдэхүүнээр ивээн тэтгэсэн.",
-        en: "Nomads of the Steppes — The Silk Road: sponsored the Chinese–Mongolian exhibition for the 10th anniversary of archaeological research with Panasonic visual products.",
-      },
+      { mn: "Глобал Телеком ХХК нь бизнесийн цар хүрээг тэлэх зорилгоор Глобалсмарт Сольюшн ХХК болох охин компани байгуулав.", en: "Global Telecom LLC founded its subsidiary Globalsmart Solution LLC to expand the scope of its business." },
     ],
   },
   {
-    year: "2015–2016",
+    year: "2015",
     era: "gss",
-    title: { mn: "Контент үйлдвэрлэл", en: "Content production" },
+    title: { mn: "ИХ ТАЛЫН НҮҮДЭЛЧИД ба ТОРГОНЫ ЗАМ", en: "NOMADS OF THE GREAT STEPPE AND THE SILK ROAD" },
     items: [
-      {
-        mn: "Кино камер, гэрэлтүүлгийн тэргүүлэгч брэнд ARRI-ийн албан ёсны дистрибьютер болж, контент үйлдвэрлэлийн салбарт орсон.",
-        en: "Entered the content production business as an official distributor of ARRI, the leading brand of motion picture cameras and lighting.",
-      },
+      { mn: "Хятад Монголын хамтарсан Археологийн судалгааны 10 жилийн ойн үзэсгэлэнг Panasonic-н тоног төхөөрөмжөөр ивээн тэтгэн хамтран ажиллав.", en: "Sponsored and supported, with Panasonic equipment, the exhibition marking 10 years of joint Chinese–Mongolian archaeological research." },
+    ],
+  },
+  {
+    year: "2015, 2016",
+    era: "gss",
+    title: { mn: "ЭМСЯ ТЕЛЕМЕДИЦИН, БСШУЯ ТЕЛЕ-ХУРАЛ", en: "TELEMEDICINE AND TELECONFERENCING FOR TWO MINISTRIES" },
+    items: [
+      { mn: "Аймаг, дүүрэг, сум, өрхийн эмнэлгүүд болох нийт 12 цэг мөн Монгол улсын 5 их сургуулийн зайны сургалтын төвүүдэд Теле-хурлын тоног төхөөрөмж нийлүүлж суурилуулах төслийг гүйцэтгэв.", en: "Supplied and installed teleconferencing equipment at 12 provincial, district, soum and family hospitals for the Ministry of Health, and at the distance-learning centres of 5 Mongolian universities for the Ministry of Education." },
+    ],
+  },
+  {
+    year: "2016",
+    era: "gss",
+    title: { mn: "МОНГОЛЫН ЦАХИЛГААН ХОЛБОО ХК", en: "MONGOLIA TELECOM" },
+    items: [
+      { mn: "Аналоги кабелийн телевизийг тоон системд шилжүүлэх төслийг гүйцэтгэв.", en: "Carried out the project to move analogue cable television to a digital system." },
+    ],
+  },
+  {
+    year: "2017",
+    era: "gss",
+    title: { mn: "ARRI", en: "ARRI" },
+    items: [
+      { mn: "Motion picture камер, гэрэл гэрэлтүүлгээр Дэлхийн №1 үйлдвэрлэгч болох ARRI-н албан ёсны түнш болсоноор Content үйлдвэрлэлийн чиглэлийн бизнест хөл тавив.", en: "Became an official partner of ARRI, the world's leading maker of motion-picture cameras and lighting, and entered the content production business." },
     ],
   },
   {
     year: "2018",
     era: "gss",
-    title: { mn: "MNB World ба Sennheiser", en: "MNB World & Sennheiser" },
+    title: { mn: "MNB WORLD", en: "MNB WORLD" },
     items: [
-      { mn: "МҮОНРТ-ийн шинэ студийн аудио, видео системийн шийдэл, интеграц, суурилуулалт.", en: "Solution, integration and installation of the audio and video system for MNB's new studio." },
-      { mn: "Sennheiser-ийн албан ёсны онцгой дистрибьютер болсон.", en: "Became the official exclusive distributor of Sennheiser." },
+      { mn: "МҮОНРТ-ийн шинээр байгуулсан студийн дүрс болон дууны системийн шийдэл, интеграци, угсралт суурилуулалтыг хийж гүйцэтгэв.", en: "Designed, integrated and installed the video and audio systems for MNB's new studio." },
+      { mn: "MNB World нь Монгол улсыг дэлхийд сурталчилах цонх юм.", en: "MNB World is Mongolia's window to the world." },
+    ],
+  },
+  {
+    year: "2018",
+    era: "gss",
+    title: { mn: "SENNHEISER", en: "SENNHEISER" },
+    items: [
+      { mn: "Дууны тоног төхөөрөмж үйлдвэрлэгч Германы Sennheiser компаний Онцгой эрхт албан ёсны түнш болов.", en: "Became the exclusive official partner of Sennheiser, the German audio equipment maker." },
     ],
   },
   {
     year: "2020",
     era: "gss",
-    title: { mn: "Mackie", en: "Mackie" },
-    items: [{ mn: "Mackie-ийн албан ёсны онцгой дистрибьютер болсон.", en: "Became the official exclusive distributor of Mackie." }],
+    title: { mn: "MACKIE", en: "MACKIE" },
+    items: [
+      { mn: "Дууны тоног төхөөрөмж үйлдвэрлэгч Америкийн Loud Audio компаний Онцгой эрхт албан ёсны түнш болов.", en: "Became the exclusive official partner of LOUD Audio, the American audio equipment maker." },
+    ],
   },
   {
     year: "2021",
-    era: "gss",
-    title: { mn: "Глобал Нэгдэл", en: "Global Negdel" },
-    items: [{ mn: "GT, GE, GSS, GTE компаниудыг нэгтгэсэн Глобал Нэгдэл байгуулагдсан.", en: "Global Negdel was established, bringing together GT, GE, GSS and GTE." }],
+    era: "group",
+    title: { mn: "ГЛОБАЛ НЭГДЭЛ ХХК", en: "GLOBAL NEGDEL LLC" },
+    items: [
+      { mn: "Глобал Телеком", en: "Global Telecom" },
+      { mn: "Глобал Электроникс", en: "Global Electronics" },
+      { mn: "Глобалсмарт Сольюшн", en: "Globalsmart Solution" },
+      { mn: "Глобал Телеком Инженеринг", en: "Global Telecom Engineering" },
+      { mn: "Дээрх компаниудын бүрэлдэхүүнтэйгээр ГЛОБАЛ НЭГДЭЛ ХХК үүсгэн байгуулагдав.", en: "GLOBAL NEGDEL LLC was founded, bringing these companies together." },
+    ],
   },
   {
     year: "2022",
     era: "gss",
-    title: { mn: "Music Tribe ба Universal Audio", en: "Music Tribe & Universal Audio" },
+    title: { mn: "MUSIC TRIBE", en: "MUSIC TRIBE" },
     items: [
-      {
-        mn: "Аудио салбарын тэргүүлэгч брэнд Music Tribe болон Universal Audio-ийн албан ёсны эрх бүхий дистрибьютер болсон.",
-        en: "Became an official authorised distributor of Music Tribe and Universal Audio, leading brands in the audio industry.",
-      },
+      { mn: "Английн Midas, Klark Teknik, Lab Gruppen, Lake, Tannoy, Turbosound, TC Electronic, TC Helicon, Behringer, Bugera, Coolaudio, Auratone зэрэг брэнд бүтээгдэхүүнийг үйлдвэрлэгчийн албан ёсны түнш болов.", en: "Became an official partner of the maker of brands including Midas, Klark Teknik, Lab Gruppen, Lake, Tannoy, Turbosound, TC Electronic, TC Helicon, Behringer, Bugera, Coolaudio and Auratone." },
     ],
   },
   {
     year: "2024",
     era: "gss",
-    title: { mn: "Consumer Hearing", en: "Consumer hearing" },
-    items: [{ mn: "Sennheiser–Sonova Consumer Hearing-ийн албан ёсны дистрибьютер болов.", en: "Became an official distributor of Sennheiser–Sonova Consumer Hearing." }],
+    title: { mn: "SENNHEISER–SONOVA", en: "SENNHEISER–SONOVA" },
+    items: [
+      { mn: "Sennheiser–Sonova Consumer Hearing-ийн албан ёсны дистрибьютер болов.", en: "Became an official distributor of Sennheiser–Sonova Consumer Hearing." },
+    ],
   },
   {
     year: "2025",
     era: "gss",
-    title: { mn: "10 жилийн ой", en: "10th anniversary" },
-    items: [{ mn: "GSS 10 жилийн ойгоо тэмдэглэв.", en: "GSS celebrated its 10th anniversary." }],
+    title: { mn: "GSS 10 ЖИЛИЙН ОЙ", en: "GSS 10TH ANNIVERSARY" },
+    items: [
+      { mn: "GSS 10 жилийн ой", en: "GSS celebrated its 10th anniversary." },
+    ],
   },
 ];
 
@@ -365,7 +402,7 @@ const UB: Text = { mn: "Улаанбаатар", en: "Ulaanbaatar" };
 export const projects: Project[] = [
   { id: 1, name: { mn: "Мастер контрол өрөөний тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of master control room equipment" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
   { id: 2, name: { mn: "Мэдээллийн албаны тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of newsroom equipment" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2013, place: UB, brands: ["Panasonic", "Ross Video"], category: "broadcast" },
-  { id: 3, name: { mn: "HD Явуулын станц (OB VAN)", en: "HD outside broadcasting van" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2014, place: UB, brands: ["Panasonic"], category: "broadcast" },
+  { id: 3, name: { mn: "HD Явуулын станц (OB VAN)", en: "HD outside broadcasting van" }, customer: { mn: "Монголын Үндэсний Олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2014, place: UB, brands: ["Panasonic"], category: "broadcast" },
   { id: 4, name: { mn: "Мастер контролын өрөөний тоног төхөөрөмж нийлүүлэлт болон угсралт", en: "Supply and installation of master control room equipment" }, customer: { mn: "SBN телевиз", en: "SBN TV" }, year: 2014, place: UB, brands: ["Ross Video"], category: "broadcast" },
   { id: 5, name: { mn: "Мэргэжлийн дэлгэц нийлүүлэлт болон угсралт", en: "Supply and installation of professional displays" }, customer: { mn: "Боловсрол телевиз", en: "Education TV" }, year: 2015, place: UB, brands: ["Panasonic"], category: "display" },
   { id: 6, name: { mn: "Камерын систем нийлүүлэх", en: "Supply of a professional broadcast camera system" }, customer: { mn: "Mongol HD телевиз", en: "Mongol HD TV" }, year: 2015, place: UB, brands: ["Panasonic"], category: "broadcast" },
@@ -383,7 +420,7 @@ export const projects: Project[] = [
   { id: 18, name: { mn: "Арга хэмжээний танхимын аудио, видео систем", en: "Event hall AV system" }, customer: { mn: "Достык ресторан", en: "Dostyk Restaurant" }, year: 2022, place: { mn: "Баян-Өлгий", en: "Bayan-Ölgii" }, brands: ["Turbosound", "Midas", "Sennheiser", "ITC"], category: "audio" },
   { id: 19, name: { mn: "Студийн систем, тоног төхөөрөмж нийлүүлэлт болон суурилуулалт", en: "Supply and installation of a broadcast system" }, customer: { mn: "Premier Sports Network", en: "Premier Sports Network" }, year: 2023, place: UB, brands: ["Ross Video", "AJA", "Blackmagic Design", "Panasonic", "Canare"], category: "broadcast" },
   { id: 20, name: { mn: "Студийн камерын систем нийлүүлэх", en: "Supply of a broadcast camera system" }, customer: { mn: "TM телевиз", en: "TM Television" }, year: 2024, place: UB, brands: ["Blackmagic Design", "Fujinon", "X-Pert", "YoloLiv"], category: "broadcast" },
-  { id: 21, name: { mn: "Hyper Converged нэвтрүүлгийн систем", en: "Hyper-converged broadcast system" }, year: 2024, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Midas"], category: "broadcast" },
+  { id: 21, name: { mn: "(Hyper Converged) нэвтрүүлгийн систем", en: "Hyper-converged broadcast system" }, year: 2024, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Midas"], category: "broadcast" },
   { id: 22, name: { mn: "Аудио хурлын систем", en: "Audio conference system" }, customer: { mn: "Дэлхийн банк", en: "World Bank" }, year: 2025, place: UB, brands: ["Taiden"], category: "conference" },
   { id: 23, name: { mn: "Дотор, гадна LED систем", en: "Indoor and outdoor LED system" }, customer: { mn: "Эко Кар Центр", en: "Eco Car" }, year: 2025, place: UB, brands: ["ITC"], category: "display" },
   { id: 24, name: { mn: "Видео систем", en: "Video system" }, customer: { mn: "Монгол Улсын Дээд шүүх", en: "Supreme Court of Mongolia" }, year: 2025, place: UB, brands: ["Blackmagic Design"], category: "broadcast" },

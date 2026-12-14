@@ -7,8 +7,8 @@ import { history } from "@/content/profile";
 const L = {
   title: { mn: "Бидний түүх", en: "Our history" },
   lead: {
-    mn: "1991 онд Монголын анхны IT компаниудын нэг болж эхэлсэн замаас GSS-ийн 10 жил хүртэл.",
-    en: "From one of Mongolia's first IT companies in 1991 to ten years of GSS.",
+    mn: "1991 онд Монголын холбооны чиглэлийн анхны хувийн компаниас эхэлсэн замаас GSS-ийн 10 жил хүртэл.",
+    en: "From Mongolia's first private telecommunications company in 1991 to ten years of GSS.",
   },
   group: { mn: "Группийн түүх", en: "The group" },
   gss: { mn: "GSS, 2015 оноос", en: "GSS, since 2015" },
@@ -145,7 +145,7 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
                 const dist = Math.min(1, Math.abs(i - pos));
                 return (
                   <li
-                    key={m.year}
+                    key={`${m.year}-${m.title.en}`}
                     aria-current={on ? "step" : undefined}
                     className="relative w-[78vw] shrink-0 snap-center sm:w-[300px]"
                   >

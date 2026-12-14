@@ -31,3 +31,97 @@ export const sennheiserProducts: ShowcaseProduct[] = [
     image: "hd-660s2",
   },
 ];
+
+// ---------------------------------------------------------------------------------------------
+// Intro and product categories, word for word from "Sennheiser_Hearing.docx".
+// Hearing Solutions has English only so far (from the doc's category picture); the senior sales
+// manager will send the Mongolian, which replaces the `mn` text below.
+
+export const sennheiserIntro = {
+  title: { mn: "Sennheiser Hearing – Experience Sound Like Never Before", en: "Sennheiser Hearing – Experience Sound Like Never Before" } as Text,
+  body: {
+    mn: [
+      "1945 онд үүсгэн байгуулагдсан Sennheiser брэнд нь дэлхийн аудио технологийн салбарт тэргүүлэгч брэндүүдийн нэг бөгөөд дуу авианы дээд зэргийн чанар, шинэлэг технологи, сонсох онцгой мэдрэмжийг хэрэглэгчдэд хүргэдгээрээ дэлхийд танигдсан юм.",
+      "Sennheiser брэнд нь олон арван жилийн туршлага, инженерчлэлийн ур чадвар, тасралтгүй хөгжүүлэлтийг орчин үеийн дэвшилтэт технологитой хослуулан аудио технологийн салбарт шинэ стандартыг тодорхойлсоор байна.",
+      "Хөгжмийн хамгийн нарийн өнгө аясыг мэдрэх, өдөр тутмын харилцаанд яриаг тод сонсох гээд дуу авиатай холбоотой бүхий л хэрэглээнд Sennheiser чанар, тав тух, сонсох онцгой мэдрэмжийг эрхэмлэдэг.",
+    ],
+    en: [
+      "With a legacy of innovation and excellence since 1945, Sennheiser is one of the world's leading audio brands, renowned for delivering exceptional sound quality and outstanding listening experiences.",
+      "Combining decades of audio expertise with cutting-edge technology, Sennheiser brings premium sound into everyday life through a diverse range of consumer products, including over-ear and in-ear headphones, wireless earbuds, soundbars, and hearing solutions.",
+      "From immersive music experiences to clearer conversations and enhanced everyday listening, Sennheiser is committed to making every sound experience more enjoyable, personal, and meaningful.",
+    ],
+  },
+  closing: { mn: "Sennheiser – Building the Future of Audio.", en: "Sennheiser – Building the Future of Audio." } as Text,
+  categoriesTitle: { mn: "Бүтээгдэхүүний төрлүүд", en: "Product Categories" } as Text,
+};
+
+export type SennheiserCategory = {
+  id: string;
+  title: string;
+  tagline?: Text;
+  body: { mn: string[]; en: string[] };
+  image: string;
+};
+
+export const sennheiserCategories: SennheiserCategory[] = [
+  {
+    id: "headphones",
+    title: "Wireless & Wired Headphones",
+    tagline: { mn: "Don't just listen to your music. Feel it.", en: "Don't just listen to your music. Feel it." },
+    body: {
+      mn: [
+        "80 гаруй жилийн турш Sennheiser нь аудио технологийн салбарт өндөр чанар, шинэлэг шийдэл, инженерчлэлийн ур чадвараараа тэргүүлж, мэргэжлийн түвшний дуугаралтыг өдөр тутмын хэрэглээний тав тухтай хослуулсан чихэвчийг бүтээсээр ирсэн.",
+        "Найдвартай ажиллагаа, хэрэглэхэд хялбар байдал, дуу авианы гайхалтай чанарыг хослуулсан Sennheiser-ийн чихэвчнүүд нь хөгжмийн жинхэнэ таашаалыг бүрэн мэдрэх боломжийг танд олгоно.",
+      ],
+      en: [
+        "For over 80 years, Sennheiser has set the standard for audio excellence, crafting headphones that bridge the gap between professional-grade performance and everyday listening pleasure.",
+        "Reliable and easy to handle, Sennheiser's wireless headphones truly unleash the joy of sound.",
+      ],
+    },
+    image: "accentum-plus",
+  },
+  {
+    id: "earbuds",
+    title: "True Wireless Earbuds",
+    tagline: { mn: "Earbuds that put sound first.", en: "Earbuds that put sound first." },
+    body: {
+      mn: [
+        "Sennheiser-ийн шинэ үеийн утасгүй чихэвчнүүд нь дэвшилтэт аудио технологи, инновацыг хослуулж, хаана ч, хэзээ ч хөгжмийг өндөр чанартай сонсох боломжийг бүрдүүлнэ.",
+        "Хэрэглэгчдийн төрөл бүрийн хэрэгцээ, хүсэл сонирхол, үнийн сонголтод нийцүүлэн загвар бүрийг нарийн боловсруулж, дуу авианы чанар болон хэрэглээний тав тухыг эрхэмлэн бүтээсэн. Ингэснээр хүн бүр өөрийн хэрэгцээнд тохирсон Sennheiser-ийн сонсох онцгой мэдрэмжийг мэдрэх боломжтой.",
+      ],
+      en: [
+        "Enjoy the best listening experience anytime, anywhere, thanks to the leading audio technology and innovation in our new series of earbuds. Each new pair has been carefully developed to cater to all price points and feature requirements.",
+      ],
+    },
+    image: "momentum-tw5",
+  },
+  {
+    id: "audiophiles",
+    title: "Audiophiles",
+    tagline: { mn: "Дуу авианы төгс чанар. Хөгжмийн жинхэнэ мэдрэмж.", en: "Our ultimate, industry-reference headphones." },
+    body: {
+      mn: [
+        "Sennheiser-ийн Аудиофил чихэвчнүүд нь дуу авиаг үнэн зөв, эх хувилбарт нь аль болох ойр сонсгохоос илүү өргөн хүрээний мэдрэмжийг бий болгодог. Энэ нь бичлэг бүрд шингэсэн хөгжмийн өнгө аяс, нарийн деталь, тухайн агшны сэтгэл хөдлөлийг гүн гүнзгий мэдрэх онцгой туршлага юм.",
+        "Тухайн дуу хөгжимд ямар нэгэн өнгө нэмэхгүй, эх бичлэгийн жинхэнэ төрхийг алдагдуулахгүйгээр хамгийн тэнцвэртэй, нарийвчлалтайгаар хүргэх нь Sennheiser-ийн эрхэм зорилго билээ.",
+      ],
+      en: [
+        "The audiophile journey goes far beyond the faithful reproduction of sound. It is the desire to connect with each recorded moment in time on the deepest emotional level. Doing so is an achievement of perfect equilibrium—neither adding to nor detracting from a source of the highest integrity. This is an adventure so ambitious that we have dedicated our entire purpose to it. Join us and you can, too.",
+      ],
+    },
+    image: "hd-800s",
+  },
+  {
+    id: "hearing-solutions",
+    title: "Hearing Solutions",
+    body: {
+      // TODO: Mongolian from the senior sales manager.
+      mn: [
+        "Explore innovative hearing solutions designed to enhance speech clarity, support everyday communication, and help people stay connected to the sounds that matter.",
+      ],
+      en: [
+        "Explore innovative hearing solutions designed to enhance speech clarity, support everyday communication, and help people stay connected to the sounds that matter.",
+      ],
+    },
+    image: "all-day-clear",
+  },
+];

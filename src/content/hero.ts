@@ -14,6 +14,12 @@ export type HeroSlide = {
   imageAlt?: string;
   /** A wide, short product (rack unit): the image runs full width under the text. */
   wide?: boolean;
+  /**
+   * A finished banner with its own lettering (public/products/<banner>-2560.webp and -1280.webp).
+   * It fills the slide edge to edge; title and lead are kept for screen readers and search only,
+   * and the button sits under the banner's lettering.
+   */
+  banner?: string;
 };
 
 export const heroSlides: HeroSlide[] = [
@@ -38,8 +44,8 @@ export const heroSlides: HeroSlide[] = [
       en: "Sennheiser's new flagship: all-new 8-microphone noise cancelling, up to 57 hours per charge and a user-replaceable battery.",
     },
     cta: { label: { mn: "Онлайн дэлгүүрээс үзэх", en: "Shop now" }, href: "https://globalstore.mn/t/audio/headphones" },
-    image: "momentum-5",
-    imageAlt: "Sennheiser MOMENTUM 5 Wireless",
+    banner: "m5-banner",
+    imageAlt: "Sennheiser MOMENTUM 5 Wireless — optimized for Dolby Atmos",
   },
   {
     id: "blackmagic-switch-820",
