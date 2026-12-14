@@ -6,6 +6,7 @@ import LedCalculator from "@/components/LedCalculator";
 import LiveAudioSolution from "@/components/LiveAudioSolution";
 import ConferenceRooms from "@/components/ConferenceRooms";
 import SennheiserShowcase from "@/components/SennheiserShowcase";
+import SennheiserInfo from "@/components/SennheiserInfo";
 import ComingSoon from "@/components/ComingSoon";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
@@ -113,7 +114,12 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
   studio: (lang) => (studioOpen ? <StageStudio lang={lang} /> : <StudioClosed lang={lang} />),
   "solutions/proav/professional-audio": (lang) => <LiveAudioSolution lang={lang} />,
   "solutions/corporate/conference-rooms": (lang) => <ConferenceRooms lang={lang} />,
-  "solutions/sennheiser-hearing": (lang) => <SennheiserShowcase lang={lang} />,
+  "solutions/sennheiser-hearing": (lang) => (
+    <>
+      <SennheiserShowcase lang={lang} />
+      <SennheiserInfo lang={lang} />
+    </>
+  ),
   "solutions/corporate/displays-led-projection": (lang) => (
     <section className="container-site pt-12">
       <Link

@@ -291,7 +291,7 @@ body:has(.theme-b) .hover\:text-tally:hover {
 .cs { min-height: calc(100vh - 72px); }
 /* Full-bleed pages run straight into the footer. */
 main:has(> .cs) + footer,
-main:has(> .sh-showcase) + footer { margin-top: 0; }
+main:has(.sh-showcase) + footer { margin-top: 0; }
 .cs-glow {
   position: absolute;
   inset: -20% -10% auto;
