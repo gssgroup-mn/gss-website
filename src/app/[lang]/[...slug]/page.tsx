@@ -5,12 +5,14 @@ import InquiryForm from "@/components/InquiryForm";
 import LedCalculator from "@/components/LedCalculator";
 import LiveAudioSolution from "@/components/LiveAudioSolution";
 import ConferenceRooms from "@/components/ConferenceRooms";
+import SennheiserShowcase from "@/components/SennheiserShowcase";
+import ComingSoon from "@/components/ComingSoon";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
 import { PartnerBrands } from "@/components/PartnerBrands";
 import { solutionPages } from "@/content/profile";
-import { findByPath, flatten, locales, redirects, studioOpen, ui, type Locale, type Text } from "@/content/site";
+import { findByPath, flatten, locales, redirects, solutionsComingSoon, studioOpen, ui, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 
 const isStaging = process.env.NEXT_PUBLIC_STAGING === "1";
@@ -37,8 +39,18 @@ const solutionContent: Text = {
 
 const formPages = new Set(["contact"]);
 
+// Solution pages that stay open while the rest show "Coming soon": Sennheiser Hearing, and the
+// meeting-room planner, which the Planning tools menu links to.
+const stillOpen = new Set(["solutions/sennheiser-hearing", "solutions/corporate/conference-rooms"]);
+
 // Pages that carry their own quote button; the generic band below would repeat it.
-const ownCta = new Set(["studio", "led-calculator", "solutions/proav/professional-audio", "solutions/corporate/conference-rooms"]);
+const ownCta = new Set([
+  "studio",
+  "led-calculator",
+  "solutions/proav/professional-audio",
+  "solutions/corporate/conference-rooms",
+  "solutions/sennheiser-hearing",
+]);
 
 /** A page that moved in the Dec 2026 menu change: static HTML redirect (works on GitHub Pages). */
 function Moved({ to, lang }: { to: string; lang: Locale }) {
@@ -101,6 +113,7 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
   studio: (lang) => (studioOpen ? <StageStudio lang={lang} /> : <StudioClosed lang={lang} />),
   "solutions/proav/professional-audio": (lang) => <LiveAudioSolution lang={lang} />,
   "solutions/corporate/conference-rooms": (lang) => <ConferenceRooms lang={lang} />,
+  "solutions/sennheiser-hearing": (lang) => <SennheiserShowcase lang={lang} />,
   "solutions/corporate/displays-led-projection": (lang) => (
     <section className="container-site pt-12">
       <Link
@@ -132,6 +145,9 @@ export default async function Page({ params }: Props) {
   const found = findByPath(slug);
   if (!found) notFound();
   const { node, parents, path } = found;
+  if (solutionsComingSoon && path[0] === "solutions" && !stillOpen.has(path.join("/"))) {
+    return <ComingSoon lang={lang} />;
+  }
   const children = node.children ?? [];
   const isSolutionLeaf = path[0] === "solutions" && children.length === 0;
   const key = path.join("/");
