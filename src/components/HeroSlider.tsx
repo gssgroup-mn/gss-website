@@ -14,7 +14,7 @@ const L = {
   label: { mn: "Онцлох мэдээлэл", en: "Highlights" },
 } as const;
 
-const INTERVAL = 2000;
+const INTERVAL = 4500;
 
 export default function HeroSlider({ lang }: { lang: Locale }) {
   const n = slides.length;
