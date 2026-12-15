@@ -15,6 +15,9 @@ const CABS = [
   { id: "960x960", w: 960, h: 960, env: ["outdoor"] as Env[] },
 ];
 const PITCH: Record<Env, number[]> = { indoor: [1.2, 1.5, 1.9, 2.5, 2.9, 3.9], outdoor: [3.9, 4.8, 6.6, 8, 10] };
+/** Pitches made for one cabinet size, set by GSS's senior engineer. They replace the environment's list. */
+const CAB_PITCH: Record<string, number[]> = { "960x960": [2.5, 3, 4, 6, 8] };
+const pitchesFor = (env: Env, cabId: string) => (env === "outdoor" && CAB_PITCH[cabId]) || PITCH[env];
 
 const L = {
   env: { mn: "Орчин", en: "Environment" },
@@ -50,15 +53,28 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
 
   const cabs = CABS.filter((c) => c.env.includes(env));
   const cab = cabs.find((c) => c.id === cabId) ?? cabs[0];
-  const pitch = PITCH[env].includes(pitchSel) ? pitchSel : PITCH[env][env === "indoor" ? 3 : 2];
+  const pitches = pitchesFor(env, cab.id);
+  const pitch = pitches.includes(pitchSel) ? pitchSel : pitches[Math.min(pitches.length - 1, env === "indoor" ? 3 : 2)];
   const cols = Math.max(1, Math.round((w * 1000) / cab.w));
   const rows = Math.max(1, Math.round((h * 1000) / cab.h));
   const rw = (cols * cab.w) / 1000;
   const rh = (rows * cab.h) / 1000;
   const pxW = cols * Math.round(cab.w / pitch);
   const pxH = rows * Math.round(cab.h / pitch);
-  const vbW = rw + 1.4;
-  const vbH = Math.max(rh, 1.75) + 0.15;
+  // Drawing space in metres: the wall at x 0…rw, the floor at y = H0, the person to the right.
+  const H0 = Math.max(rh, 1.75);
+  const fs = Math.max(rw + 1.4, H0) / 24; // label size, so text stays readable at any wall size
+  const px = rw + Math.max(0.6, fs * 1.5); // the person's left edge: clear of the wall and its label
+  const W0 = px + Math.max(0.8, 0.25 + fs * 1.4); // room for the person and the "1.75 м" label
+  const mL = fs * 2.4;
+  const mT = fs * 2.2;
+  const vbX = -mL;
+  const vbY = -mT;
+  const vbW = W0 + mL;
+  const vbH = H0 + mT + 0.15;
+  const top = H0 - rh;
+  const tick = fs * 0.35;
+  const dim = "#cfe7ff";
   const step = (set: (f: (v: number) => number) => void, d: number) => () => set((v) => Math.min(30, Math.max(1, +(v + d).toFixed(1))));
 
   const res = [
@@ -122,7 +138,7 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
         <div className={card}>
           <p className={label}>{tt(L.pitch)}</p>
           <div className="flex flex-wrap gap-2">
-            {PITCH[env].map((p) => (
+            {pitches.map((p) => (
               <button key={p} type="button" className={opt(p === pitch)} aria-pressed={p === pitch} onClick={() => setPitch(p)}>
                 P{p}
               </button>
@@ -133,18 +149,47 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
 
       <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-5">
         <div className="overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_100%,#16202c,#0c1016_70%)] px-6 pb-6 pt-8">
-          <svg viewBox={`0 0 ${vbW} ${vbH}`} className="block h-[300px] w-full" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`${rw.toFixed(2)} × ${rh.toFixed(2)} м`}>
-            <rect x="0" y={vbH - rh} width={rw} height={rh} fill="#0d2236" stroke="#7cc6ff" strokeWidth={vbH / 150} />
+          <svg viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`} className="block h-[320px] w-full" preserveAspectRatio="xMidYMax meet" role="img" aria-label={`${rw.toFixed(2)} × ${rh.toFixed(2)} м`}>
+            <rect x="0" y={top} width={rw} height={rh} fill="#0d2236" stroke="#7cc6ff" strokeWidth={vbH / 150} />
             {Array.from({ length: cols - 1 }, (_, k) => (
-              <line key={`c${k}`} x1={((k + 1) * cab.w) / 1000} x2={((k + 1) * cab.w) / 1000} y1={vbH - rh} y2={vbH} stroke="#2f7fc0" strokeWidth={vbH / 400} />
+              <line key={`c${k}`} x1={((k + 1) * cab.w) / 1000} x2={((k + 1) * cab.w) / 1000} y1={top} y2={H0} stroke="#2f7fc0" strokeWidth={vbH / 400} />
             ))}
             {Array.from({ length: rows - 1 }, (_, k) => (
-              <line key={`r${k}`} x1="0" x2={rw} y1={vbH - rh + ((k + 1) * cab.h) / 1000} y2={vbH - rh + ((k + 1) * cab.h) / 1000} stroke="#2f7fc0" strokeWidth={vbH / 400} />
+              <line key={`r${k}`} x1="0" x2={rw} y1={top + ((k + 1) * cab.h) / 1000} y2={top + ((k + 1) * cab.h) / 1000} stroke="#2f7fc0" strokeWidth={vbH / 400} />
             ))}
-            <g transform={`translate(${rw + 0.6} ${vbH - 1.75}) scale(${1.75 / 60})`} aria-label={tt(L.person)}>
-              <circle cx="10" cy="6" r="5" fill="#9aa6b4" />
-              <path d="M4 14h12l-1 22h-2l-1 24H8L7 36H5z" fill="#9aa6b4" />
+
+            {/* Width, above the screen */}
+            <g stroke={dim} strokeWidth={fs / 14}>
+              <line x1="0" x2={rw} y1={top - fs * 0.7} y2={top - fs * 0.7} />
+              <line x1="0" x2="0" y1={top - fs * 0.7 - tick} y2={top - fs * 0.7 + tick} />
+              <line x1={rw} x2={rw} y1={top - fs * 0.7 - tick} y2={top - fs * 0.7 + tick} />
             </g>
+            <text x={rw / 2} y={top - fs * 1.05} fontSize={fs} fill={dim} textAnchor="middle" fontWeight="600">
+              {rw.toFixed(2)} м
+            </text>
+
+            {/* Height, beside the screen */}
+            <g stroke={dim} strokeWidth={fs / 14}>
+              <line x1={-fs * 0.7} x2={-fs * 0.7} y1={top} y2={H0} />
+              <line x1={-fs * 0.7 - tick} x2={-fs * 0.7 + tick} y1={top} y2={top} />
+              <line x1={-fs * 0.7 - tick} x2={-fs * 0.7 + tick} y1={H0} y2={H0} />
+            </g>
+            <text x={-fs * 1.05} y={top + rh / 2} fontSize={fs} fill={dim} textAnchor="middle" fontWeight="600" transform={`rotate(-90 ${-fs * 1.05} ${top + rh / 2})`}>
+              {rh.toFixed(2)} м
+            </text>
+
+            {/* Floor */}
+            <line x1={-mL} x2={W0} y1={H0} y2={H0} stroke="#2a3542" strokeWidth={fs / 16} />
+
+            {/* A 1.75 m person for scale: drawn 50 × 175 units = 0.5 × 1.75 m */}
+            <g transform={`translate(${px} ${H0 - 1.75}) scale(0.01)`} aria-label={tt(L.person)} fill="#9aa6b4">
+              <ellipse cx="25" cy="11" rx="8.5" ry="10.5" />
+              <rect x="21.5" y="20" width="7" height="7" rx="2" />
+              <path d="M15 27C9 28 6 31 5 37L1.5 80C1.3 84 6.3 84.5 6.8 80.5L10.5 46L11 92L12 168C12 174 22 174 22 168L23.6 102H26.4L28 168C28 174 38 174 38 168L39 92L39.5 46L43.2 80.5C43.7 84.5 48.7 84 48.5 80L45 37C44 31 41 28 35 27Z" />
+            </g>
+            <text x={px + 0.25} y={H0 - 1.75 - fs * 0.35} fontSize={fs * 0.8} fill="#9aa6b4" textAnchor="middle">
+              1.75 м
+            </text>
           </svg>
         </div>
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
