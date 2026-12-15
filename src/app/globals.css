@@ -167,8 +167,8 @@ body:has(.theme-b) .hover\:text-tally:hover {
 /* ---------- Sennheiser Hearing showcase ---------- */
 
 .sh-name {
-  font-family: "Oswald", var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: transparent;
   -webkit-text-stroke: 1px rgb(23 33 44 / 0.35);
   transition: color 0.3s, -webkit-text-stroke-color 0.3s;
@@ -222,9 +222,9 @@ body:has(.theme-b) .hover\:text-tally:hover {
   z-index: 0;
 }
 .sh-title {
-  font-family: "Oswald", var(--font-display);
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-size: clamp(1.75rem, 4.4vw, 3.5rem);
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--color-ink);
@@ -491,3 +491,20 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
 @media (max-width: 640px) { .ah-eq span:nth-child(n + 33) { display: none; } }
 /* Partner logos are dark-on-light files: show them white on the dark theme */
 .brand-on-dark { filter: brightness(0) invert(1); opacity: 0.75; }
+
+/* ---------- Design A: About timeline ---------- */
+.tl { position: relative; }
+.tl-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-1px);
+  background: linear-gradient(180deg, rgb(58 168 255 / 0), #3aa8ff 6%, #2fd3a0 40%, #9b7bff 70%, #ffb04a 94%, rgb(255 176 74 / 0)); }
+.tl-row { display: grid; grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); align-items: center; position: relative; }
+.tl-row + .tl-row { margin-top: -28px; }
+.tl-dot { grid-column: 2; grid-row: 1; justify-self: center; }
+.tl-l { grid-column: 1; grid-row: 1; text-align: right; }
+.tl-r { grid-column: 3; grid-row: 1; }
+@media (max-width: 760px) {
+  .tl-line { left: 20px; }
+  .tl-row { grid-template-columns: 40px minmax(0, 1fr); }
+  .tl-row + .tl-row { margin-top: 20px; }
+  .tl-dot { grid-column: 1; }
+  .tl-l, .tl-r { grid-column: 2 !important; text-align: left !important; }
+}

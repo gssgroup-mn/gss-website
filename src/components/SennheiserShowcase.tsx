@@ -129,7 +129,7 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
             href={shopUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-night px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-night-2"
+            className="soft-btn-ink mt-7 inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold uppercase tracking-wider transition"
           >
             {t(L.shop, lang)} <span aria-hidden="true">↗</span>
           </a>
