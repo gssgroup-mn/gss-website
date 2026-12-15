@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { contact, eventImage, events, projectImage, projects, solutionText, type SolutionKey } from "@/content/profile";
@@ -26,17 +27,38 @@ const WORK: Text[] = [
 const allBrands = brandGroups.flatMap((g) => g.brands);
 const brandByName = (n: string) => allBrands.find((b) => b.name === n);
 
+const host = (u: string) => u.replace(/^https?:\/\/(www\.|global\.)?/, "").split("/")[0];
+
 function BrandTile({ name }: { name: string }) {
-  const b = brandByName(name);
   return (
     <div className="flex h-[110px] items-center justify-center rounded-xl border border-line bg-surface px-4">
-      {b?.logo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={`${basePath}/brands/${b.logo}`} alt={name} loading="lazy" className="brand-on-dark max-h-[30px] max-w-[150px] object-contain" />
-      ) : (
-        <span className="font-display text-xl font-bold text-[#c9d1da]">{name}</span>
-      )}
+      <BrandMark name={name} />
     </div>
+  );
+}
+
+function BrandMark({ name }: { name: string }) {
+  const b = brandByName(name);
+  return b ? <BrandLogo b={b} /> : <span className="font-display text-[17px] font-semibold text-[#cfd6de]">{name}</span>;
+}
+
+function PartnerTile({ b }: { b: { name: string; site: string } }) {
+  const inner = (
+    <>
+      <div className="flex flex-1 items-center justify-center px-5">
+        <BrandMark name={b.name} />
+      </div>
+      <div className="flex items-center justify-between border-t border-white/[0.06] px-4 py-2.5 text-[12px] text-steel">
+        <span className="truncate">{b.site ? host(b.site) : b.name}</span>
+        {b.site && <span className="text-accent opacity-0 transition group-hover:opacity-100">↗</span>}
+      </div>
+    </>
+  );
+  const cls = "group flex h-[124px] flex-col sm:h-[148px] overflow-hidden rounded-[14px] border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-[#141a23]";
+  return b.site ? (
+    <a href={b.site} target="_blank" rel="noopener noreferrer" title={b.name} className={cls}>{inner}</a>
+  ) : (
+    <div className={cls}>{inner}</div>
   );
 }
 
@@ -133,29 +155,41 @@ export function SolutionDetailPage({ k, lang }: { k: SolutionKey; lang: Locale }
 
 /* ------------------------------------------------------------------ Partners */
 
+const gid = (en: string) => en.toLowerCase().replace(/[^a-z]+/g, "-");
+
 export function PartnersPage({ lang }: { lang: Locale }) {
+  const total = brandGroups.reduce((n, g) => n + g.brands.length, 0);
   return (
     <>
       <section className={`${wrap} pt-16 md:pt-20`}>
         <Crumbs lang={lang} items={[{ label: { mn: "Хамтрагч брэндүүд", en: "Partner brands" } }]} />
         <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{lang === "mn" ? "Хамтрагч брэндүүд" : "Partner brands"}</h1>
         <p className="mt-5 max-w-[700px] text-lg text-steel">
-          {lang === "mn" ? "Бидний албан ёсоор төлөөлдөг брэндүүд." : "The brands we officially represent."}
+          {lang === "mn"
+            ? `Дэлхийн тэргүүлэгч ${total} брэндийг Монголд албан ёсоор төлөөлдөг.`
+            : `We officially represent ${total} leading brands in Mongolia.`}
         </p>
+        <nav className="mt-8 flex flex-wrap gap-2">
+          {brandGroups.map((g) => (
+            <a key={g.title.en} href={`#${gid(g.title.en)}`} className="nav-pill rounded-full border border-line px-4 py-2 text-[14px] text-[#c9d1da]">
+              {t(g.title, lang)} <span className="ml-1 text-steel">{g.brands.length}</span>
+            </a>
+          ))}
+        </nav>
       </section>
-      {brandGroups.map((g) => (
-        <section key={g.title.en} className={`${wrap} pt-16`}>
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-[22px] font-semibold">{t(g.title, lang)}</h2>
-            <span className="text-sm text-steel">
+      {brandGroups.map((g, i) => (
+        <section key={g.title.en} id={gid(g.title.en)} className={`${wrap} scroll-mt-28 pt-16`}>
+          <div className="mb-6 flex items-center gap-4">
+            <span className="font-display text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <h2 className="flex-1 text-[20px] font-semibold sm:flex-none sm:text-[22px]">{t(g.title, lang)}</h2>
+            <span className="hidden h-px flex-1 bg-white/10 sm:block" />
+            <span className="whitespace-nowrap text-sm text-steel">
               {g.brands.length} {lang === "mn" ? "брэнд" : "brands"}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             {g.brands.map((b) => (
-              <a key={b.name} href={b.site} target="_blank" rel="noopener noreferrer" title={b.name}>
-                <BrandTile name={b.name} />
-              </a>
+              <PartnerTile key={b.name} b={b} />
             ))}
           </div>
         </section>

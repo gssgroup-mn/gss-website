@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { approach, approachLead, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
@@ -57,17 +58,12 @@ const allBrands = brandGroups.flatMap((g) => g.brands);
 export function BrandMarquee() {
   return (
     <div className="brand-marquee">
-      <div className="brand-marquee-track" style={{ animationDuration: "60s" }}>
+      <div className="brand-marquee-track" style={{ animationDuration: "90s" }}>
         {[0, 1].map((c) => (
           <ul key={c} aria-hidden={c === 1 ? true : undefined} className="flex shrink-0 items-center">
             {allBrands.map((b) => (
-              <li key={b.name} className="flex h-16 items-center px-9">
-                {b.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`${basePath}/brands/${b.logo}`} alt={c === 1 ? "" : b.name} className="brand-on-dark max-h-[30px] max-w-[140px] object-contain" />
-                ) : (
-                  <span className="whitespace-nowrap font-display text-xl font-bold text-[#c9d1da]">{b.name}</span>
-                )}
+              <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
+                <BrandLogo b={b} size="strip" decorative={c === 1} />
               </li>
             ))}
           </ul>
