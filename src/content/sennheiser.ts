@@ -162,8 +162,7 @@ export const sennheiserCategories: SennheiserCategory[] = [
         "AMBEO Soundbars deliver a breathtaking cinematic experience that guarantees movie nights will never be the same again. Experience unique immersive sound from a single device that recreates a full home theater with the viewer right at the center of the action. All this without any complicated setup process, because our advanced self-calibration learns the acoustics of the room and generates virtual speakers.",
       ],
     },
-    // Shown full width: the official AMBEO Soundbars category display (PDF), uncropped.
-    banner: "ambeo-banner",
+    image: "ambeo-soundbars",
   },
   {
     id: "hearing-solutions",
