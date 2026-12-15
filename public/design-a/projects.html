@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GSS — Төслүүд</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#f3f5f8;text-decoration:none}a:hover{color:#7cc6ff}
+.brandlogo{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.75}
+header nav{gap:2px!important}
+header nav a{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s,color .25s}
+header nav a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);color:#fff}
+header nav a[aria-current]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.navcta{transition:background .25s,border-color .25s}.navcta:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.navshop{transition:background .25s,border-color .25s}.navshop:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="background: #07090d; color: #f3f5f8; font-family: Manrope, Arial, sans-serif; font-size: 16px; line-height: 1.6">
+<header style="position: sticky; top: 0; z-index: 10">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: -28px; background: linear-gradient(180deg, rgba(7,9,13,.82) 0%, rgba(7,9,13,.5) 60%, rgba(7,9,13,0) 100%); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); pointer-events: none"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" aria-label="GSS нүүр"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 36px; width: auto; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500; margin-left: auto">
+<a href="solutions.html">Шийдлүүд</a><a href="index.html#tools">Төлөвлөх хэрэгсэл</a><a href="projects.html" style="color: #7cc6ff" aria-current="page">Төслүүд</a><a href="about.html">Бидний тухай</a><a href="sennheiser-hearing.html">Sennheiser Hearing</a>
+</nav>
+<a href="#" style="font-size: 14px; color: #9aa6b4">EN</a>
+<a href="https://globalstore.mn" class="navshop" aria-label="Онлайн дэлгүүр — globalstore.mn" title="globalstore.mn" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #fff; background: rgba(255,255,255,.06); backdrop-filter: blur(8px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+<a href="#contact" class="navcta" style="background: rgba(255,255,255,.06); color: #fff; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); font-weight: 600; font-size: 15px">Үнийн санал авах</a>
+</div>
+</header>
+<section style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 40px">
+<p style="margin: 0 0 16px; font-size: 13px; color: #9aa6b4"><a href="index.html" style="color: #9aa6b4">Нүүр</a> / Төслүүд</p>
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 47px; line-height: 1.12; letter-spacing: -.005em">Хийсэн ажил</h1>
+<p style="margin: 18px 0 0; font-size: 19px; color: #b6c0cc; max-width: 640px">Телевиз, музей, шүүх, олон улсын байгууллагуудад зураг төслөөс хүлээлгэн өгөх хүртэл хэрэгжүүлсэн системүүд.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; align-items: center"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{ c.pick }}" style="border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 9px 18px; font: 500 15px Manrope, sans-serif; cursor: pointer; {{ c.css }}">{{ c.label }}</button></sc-for>
+<label style="margin-left: auto; font-size: 14px; color: #9aa6b4; display: flex; gap: 8px; align-items: center">Он<select value="{{ year }}" onChange="{{ pickYear }}" style="background: #10141b; color: #f3f5f8; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 8px 12px; font: inherit"><option value="all">Бүх он</option><sc-for list="{{ years }}" as="y" hint-placeholder-count="12"><option value="{{ y.v }}">{{ y.label }}</option></sc-for></select></label>
+</div>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px">
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="padding: 64px 0; text-align: center; color: #9aa6b4"><p style="margin: 0 0 16px; font-size: 18px">Энэ шүүлтүүрт тохирох төсөл олдсонгүй.</p><button type="button" onClick="{{ reset }}" style="border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 9px 18px; font: 500 15px Manrope, sans-serif; cursor: pointer; color: #f3f5f8; background: transparent">Шүүлтүүрийг арилгах</button></div></sc-if>
+<sc-for list="{{ first }}" as="p" hint-placeholder-count="1"><a href="#" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; margin-bottom: 28px">
+<img src="{{ p.img }}" alt="" style="flex: 1 1 560px; min-width: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+<div style="flex: 1 1 380px; min-width: 0; padding: 32px 40px 32px 8px"><p style="margin: 0 0 10px; color: #7cc6ff; font-size: 13px; font-weight: 600">{{ p.year }} · {{ p.cat }}</p><h2 style="margin: 0 0 10px; font-family: Montserrat, sans-serif; font-size: 25px; font-weight: 600; line-height: 1.15">{{ p.cust }}</h2><p style="margin: 0 0 16px; color: #b6c0cc">{{ p.name }}</p><p style="margin: 0; font-size: 13px; color: #9aa6b4">{{ p.brands }}</p></div>
+</a></sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px 20px">
+<sc-for list="{{ rest }}" as="p" hint-placeholder-count="9"><a href="#" style="display: block"><img src="{{ p.img }}" alt="" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block"><p style="margin: 16px 0 4px; color: #7cc6ff; font-size: 13px; font-weight: 600">{{ p.year }} · {{ p.cat }}</p><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 20px; font-weight: 600">{{ p.cust }}</h3><p style="margin: 4px 0 0; color: #9aa6b4; font-size: 15px">{{ p.name }}</p></a></sc-for>
+</div>
+</section>
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; color: #9aa6b4">
+<div style="max-width: 320px"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 34px; width: auto; display: block; margin-bottom: 14px">Глобал Нэгдэл группийн мэргэжлийн дуу, дүрсний компани.</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Компани</span><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="partners.html">Хамтрагч брэндүүд</a><a href="news.html">Мэдээ, арга хэмжээ</a><a href="showroom.html">Шоурүм</a><a href="contact.html">Холбоо барих</a><a href="#">Онлайн дэлгүүр ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Холбоо барих</span><span>+976 7511-5577</span><span>+976 7511-5151</span><span>sales@gssgroup.mn</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px 28px; font-size: 13px; color: #6f7b89">© 2026 Globalsmart Solution LLC</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'Бүгд', year: 'all' }; }
+  renderVals() {
+    const P = [{"img": "assets/project-25.jpg", "year": 2025, "cat": "Өргөн нэвтрүүлэг", "cust": "ESN телевиз", "name": "Э-спортын нэвтрүүлгийн систем", "brands": "Blackmagic Design · Sennheiser · Clear-Com"}, {"img": "assets/project-22.jpg", "year": 2025, "cat": "Хурал, PA", "cust": "Дэлхийн банк", "name": "Аудио хурлын систем", "brands": "Taiden"}, {"img": "assets/project-24.jpg", "year": 2025, "cat": "Өргөн нэвтрүүлэг", "cust": "Монгол Улсын Дээд шүүх", "name": "Видео систем", "brands": "Blackmagic Design"}, {"img": "assets/project-15.jpg", "year": 2022, "cat": "LED, дэлгэц", "cust": "Чингис хааны үндэсний музей", "name": "3–8 давхрын дижитал үзэсгэлэнгийн аудио, видео систем", "brands": "Panasonic · Watchout · Holosonic"}, {"img": "assets/project-14.jpg", "year": 2022, "cat": "Өргөн нэвтрүүлэг", "cust": "Bloomberg TV Mongolia", "name": "Студийн камерын систем", "brands": "Fujinon · Panasonic"}, {"img": "assets/project-17.jpg", "year": 2022, "cat": "Өргөн нэвтрүүлэг", "cust": "Тэнгэр ТВ", "name": "Телевизийн нэвтрүүлгийн тоног төхөөрөмж нийлүүлэх, суурилуулах", "brands": "Blackmagic Design · Panasonic · Midas · Sennheiser"}, {"img": "assets/project-18.jpg", "year": 2022, "cat": "Мэргэжлийн аудио", "cust": "Достык ресторан, Баян-Өлгий", "name": "Арга хэмжээний танхимын аудио, видео систем", "brands": "Turbosound · Midas · Sennheiser · ITC"}, {"img": "assets/project-11.jpg", "year": 2020, "cat": "LED, дэлгэц", "cust": "Төрийн ордон", "name": "LED дэлгэц нийлүүлэлт болон угсралт", "brands": "DDW"}, {"img": "assets/project-09.jpg", "year": 2017, "cat": "Гэрэлтүүлэг", "cust": "МҮОНРТ", "name": "Гэрэлтүүлгийн систем нийлүүлэлт болон угсралт", "brands": "Canara Lighting"}, {"img": "assets/project-06.jpg", "year": 2015, "cat": "Өргөн нэвтрүүлэг", "cust": "Mongol HD телевиз", "name": "Камерын систем нийлүүлэх", "brands": "Panasonic"}, {"img": "assets/project-05.jpg", "year": 2015, "cat": "LED, дэлгэц", "cust": "Боловсрол телевиз", "name": "Мэргэжлийн дэлгэц нийлүүлэлт болон угсралт", "brands": "Panasonic"}, {"img": "assets/project-01.jpg", "year": 2013, "cat": "Өргөн нэвтрүүлэг", "cust": "МҮОНРТ", "name": "Мастер контрол өрөөний тоног төхөөрөмж нийлүүлэх, суурилуулах", "brands": "Panasonic · Ross Video"}], CATS = ["Бүгд", "Өргөн нэвтрүүлэг", "Мэргэжлийн аудио", "LED, дэлгэц", "Гэрэлтүүлэг", "Хурал, PA"], S = this.state, on = this.props.onCss, off = this.props.offCss;
+    const years = [];
+    for (let y = 2026; y >= 2015; y--) years.push({ v: String(y), label: y + ' он' });
+    const list = P.filter((p) => (S.cat === 'Бүгд' || p.cat === S.cat) && (S.year === 'all' || String(p.year) === S.year));
+    const wide = this.props.wide || [];
+    return {
+      cats: CATS.map((c) => ({ label: c, css: c === S.cat ? on : off, pick: () => this.setState({ cat: c }) })),
+      years, year: S.year, pickYear: (e) => this.setState({ year: e.target.value }),
+      reset: () => this.setState({ cat: 'Бүгд', year: 'all' }),
+      first: list.slice(0, 1), rest: list.slice(1).map((p, i) => Object.assign({}, p, { span: wide[i % wide.length] || '' })),
+      none: list.length === 0,
+    };
+  }
+}
+
+dcMount(Component, {"onCss": "background:#f3f5f8;color:#07090d", "offCss": "background:transparent;color:#f3f5f8"});
+</script>
+</body>
+</html>

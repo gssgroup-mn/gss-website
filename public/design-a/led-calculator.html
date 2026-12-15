@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GSS — LED тооцоолуур</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#f3f5f8;text-decoration:none}a:hover{color:#7cc6ff}
+.brandlogo{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.75}
+header nav{gap:2px!important}
+header nav a{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s,color .25s}
+header nav a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);color:#fff}
+header nav a[aria-current]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.navcta{transition:background .25s,border-color .25s}.navcta:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.navshop{transition:background .25s,border-color .25s}.navshop:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="background: #07090d; color: #f3f5f8; font-family: Manrope, Arial, sans-serif; font-size: 16px; line-height: 1.6">
+<header style="position: sticky; top: 0; z-index: 10">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: -28px; background: linear-gradient(180deg, rgba(7,9,13,.82) 0%, rgba(7,9,13,.5) 60%, rgba(7,9,13,0) 100%); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); pointer-events: none"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" aria-label="GSS нүүр"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 36px; width: auto; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500; margin-left: auto">
+<a href="solutions.html">Шийдлүүд</a><a href="index.html#tools">Төлөвлөх хэрэгсэл</a><a href="projects.html">Төслүүд</a><a href="about.html">Бидний тухай</a><a href="sennheiser-hearing.html">Sennheiser Hearing</a>
+</nav>
+<a href="#" style="font-size: 14px; color: #9aa6b4">EN</a>
+<a href="https://globalstore.mn" class="navshop" aria-label="Онлайн дэлгүүр — globalstore.mn" title="globalstore.mn" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #fff; background: rgba(255,255,255,.06); backdrop-filter: blur(8px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+<a href="#contact" class="navcta" style="background: rgba(255,255,255,.06); color: #fff; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); font-weight: 600; font-size: 15px">Үнийн санал авах</a>
+</div>
+</header>
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 32px">
+<p style="margin: 0 0 16px; font-size: 13px; color: #9aa6b4"><a href="index.html" style="color: #9aa6b4">Нүүр</a> / Төлөвлөх хэрэгсэл / LED тооцоолуур</p>
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.12; letter-spacing: -.005em">LED дэлгэцийн тооцоолуур</h1>
+<p style="margin: 18px 0 0; font-size: 19px; color: #9aa6b4; max-width: 680px">Хүссэн хэмжээгээ оруулахад кабинетын тоо, бодит хэмжээ, нягтрал, тохиромжтой үзэх зайг тооцоолно.</p>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 16px 32px 96px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: .14em; color: #9aa6b4; font-weight: 600">ОРЧИН</p><div style="display: flex; gap: 8px"><sc-for list="{{ envs }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" style="border: 1px solid; border-radius: 8px; padding: 10px 14px; font: 500 15px Manrope, sans-serif; cursor: pointer; min-height: 44px; {{ o.css }}">{{ o.label }}</button></sc-for></div></div>
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: .14em; color: #9aa6b4; font-weight: 600">ХҮССЭН ХЭМЖЭЭ, М</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px"><span style="color: #9aa6b4; width: 60px">Өргөн</span><button type="button" aria-label="Өргөн багасгах" onClick="{{ wDec }}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #f3f5f8; font-size: 20px; cursor: pointer">−</button><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 23px; min-width: 80px; text-align: center">{{ w }}</span><button type="button" aria-label="Өргөн нэмэх" onClick="{{ wInc }}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #f3f5f8; font-size: 20px; cursor: pointer">+</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="color: #9aa6b4; width: 60px">Өндөр</span><button type="button" aria-label="Өндөр багасгах" onClick="{{ hDec }}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #f3f5f8; font-size: 20px; cursor: pointer">−</button><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 23px; min-width: 80px; text-align: center">{{ h }}</span><button type="button" aria-label="Өндөр нэмэх" onClick="{{ hInc }}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #f3f5f8; font-size: 20px; cursor: pointer">+</button></div></div>
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: .14em; color: #9aa6b4; font-weight: 600">КАБИНЕТ, ММ</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ cabs }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" style="border: 1px solid; border-radius: 8px; padding: 10px 14px; font: 500 15px Manrope, sans-serif; cursor: pointer; min-height: 44px; {{ o.css }}">{{ o.label }}</button></sc-for></div></div>
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px"><p style="margin: 0 0 10px; font-size: 13px; letter-spacing: .14em; color: #9aa6b4; font-weight: 600">PIXEL PITCH, ММ</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pitches }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" style="border: 1px solid; border-radius: 8px; padding: 10px 14px; font: 500 15px Manrope, sans-serif; cursor: pointer; min-height: 44px; {{ o.css }}">{{ o.label }}</button></sc-for></div></div>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: radial-gradient(ellipse at 50% 100%, #16202c, #0c1016 70%); border-radius: 12px; height: 380px; display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding: 0 24px 28px; box-sizing: border-box; overflow: hidden">
+<div style="background-color: #0d2236; background-image: linear-gradient(#2f7fc0 1px, transparent 1px), linear-gradient(90deg, #2f7fc0 1px, transparent 1px); border: 2px solid #7cc6ff; {{ wallCss }}"></div>
+<svg viewBox="0 0 20 60" style="width: auto; {{ personCss }}" role="img" aria-label="1.75 м өндөр хүн (харьцуулах)"><circle cx="10" cy="6" r="5" fill="#9aa6b4"/><path d="M4 14h12l-1 22h-2l-1 24H8L7 36H5z" fill="#9aa6b4"/></svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{ res }}" as="r" hint-placeholder-count="6"><div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 18px 20px"><div style="font-size: 13px; color: #9aa6b4">{{ r.k }}</div><div style="margin-top: 4px; font-size: 20px; font-weight: 700; color: #f3f5f8">{{ r.v }}</div></div></sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9aa6b4">Жин, цахилгаан зарцуулалт, гэрэлтэлт нь тухайн бүтээгдэхүүнээс хамаарах тул үнийн саналд тусгана.</p>
+<a href="#contact" style="align-self: flex-start; padding: 15px 26px; background: #0077b6; color: #fff; border-radius: 8px; font-weight: 600">Энэ хэмжээгээр үнийн санал авах</a>
+</div>
+</section>
+<section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px">
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 56px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.15">Үнийн санал авах</h2>
+<p style="margin: 16px 0 0; color: #b6c0cc">Тооцоолсон хэмжээ, байршил, хэрэглээгээ бичээд илгээгээрэй.</p>
+</div>
+<form style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Нэр<input type="text" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Утас<input type="tel" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">И-мэйл<input type="email" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Чиглэл<select style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"><option>Visual Display Solutions</option></select></label>
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Хүсэлт<textarea rows="4" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></textarea></label>
+<button type="button" style="grid-column: span 2; background: #0077b6; color: #fff; border: 0; border-radius: 8px; padding: 15px; font: 600 16px Manrope, sans-serif; cursor: pointer">Илгээх</button>
+</form>
+</div>
+</section>
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; color: #9aa6b4">
+<div style="max-width: 320px"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 34px; width: auto; display: block; margin-bottom: 14px">Глобал Нэгдэл группийн мэргэжлийн дуу, дүрсний компани.</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Компани</span><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="partners.html">Хамтрагч брэндүүд</a><a href="news.html">Мэдээ, арга хэмжээ</a><a href="showroom.html">Шоурүм</a><a href="contact.html">Холбоо барих</a><a href="#">Онлайн дэлгүүр ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Холбоо барих</span><span>+976 7511-5577</span><span>+976 7511-5151</span><span>sales@gssgroup.mn</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px 28px; font-size: 13px; color: #6f7b89">© 2026 Globalsmart Solution LLC</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { env: 'indoor', w: 6, h: 3.5, cab: '500x500', pitch: 2.5 }; }
+  renderVals() {
+    const S = this.state;
+    const CABS = [{ id: '500x500', w: 500, h: 500, env: ['indoor', 'outdoor'] }, { id: '500x1000', w: 500, h: 1000, env: ['indoor', 'outdoor'] }, { id: '640x480', w: 640, h: 480, env: ['indoor'] }, { id: '960x960', w: 960, h: 960, env: ['outdoor'] }];
+    const PITCH = { indoor: [1.2, 1.5, 1.9, 2.5, 2.9, 3.9], outdoor: [3.9, 4.8, 6.6, 8, 10] };
+    const cabs = CABS.filter((c) => c.env.includes(S.env));
+    const cab = cabs.find((c) => c.id === S.cab) || cabs[0];
+    const pitch = PITCH[S.env].includes(S.pitch) ? S.pitch : PITCH[S.env][S.env === 'indoor' ? 3 : 2];
+    const cols = Math.max(1, Math.round(S.w * 1000 / cab.w)), rows = Math.max(1, Math.round(S.h * 1000 / cab.h));
+    const rw = cols * cab.w / 1000, rh = rows * cab.h / 1000;
+    const pxW = cols * Math.round(cab.w / pitch), pxH = rows * Math.round(cab.h / pitch);
+    const sc = Math.min(520 / (rw + 1.4), 300 / Math.max(rh + 0.3, 2.1));
+    const on = this.props.onCss, off = this.props.offCss;
+    const step = (key, d) => () => this.setState({ [key]: Math.min(30, Math.max(1, +(S[key] + d).toFixed(1))) });
+    return {
+      w: S.w.toFixed(1), h: S.h.toFixed(1),
+      wDec: step('w', -0.5), wInc: step('w', 0.5), hDec: step('h', -0.5), hInc: step('h', 0.5),
+      envs: [['indoor', 'Дотор'], ['outdoor', 'Гадна']].map(([id, label]) => ({ label, css: id === S.env ? on : off, pick: () => this.setState({ env: id }) })),
+      cabs: cabs.map((c) => ({ label: c.w + '×' + c.h, css: c.id === cab.id ? on : off, pick: () => this.setState({ cab: c.id }) })),
+      pitches: PITCH[S.env].map((p) => ({ label: 'P' + p, css: p === pitch ? on : off, pick: () => this.setState({ pitch: p }) })),
+      wallCss: 'width:' + (rw * sc).toFixed(0) + 'px;height:' + (rh * sc).toFixed(0) + 'px;background-size:' + (100 / cols) + '% ' + (100 / rows) + '%',
+      personCss: 'height:' + (1.75 * sc).toFixed(0) + 'px',
+      res: [
+        { k: 'Бодит хэмжээ', v: rw.toFixed(2) + ' × ' + rh.toFixed(2) + ' м' },
+        { k: 'Кабинет', v: cols * rows + ' ширхэг (' + cols + ' × ' + rows + ')' },
+        { k: 'Нягтрал', v: pxW + ' × ' + pxH + ' px' },
+        { k: 'Талбай', v: (rw * rh).toFixed(1) + ' м²' },
+        { k: 'Хамгийн ойр үзэх зай', v: '≈ ' + pitch + ' м' },
+        { k: 'Тохиромжтой зай', v: '≈ ' + (pitch * 2).toFixed(1) + '–' + (pitch * 3).toFixed(1) + ' м' },
+      ],
+    };
+  }
+}
+
+dcMount(Component, {"onCss": "background:#0077b6;color:#fff;border-color:#0077b6", "offCss": "background:transparent;color:#f3f5f8;border-color:rgba(255,255,255,.2)"});
+</script>
+</body>
+</html>
