@@ -72,7 +72,7 @@ export type SennheiserCategory = {
   title: string;
   tagline?: Text;
   body: { mn: string[]; en: string[] };
-  image: string;
+  image?: string;
 };
 
 export const sennheiserCategories: SennheiserCategory[] = [
@@ -123,15 +123,30 @@ export const sennheiserCategories: SennheiserCategory[] = [
     image: "hd-800s",
   },
   {
+    id: "soundbars",
+    title: "Soundbars",
+    tagline: { mn: "The world's most immersive sound.", en: "The world's most immersive sound." },
+    body: {
+      mn: [
+        "AMBEO Soundbar нь кино үзэх мөч бүрийг урьд өмнө байгаагүй гайхалтай, бодит мэт мэдрэмжээр дүүргэж, гэрийн кино театрын мэдрэмжийг цоо шинэ түвшинд хүргэнэ.",
+        "Ганц төхөөрөмжөөрөө бүрэн хэмжээний гэрийн кино театрын орчныг бүрдүүлж, үзэгчийг үйл явдлын яг төвд байгаа мэт мэдрүүлэх онцгой, орон зайн хүрээлэх дуугаралтыг мэдрээрэй.",
+        "Түүнчлэн ямар нэгэн төвөгтэй тохиргоо шаардлагагүй. Дэвшилтэт автомат тохируулгын технологи нь өрөөний акустик онцлогийг өөрөө таньж, виртуал чанга яригч үүсгэн, таны орчинд төгс тохирсон гайхалтай дуугаралтыг бий болгоно.",
+      ],
+      en: [
+        "AMBEO Soundbars deliver a breathtaking cinematic experience that guarantees movie nights will never be the same again. Experience unique immersive sound from a single device that recreates a full home theater with the viewer right at the center of the action. All this without any complicated setup process, because our advanced self-calibration learns the acoustics of the room and generates virtual speakers.",
+      ],
+    },
+    // No product shot yet: the page shows an AMBEO wordmark panel until soundbar-800/1600.webp arrives.
+  },
+  {
     id: "hearing-solutions",
     title: "Hearing Solutions",
     body: {
-      // TODO: Mongolian from the senior sales manager.
       mn: [
-        "Explore innovative hearing solutions designed to enhance speech clarity, support everyday communication, and help people stay connected to the sounds that matter.",
+        "Sennheiser сонсгол дэмжих төхөөрөмжүүд нь өдөр тутмын сонсголын чадварыг сайжруулах, яриаг илүү тод, ойлгомжтой сонсох, сонсголыг хамгаалах зориулалттай бүтээгдэхүүний өргөн сонголттой.",
       ],
       en: [
-        "Explore innovative hearing solutions designed to enhance speech clarity, support everyday communication, and help people stay connected to the sounds that matter.",
+        "Sennheiser Hearing Solutions offers a comprehensive range of products designed to enhance everyday hearing, improve speech intelligibility and protect hearing health. Its portfolio includes wireless TV listening systems, conversation-enhancing earbuds, OTC hearing aids and specialized hearing protection products, catering to individuals with hearing difficulties and consumers seeking better listening experiences.",
       ],
     },
     image: "all-day-clear",
