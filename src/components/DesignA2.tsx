@@ -1,0 +1,361 @@
+import Link from "next/link";
+import type { Locale, Text } from "@/content/site";
+import { basePath, href, t } from "@/lib/i18n";
+import { contact, eventImage, events, projectImage, projects, solutionText, type SolutionKey } from "@/content/profile";
+import { brandGroups } from "@/content/brands";
+import InquiryForm from "@/components/InquiryForm";
+import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
+
+// Design A: solution detail, partner brands, showroom, news and contact pages.
+
+const SOL: Record<SolutionKey, { name: string; group: string; path: string[]; img: string; img2: string }> = {
+  broadcast: { name: "Broadcast and Film", group: "Pro AV", path: ["solutions", "proav", "broadcast-video-production"], img: "/profile/project-01.jpg", img2: "/profile/project-06.jpg" },
+  audio: { name: "Professional Audio Solutions", group: "Pro AV", path: ["solutions", "proav", "professional-audio"], img: "/profile/event-3-1.jpg", img2: "/profile/project-18.jpg" },
+  display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/profile/project-15.jpg", img2: "/profile/project-11.jpg" },
+  lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/profile/project-09.jpg", img2: "/profile/event-8-1.jpg" },
+  conference: { name: "Conference Room Solutions", group: "Corporate", path: ["solutions", "corporate", "conference-rooms"], img: "/profile/project-22.jpg", img2: "/profile/project-07.jpg" },
+};
+const ORDER: SolutionKey[] = ["broadcast", "audio", "display", "lighting", "conference"];
+const WORK: Text[] = [
+  { mn: "Системийн зураг төсөл", en: "System design" },
+  { mn: "Тоног төхөөрөмжийн интеграц", en: "Equipment integration" },
+  { mn: "Техникийн зөвлөгөө", en: "Technical consultation" },
+  { mn: "Суурилуулалт", en: "Installation" },
+  { mn: "Борлуулалтын дараах үйлчилгээ", en: "After-sales service" },
+];
+const allBrands = brandGroups.flatMap((g) => g.brands);
+const brandByName = (n: string) => allBrands.find((b) => b.name === n);
+
+function BrandTile({ name }: { name: string }) {
+  const b = brandByName(name);
+  return (
+    <div className="flex h-[110px] items-center justify-center rounded-xl border border-line bg-surface px-4">
+      {b?.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`${basePath}/brands/${b.logo}`} alt={name} loading="lazy" className="brand-on-dark max-h-[30px] max-w-[150px] object-contain" />
+      ) : (
+        <span className="font-display text-xl font-bold text-[#c9d1da]">{name}</span>
+      )}
+    </div>
+  );
+}
+
+function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
+  const p = projects.find((x) => x.id === id)!;
+  return (
+    <Link href={href(lang, ["projects"])} className="group block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={basePath + projectImage(p.id)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-xl object-cover" />
+      <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">{p.year}</p>
+      <h3 className="text-[19px] font-semibold group-hover:text-accent">{p.customer?.[lang] ?? p.name[lang]}</h3>
+      <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>
+    </Link>
+  );
+}
+
+/* ------------------------------------------------------------------ Solution detail */
+
+export function SolutionDetailPage({ k, lang }: { k: SolutionKey; lang: Locale }) {
+  const s = SOL[k];
+  const txt = solutionText[k];
+  const related = projects.filter((p) => p.category === k).sort((a, b) => b.year - a.year);
+  return (
+    <>
+      <section className="relative -mt-px flex min-h-[560px] items-end">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={basePath + s.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="ah-ledgrid absolute inset-0 bg-[rgb(7_9_13/0.5)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,.2),rgba(7,9,13,.96))]" />
+        <div className={`${wrap} relative pb-16`}>
+          <Crumbs lang={lang} items={[{ label: { mn: "Шийдлүүд", en: "Solutions" }, to: ["solutions"] }, { label: { mn: s.group, en: s.group } }]} />
+          <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[56px]">{s.name}</h1>
+          <p className="mt-5 max-w-[760px] text-lg text-[#e4e9ef]">{txt.paragraphs[lang][0]}</p>
+        </div>
+      </section>
+
+      <section className={`${wrap} pt-24`}>
+        <Kicker>{lang === "mn" ? "Бидний хийдэг ажил" : "What we do"}</Kicker>
+        <div className="flex flex-wrap gap-14">
+          <div className="min-w-0 flex-[1_1_520px]">
+            {txt.paragraphs[lang].slice(1).map((p, i) => (
+              <p key={i} className="mb-4 text-[17px] text-steel">
+                {p}
+              </p>
+            ))}
+          </div>
+          <ol className="min-w-0 flex-[1_1_380px]">
+            {WORK.map((w, i) => (
+              <li key={w.en} className="flex items-baseline gap-[18px] border-b border-white/10 py-4">
+                <span className="font-display font-semibold text-accent">0{i + 1}</span>
+                <span className="font-display text-[19px] font-semibold">{t(w, lang)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={`${wrap} pt-24`}>
+        <Kicker>{lang === "mn" ? "Брэндүүд" : "Brands"}</Kicker>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {txt.brands.map((b) => (
+            <BrandTile key={b} name={b} />
+          ))}
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section className={`${wrap} pt-24`}>
+          <Kicker>{lang === "mn" ? "Хэрэгжүүлсэн төслүүд" : "Projects delivered"}</Kicker>
+          <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {related.slice(0, 6).map((p) => (
+              <ProjectCard key={p.id} id={p.id} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className={`${wrap} pt-24`}>
+        <Kicker>{lang === "mn" ? "Бусад шийдэл" : "Other solutions"}</Kicker>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ORDER.filter((x) => x !== k).map((x) => (
+            <Link key={x} href={href(lang, SOL[x].path)} className="block rounded-[14px] border border-line bg-surface px-6 py-[22px] transition-colors hover:border-white/25">
+              <p className="mb-1.5 text-xs uppercase tracking-[0.14em] text-steel">{SOL[x].group}</p>
+              <span className="font-display text-[19px] font-semibold">{SOL[x].name} →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <FormPanel lang={lang} title={{ mn: "Шийдлийн зөвлөгөө авах", en: "Get advice on this solution" }} lead={{ mn: "Хэрэгцээгээ бичээд үлдээгээрэй. Манай борлуулалтын инженер ажлын 1 өдрийн дотор холбогдоно.", en: "Tell us what you need. A sales engineer will contact you within one working day." }} />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Partners */
+
+export function PartnersPage({ lang }: { lang: Locale }) {
+  return (
+    <>
+      <section className={`${wrap} pt-16 md:pt-20`}>
+        <Crumbs lang={lang} items={[{ label: { mn: "Хамтрагч брэндүүд", en: "Partner brands" } }]} />
+        <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{lang === "mn" ? "Хамтрагч брэндүүд" : "Partner brands"}</h1>
+        <p className="mt-5 max-w-[700px] text-lg text-steel">
+          {lang === "mn" ? "Бидний албан ёсоор төлөөлдөг брэндүүд." : "The brands we officially represent."}
+        </p>
+      </section>
+      {brandGroups.map((g) => (
+        <section key={g.title.en} className={`${wrap} pt-16`}>
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-[22px] font-semibold">{t(g.title, lang)}</h2>
+            <span className="text-sm text-steel">
+              {g.brands.length} {lang === "mn" ? "брэнд" : "brands"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {g.brands.map((b) => (
+              <a key={b.name} href={b.site} target="_blank" rel="noopener noreferrer" title={b.name}>
+                <BrandTile name={b.name} />
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      <FormPanel lang={lang} title={{ mn: "Брэндийн талаар асуух", en: "Ask about a brand" }} lead={{ mn: "Хэрэгцээгээ бичээд үлдээгээрэй. Манай борлуулалтын инженер ажлын 1 өдрийн дотор холбогдоно.", en: "Tell us what you need. A sales engineer will contact you within one working day." }} />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Showroom */
+
+function Slot({ label, ratio = "4 / 3" }: { label: string; ratio?: string }) {
+  return (
+    <div className="flex w-full items-center justify-center rounded-[14px] bg-surface text-sm text-steel" style={{ aspectRatio: ratio }}>
+      {label}
+    </div>
+  );
+}
+const MAP = "https://www.google.com/maps/search/?api=1&query=UB+Platinum+Ulaanbaatar";
+
+function Location({ lang }: { lang: Locale }) {
+  const row = (k: Text, v: React.ReactNode) => (
+    <div className="border-b border-white/10 py-4 last:border-0">
+      <div className="text-[13px] text-steel">{t(k, lang)}</div>
+      <div className="mt-1 text-lg font-semibold">{v}</div>
+    </div>
+  );
+  return (
+    <div className="flex flex-wrap items-stretch gap-10">
+      <div className="flex min-w-0 flex-[1_1_340px] flex-col">
+        {row({ mn: "Хаяг", en: "Address" }, lang === "mn" ? contact.addressMn : contact.address)}
+        {row({ mn: "Цагийн хуваарь", en: "Opening hours" }, "[ЦАГИЙН ХУВААРЬ]")}
+        {row({ mn: "Холбоо барих", en: "Contact" }, `${contact.phones[0].text} · ${contact.email}`)}
+        <a href={MAP} target="_blank" rel="noopener noreferrer" className="solid-btn mt-4 self-start px-6 py-3.5">
+          {lang === "mn" ? "Google Maps-аас чиглэл авах" : "Directions in Google Maps"} ↗
+        </a>
+      </div>
+      <div className="min-w-0 flex-[2_1_560px]">
+        <Slot label={lang === "mn" ? "Газрын зураг — UB Platinum, 5 давхар" : "Map — UB Platinum, 5th floor"} ratio="16 / 9" />
+      </div>
+    </div>
+  );
+}
+
+export function ShowroomPage({ lang }: { lang: Locale }) {
+  const mn = lang === "mn";
+  return (
+    <>
+      <section className={`${wrap} flex flex-wrap items-end gap-12 pt-16 md:pt-20`}>
+        <div className="min-w-0 flex-[1_1_520px]">
+          <Crumbs lang={lang} items={[{ label: { mn: "Бидний тухай", en: "About us" }, to: ["about"] }, { label: { mn: "Шоурүм", en: "Showroom" } }]} />
+          <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{mn ? "Шоурүм" : "Showroom"}</h1>
+          <p className="mt-5 max-w-[620px] text-lg text-steel">
+            {mn ? "Төхөөрөмжийг биечлэн туршиж үзэх боломжтой үзэсгэлэнгийн танхим." : "See and try the equipment in person."}
+          </p>
+        </div>
+      </section>
+      <section className={`${wrap} grid gap-4 pt-12 md:grid-cols-3`}>
+        <div className="md:col-span-2">
+          <Slot label={mn ? "Шоурүмын ерөнхий зураг" : "Showroom"} ratio="16 / 9" />
+        </div>
+        <div className="flex flex-col gap-4">
+          <Slot label={mn ? "Аудио булан" : "Audio corner"} />
+          <Slot label={mn ? "Камер, студи" : "Cameras and studio"} />
+        </div>
+      </section>
+      <section className={`${wrap} pt-24`}>
+        <Kicker>{mn ? "Шоурүмын зургууд" : "Photos"}</Kicker>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {(mn ? ["Үзүүлэнгийн танхим", "Дэлгэц, LED", "Гэрэлтүүлэг", "Хурлын өрөөний шийдэл"] : ["Display hall", "Screens and LED", "Lighting", "Meeting rooms"]).map((x) => (
+            <Slot key={x} label={x} />
+          ))}
+        </div>
+      </section>
+      <section className={`${wrap} py-24`}>
+        <Kicker>{mn ? "Байршил" : "Location"}</Kicker>
+        <Location lang={lang} />
+      </section>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ News */
+
+const EVENT_KIND: Record<number, Text> = {
+  4: { mn: "Семинар", en: "Seminar" },
+  7: { mn: "Семинар", en: "Seminar" },
+  6: { mn: "Үзэсгэлэн", en: "Expo" },
+};
+const EVENT: Text = { mn: "Арга хэмжээ", en: "Event" };
+
+export function NewsPage({ lang }: { lang: Locale }) {
+  const mn = lang === "mn";
+  const list = [...events].sort((a, b) => b.year - a.year || b.id - a.id);
+  const [latest, ...rest] = list;
+  return (
+    <>
+      <section className={`${wrap} pt-16 md:pt-20`}>
+        <Crumbs lang={lang} items={[{ label: { mn: "Мэдээ, арга хэмжээ", en: "News & events" } }]} />
+        <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{mn ? "Мэдээ, арга хэмжээ" : "News & events"}</h1>
+        <p className="mt-5 max-w-[680px] text-lg text-steel">
+          {mn ? "Бидний зохион байгуулсан үзэсгэлэн, семинар, арга хэмжээ." : "Expos, seminars and events we have organised."}
+        </p>
+      </section>
+      <section className={`${wrap} pt-10`}>
+        <div className="flex flex-wrap items-center gap-10 overflow-hidden rounded-[18px] border border-line bg-surface">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={basePath + eventImage(latest.id, 1)} alt="" className="aspect-video w-full min-w-0 flex-[1_1_600px] object-cover" />
+          <div className="min-w-0 flex-[1_1_360px] px-8 pb-8 md:py-8 md:pl-0">
+            <p className="mb-2.5 text-[13px] font-semibold text-accent">
+              {mn ? "ХАМГИЙН СҮҮЛД" : "LATEST"} · {latest.year} · {t(EVENT_KIND[latest.id] ?? EVENT, lang)}
+            </p>
+            <h2 className="text-[31px] font-semibold">{latest.title}</h2>
+          </div>
+        </div>
+      </section>
+      <section className={`${wrap} pt-20`}>
+        <Kicker>{mn ? "Шинэ бүтээгдэхүүн" : "New products"}</Kicker>
+        <div className="grid gap-5 md:grid-cols-2">
+          <a href="https://globalstore.mn/t/audio/headphones" target="_blank" rel="noopener noreferrer" className="group block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${basePath}/products/m5-banner-1280.webp`} alt="" loading="lazy" className="block aspect-video w-full rounded-2xl object-cover object-[78%_50%]" />
+            <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">Sennheiser · {mn ? "Шинэ бүтээгдэхүүн" : "New product"}</p>
+            <h3 className="text-[22px] font-semibold group-hover:text-accent">MOMENTUM 5 Wireless</h3>
+            <p className="mt-1 text-steel">{mn ? "8 микрофонтой ANC, нэг цэнэглэлтээр 57 хүртэл цаг, сольж болох батарей." : "8-mic ANC, up to 57 hours per charge, replaceable battery."}</p>
+          </a>
+          <Link href={href(lang, ["contact"])} className="group block">
+            <div className="flex aspect-video items-center rounded-2xl bg-[#eef1f4] px-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${basePath}/products/bmd-switch-820-800.webp`} alt="" loading="lazy" className="w-full mix-blend-multiply" />
+            </div>
+            <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">Blackmagic Design · {mn ? "Шинэ технологи" : "New technology"}</p>
+            <h3 className="text-[22px] font-semibold group-hover:text-accent">Blackmagic Ethernet Switch 820</h3>
+            <p className="mt-1 text-steel">{mn ? "SMPTE-2110 IP видео сүлжээний 100G свитч." : "A 100G switch for SMPTE-2110 IP video networks."}</p>
+          </Link>
+        </div>
+      </section>
+      <section className={`${wrap} pb-8 pt-20`}>
+        <Kicker>{mn ? "Арга хэмжээ, семинар" : "Events and seminars"}</Kicker>
+        <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {rest.map((e) => (
+            <div key={e.id}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={basePath + eventImage(e.id, 1)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-2xl object-cover" />
+              <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">
+                {e.year} · {t(EVENT_KIND[e.id] ?? EVENT, lang)}
+              </p>
+              <h3 className="text-[19px] font-semibold" lang="en">
+                {e.title}
+              </h3>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Contact */
+
+export function ContactPage({ lang }: { lang: Locale }) {
+  const mn = lang === "mn";
+  const row = (k: string, v: React.ReactNode) => (
+    <div className="border-b border-white/10 py-[18px]">
+      <div className="text-[13px] text-steel">{k}</div>
+      <div className="mt-1 text-xl font-semibold">{v}</div>
+    </div>
+  );
+  return (
+    <>
+      <section className={`${wrap} pt-16 md:pt-20`}>
+        <Crumbs lang={lang} items={[{ label: { mn: "Холбоо барих", en: "Contact" } }]} />
+        <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{mn ? "Холбоо барих" : "Contact"}</h1>
+        <p className="mt-5 max-w-[640px] text-lg text-steel">
+          {mn ? "Хэрэгцээгээ бичээд үлдээгээрэй. Манай борлуулалтын инженер ажлын 1 өдрийн дотор холбогдоно." : "Tell us what you need. A sales engineer will contact you within one working day."}
+        </p>
+      </section>
+      <section className={`${wrap} flex flex-wrap items-start gap-12 pt-14`}>
+        <div className="min-w-0 flex-[1_1_360px]">
+          {row(mn ? "Борлуулалт" : "Sales", <a href={`tel:${contact.phones[0].tel}`}>{contact.phones[0].text}</a>)}
+          {row(mn ? "Оффис" : "Office", <a href={`tel:${contact.phones[1].tel}`}>{contact.phones[1].text}</a>)}
+          {row(mn ? "И-мэйл" : "Email", <a href={`mailto:${contact.email}`}>{contact.email}</a>)}
+          {row(mn ? "Хаяг" : "Address", <span className="text-base">{mn ? contact.addressMn : contact.address}</span>)}
+          {row(mn ? "Ажлын цаг" : "Opening hours", "[ЦАГИЙН ХУВААРЬ]")}
+          <div className="mt-6 flex flex-wrap gap-5">
+            <a href="https://globalstore.mn" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent">
+              {mn ? "Онлайн дэлгүүр" : "Online store"} ↗
+            </a>
+            <Link href={href(lang, ["about", "showroom"])} className="font-semibold text-accent">
+              {mn ? "Шоурүм" : "Showroom"} →
+            </Link>
+          </div>
+        </div>
+        <div className="min-w-0 flex-[1.4_1_520px] rounded-[20px] border border-line bg-surface p-7 md:p-10">
+          <InquiryForm lang={lang} />
+        </div>
+      </section>
+      <section className={`${wrap} pb-8 pt-16`}>
+        <Slot label={mn ? "Газрын зураг — UB Platinum, 5 давхар" : "Map — UB Platinum, 5th floor"} ratio="21 / 8" />
+      </section>
+    </>
+  );
+}

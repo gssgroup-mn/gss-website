@@ -12,6 +12,8 @@ import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 import LedCalculatorA from "@/components/LedCalculatorA";
 import { AboutPage, Crumbs, FormPanel, SennheiserPage, SolutionsPage, wrap } from "@/components/DesignA";
+import { ContactPage, NewsPage, PartnersPage, ShowroomPage, SolutionDetailPage } from "@/components/DesignA2";
+import ProjectsA from "@/components/ProjectsA";
 import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
 import { PartnerBrands } from "@/components/PartnerBrands";
 import { solutionPages } from "@/content/profile";
@@ -101,8 +103,31 @@ function StudioClosed({ lang }: { lang: Locale }) {
 // Design A: pages that replace the generic title band and layout.
 const fullPages: Record<string, (lang: Locale) => React.ReactNode> = {
   solutions: (lang) => <SolutionsPage lang={lang} />,
+  "solutions/proav": (lang) => <SolutionsPage lang={lang} />,
+  "solutions/corporate": (lang) => <SolutionsPage lang={lang} />,
   about: (lang) => <AboutPage lang={lang} />,
   "solutions/sennheiser-hearing": (lang) => <SennheiserPage lang={lang} />,
+  "solutions/proav/broadcast-video-production": (lang) => <SolutionDetailPage k="broadcast" lang={lang} />,
+  "solutions/proav/professional-audio": (lang) => <SolutionDetailPage k="audio" lang={lang} />,
+  "solutions/corporate/displays-led-projection": (lang) => <SolutionDetailPage k="display" lang={lang} />,
+  "solutions/corporate/lighting": (lang) => <SolutionDetailPage k="lighting" lang={lang} />,
+  "solutions/corporate/conference-rooms": (lang) => <SolutionDetailPage k="conference" lang={lang} />,
+  partners: (lang) => <PartnersPage lang={lang} />,
+  news: (lang) => <NewsPage lang={lang} />,
+  contact: (lang) => <ContactPage lang={lang} />,
+  "about/showroom": (lang) => <ShowroomPage lang={lang} />,
+  projects: (lang) => (
+    <section className={`${wrap} pt-16 md:pt-20`}>
+      <Crumbs lang={lang} items={[{ label: { mn: "Төслүүд", en: "Projects" } }]} />
+      <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{lang === "mn" ? "Хийсэн ажил" : "Our work"}</h1>
+      <p className="mt-4 max-w-[640px] text-lg text-[#b6c0cc]">
+        {lang === "mn"
+          ? "Телевиз, музей, шүүх, олон улсын байгууллагуудад зураг төслөөс хүлээлгэн өгөх хүртэл хэрэгжүүлсэн системүүд."
+          : "Systems we have delivered for broadcasters, museums, courts and international organisations, from design to handover."}
+      </p>
+      <ProjectsA lang={lang} />
+    </section>
+  ),
   "led-calculator": (lang) => (
     <>
       <section className={`${wrap} pb-8 pt-16 md:pt-20`}>
