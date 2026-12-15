@@ -359,7 +359,38 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
         <div className={wrap}>
           <h2 className="mb-6 text-[28px] font-semibold md:text-[33px]">{t(sennheiserIntro.categoriesTitle, lang)}</h2>
         </div>
-        {cats.map((c, i) => (
+        {cats.map((c, i) =>
+          c.banner ? (
+          <div key={c.id} className={`${wrap} py-10`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${basePath}/products/${c.banner}-1280.webp`}
+              srcSet={`${basePath}/products/${c.banner}-1280.webp 1280w, ${basePath}/products/${c.banner}-2560.webp 2560w`}
+              sizes="(min-width: 80rem) 76rem, 100vw"
+              alt={`Sennheiser AMBEO ${c.title}`}
+              loading="lazy"
+              className="block w-full rounded-2xl"
+              style={{ aspectRatio: "2560 / 937" }}
+            />
+            <div className="mt-9 flex flex-wrap gap-x-14 gap-y-4">
+              <div className="min-w-0 flex-[1_1_380px]">
+                <p className="mb-2.5 font-display font-semibold text-accent">0{i + 1}</p>
+                <h3 className="mb-2 text-[27px] font-semibold">{c.title}</h3>
+                {c.tagline && <p className="text-lg text-[#e4e9ef]">{t(c.tagline, lang)}</p>}
+              </div>
+              <div className="min-w-0 flex-[1_1_520px]">
+                {c.body[lang].map((p, k) => (
+                  <p key={k} className="mb-3 text-steel">
+                    {p}
+                  </p>
+                ))}
+                <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
+                  Shop now ↗
+                </a>
+              </div>
+            </div>
+          </div>
+          ) : (
           <div key={c.id} className={`${wrap} flex flex-wrap items-center gap-14 py-7 ${i % 2 ? "flex-row-reverse" : ""}`}>
             {c.image ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -379,7 +410,8 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                 <p key={k} className="mb-3 text-steel">
                   {p}
                 </p>
-              ))}
+                )
+        )}
               <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
                 Shop now ↗
               </a>
