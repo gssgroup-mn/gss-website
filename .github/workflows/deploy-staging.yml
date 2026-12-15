@@ -28,6 +28,10 @@ jobs:
         env:
           NEXT_PUBLIC_STAGING: "1"
           NEXT_PUBLIC_BASE_PATH: /gss-website
+          # Repository variables (Settings > Secrets and variables > Actions > Variables).
+          # Left empty, the form stays in "staging preview" mode and sends nothing.
+          NEXT_PUBLIC_INQUIRY_ENDPOINT: ${{ vars.INQUIRY_ENDPOINT }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

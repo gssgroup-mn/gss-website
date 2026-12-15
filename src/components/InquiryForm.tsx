@@ -6,7 +6,41 @@ import { t } from "@/lib/i18n";
 
 // Fields map 1:1 to the ERP "Inquiries" list so a web request becomes an Inquiry
 // with Source = "Вэбсайт". The endpoint is configured per environment.
+// The endpoint is the GSS inquiry Worker, which checks Turnstile and forwards to Power Automate.
 const endpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "";
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type Turnstile = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
+
+// Loads the Turnstile script once per page, however many forms are shown.
+let turnstileLoading: Promise<void> | null = null;
+function loadTurnstile(): Promise<void> {
+  if (window.turnstile) return Promise.resolve();
+  if (!turnstileLoading) {
+    turnstileLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = TURNSTILE_SRC;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        turnstileLoading = null;
+        reject(new Error("turnstile"));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  return turnstileLoading;
+}
 
 const L = {
   org: { mn: "Байгууллага эсвэл таны нэр", en: "Organisation or your name" },
@@ -38,6 +72,11 @@ const L = {
     mn: "Хүсэлт илгээгдсэнгүй. Сүлжээгээ шалгаад дахин оролдоно уу, эсвэл утсаар холбогдоно уу.",
     en: "The request was not sent. Check your connection and try again, or call us.",
   },
+  human: {
+    mn: "«Би робот биш» шалгалтыг дуусгаад дахин илгээнэ үү.",
+    en: "Please complete the \u201cI am human\u201d check and send again.",
+  },
+  number: { mn: "Хүсэлтийн дугаар", en: "Request number" },
   staging: {
     mn: "Туршилтын хувилбар: маягт ERP-тэй холбогдоогүй тул хүсэлт илгээгдээгүй.",
     en: "Staging preview: the form is not yet connected to the ERP, so nothing was sent.",
@@ -45,10 +84,13 @@ const L = {
   required: { mn: "заавал", en: "required" },
 } as const;
 
-type Status = "idle" | "sending" | "sent" | "failed" | "staging";
+type Status = "idle" | "sending" | "sent" | "failed" | "staging" | "human";
 
 export default function InquiryForm({ lang, compact = false }: { lang: Locale; compact?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [inquiryNo, setInquiryNo] = useState("");
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
   const groups = pages.find((p) => p.slug === "solutions")?.children ?? [];
   const requestRef = useRef<HTMLTextAreaElement>(null);
   const interestRef = useRef<HTMLSelectElement>(null);
@@ -64,11 +106,39 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
     }
   }, []);
 
+  // Turnstile puts its token in a hidden "cf-turnstile-response" field inside this form.
+  useEffect(() => {
+    if (!endpoint || !turnstileSiteKey || !widgetRef.current) return;
+    let cancelled = false;
+    loadTurnstile()
+      .then(() => {
+        if (cancelled || !widgetRef.current || !window.turnstile || widgetId.current) return;
+        widgetId.current = window.turnstile.render(widgetRef.current, {
+          sitekey: turnstileSiteKey,
+          language: lang,
+          theme: "dark",
+          size: "flexible",
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, [lang]);
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    // Keep the form: React clears e.currentTarget once the handler awaits.
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
     if (!endpoint) {
       setStatus("staging");
+      return;
+    }
+    if (turnstileSiteKey && !String(data["cf-turnstile-response"] || "")) {
+      setStatus("human");
       return;
     }
     setStatus("sending");
@@ -78,11 +148,16 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, source: "Вэбсайт", lang }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.ok !== true) throw new Error(String(res.status));
+      setInquiryNo(String(out.inquiryNo || ""));
       setStatus("sent");
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setStatus("failed");
+    } finally {
+      // A Turnstile token is single-use; get a fresh one for the next request.
+      if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
     }
   }
 
@@ -91,6 +166,13 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>
+      {/* Spam trap: hidden from people; bots fill it in and the Worker drops the request. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label>
+          Website
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
       <div className={`grid gap-5 ${compact ? "" : "sm:grid-cols-2"}`}>
         <label className={label}>
           {t(L.org, lang)} <span className="text-steel font-normal">({t(L.required, lang)})</span>
@@ -151,6 +233,8 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
         <input name="neededBy" type="date" className={field} />
       </label>
 
+      {endpoint && turnstileSiteKey && <div ref={widgetRef} className="min-h-[65px] max-w-sm" />}
+
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
@@ -160,7 +244,18 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
           {status === "sending" ? t(L.sending, lang) : t(L.send, lang)}
         </button>
         <p role="status" aria-live="polite" className="text-sm">
-          {status === "sent" && t(L.sent, lang)}
+          {status === "sent" && (
+            <>
+              {t(L.sent, lang)}
+              {inquiryNo && (
+                <>
+                  {" "}
+                  {t(L.number, lang)}: <strong>{inquiryNo}</strong>
+                </>
+              )}
+            </>
+          )}
+          {status === "human" && <span className="text-tally-dark">{t(L.human, lang)}</span>}
           {status === "failed" && <span className="text-tally-dark">{t(L.failed, lang)}</span>}
           {status === "staging" && <span className="text-steel">{t(L.staging, lang)}</span>}
         </p>
