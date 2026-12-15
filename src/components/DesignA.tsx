@@ -361,8 +361,16 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
         </div>
         {cats.map((c, i) => (
           <div key={c.id} className={`${wrap} flex flex-wrap items-center gap-14 py-7 ${i % 2 ? "flex-row-reverse" : ""}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${basePath}/products/${c.image}-800.webp`} alt={c.title} loading="lazy" className="aspect-[4/3] w-full min-w-0 flex-[1_1_420px] rounded-2xl bg-white object-contain" />
+            {c.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`${basePath}/products/${c.image}-800.webp`} alt={c.title} loading="lazy" className="aspect-[4/3] w-full min-w-0 flex-[1_1_420px] rounded-2xl bg-white object-contain" />
+            ) : (
+              <div className="relative flex aspect-[4/3] w-full min-w-0 flex-[1_1_420px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_60%,#1d2a3a_0%,#0b0f15_70%)]">
+                <span className="font-display text-[44px] font-semibold tracking-[0.32em] text-white/90">AMBEO</span>
+                <span className="mt-1 text-sm uppercase tracking-[0.3em] text-steel">{c.title}</span>
+                <span className="absolute bottom-[22%] h-[10px] w-[58%] rounded-full bg-gradient-to-r from-[#2a3646] via-[#5a6b80] to-[#2a3646] shadow-[0_18px_40px_rgba(124,198,255,0.25)]" />
+              </div>
+            )}
             <div className="min-w-0 flex-[1_1_480px]">
               <p className="mb-2.5 font-display font-semibold text-accent">0{i + 1}</p>
               <h3 className="mb-2 text-[27px] font-semibold">{c.title}</h3>
