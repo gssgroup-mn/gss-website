@@ -389,12 +389,9 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className={`${wrap} pb-8 pt-20`}>
-        <h2 className="mb-5 text-[22px] font-semibold md:text-[26px]">
-          {lang === "mn" ? "Sennheiser брэндийн бүтээгдэхүүнүүдийг хүргүүлэн аваарай" : "Get Sennheiser products delivered to you"}
-        </h2>
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-line bg-surface px-8 py-12 md:px-14">
           <div>
-            <h2 className="text-[25px] font-semibold">{lang === "mn" ? "globalstore.mn дээр захиалаарай" : "Order on globalstore.mn"}</h2>
+            <h2 className="text-[25px] font-semibold">{lang === "mn" ? "Sennheiser брэндийн бүтээгдэхүүнүүдийг хүргүүлэн аваарай" : "Get Sennheiser products delivered to you"}</h2>
             <p className="mt-2 text-steel">
               {lang === "mn"
                 ? "Sennheiser–Sonova Consumer Hearing-ийн албан ёсны дистрибьютерээс баталгаатай худалдан аваарай."
