@@ -19,12 +19,6 @@ export const sennheiserProducts: ShowcaseProduct[] = [
     image: "momentum-5",
   },
   {
-    id: "momentum-tw5",
-    name: "MOMENTUM True Wireless 5",
-    type: { mn: "Утасгүй чихэвч", en: "True wireless earbuds" },
-    image: "momentum-tw5",
-  },
-  {
     id: "accentum-plus",
     name: "ACCENTUM Plus Wireless",
     type: { mn: "Утасгүй толгойн чихэвч", en: "Wireless headphones" },
