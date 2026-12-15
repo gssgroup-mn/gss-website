@@ -10,6 +10,8 @@ import SennheiserInfo from "@/components/SennheiserInfo";
 import ComingSoon from "@/components/ComingSoon";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
+import LedCalculatorA from "@/components/LedCalculatorA";
+import { AboutPage, Crumbs, FormPanel, SennheiserPage, SolutionsPage, wrap } from "@/components/DesignA";
 import { AboutProfile, ContactDetails, EventsList, SolutionProfile } from "@/components/Profile";
 import { PartnerBrands } from "@/components/PartnerBrands";
 import { solutionPages } from "@/content/profile";
@@ -96,6 +98,34 @@ function StudioClosed({ lang }: { lang: Locale }) {
   );
 }
 
+// Design A: pages that replace the generic title band and layout.
+const fullPages: Record<string, (lang: Locale) => React.ReactNode> = {
+  solutions: (lang) => <SolutionsPage lang={lang} />,
+  about: (lang) => <AboutPage lang={lang} />,
+  "solutions/sennheiser-hearing": (lang) => <SennheiserPage lang={lang} />,
+  "led-calculator": (lang) => (
+    <>
+      <section className={`${wrap} pb-8 pt-16 md:pt-20`}>
+        <Crumbs lang={lang} items={[{ label: { mn: "Төлөвлөх хэрэгсэл", en: "Planning tools" } }, { label: { mn: "LED тооцоолуур", en: "LED calculator" } }]} />
+        <h1 className="text-[34px] font-semibold leading-[1.12] md:text-[44px]">{lang === "mn" ? "LED дэлгэцийн тооцоолуур" : "LED screen calculator"}</h1>
+        <p className="mt-4 max-w-[680px] text-lg text-steel">
+          {lang === "mn"
+            ? "Хүссэн хэмжээгээ оруулахад кабинетын тоо, бодит хэмжээ, нягтрал, тохиромжтой үзэх зайг тооцоолно."
+            : "Enter the size you want to see the cabinet count, actual size, resolution and comfortable viewing distance."}
+        </p>
+      </section>
+      <section className={`${wrap} pb-4 pt-4`}>
+        <LedCalculatorA lang={lang} />
+      </section>
+      <FormPanel
+        lang={lang}
+        title={{ mn: "Үнийн санал авах", en: "Request a quote" }}
+        lead={{ mn: "Тооцоолсон хэмжээ, байршил, хэрэглээгээ бичээд илгээгээрэй.", en: "Send us the size, location and use of your screen." }}
+      />
+    </>
+  ),
+};
+
 // Pages with their own content below the page title, keyed by path.
 const extras: Record<string, (lang: Locale) => React.ReactNode> = {
   partners: (lang) => <PartnerBrands lang={lang} />,
@@ -154,6 +184,9 @@ export default async function Page({ params }: Props) {
   if (solutionsComingSoon && path[0] === "solutions" && !stillOpen.has(path.join("/"))) {
     return <ComingSoon lang={lang} />;
   }
+  // Design A pages that bring their whole layout.
+  const full = fullPages[path.join("/")];
+  if (full) return full(lang);
   const children = node.children ?? [];
   const isSolutionLeaf = path[0] === "solutions" && children.length === 0;
   const key = path.join("/");

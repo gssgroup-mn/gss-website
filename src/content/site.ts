@@ -179,7 +179,7 @@ export const pages: PageNode[] = [
 ];
 
 /** Solutions pages show a "Coming soon" page until their content is ready (Sennheiser Hearing stays open). Set to false to bring them back. */
-export const solutionsComingSoon = true;
+export const solutionsComingSoon = false;
 
 /** The 3D stage planner is closed for now (director, Dec 2026). Set to true to bring it back. */
 export const studioOpen = false;
