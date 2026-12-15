@@ -159,27 +159,27 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
                     {/* the rail: a dashed line per column, blue from GSS's founding on */}
                     <div className="relative mt-3 h-4">
                       <span
-                        className={`absolute top-1/2 h-0 border-t-2 border-dashed ${m.era === "gss" ? "border-brand/60" : "border-steel/35"}`}
+                        className={`absolute top-1/2 h-0 border-t-2 border-dashed ${m.era === "gss" ? "border-accent/60" : "border-steel/35"}`}
                         style={{ left: i === 0 ? "50%" : -GAP / 2, right: i === N - 1 ? "50%" : -GAP / 2 }}
                         aria-hidden="true"
                       />
                       <span
                         className={`absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 transition-all duration-300 ${
-                          on ? "scale-110 border-white bg-ink shadow-[0_0_0_2px_var(--color-ink)]" : "border-white bg-steel/40"
+                          on ? "scale-110 border-white bg-night shadow-[0_0_0_2px_var(--color-ink)]" : "border-white bg-steel/40"
                         }`}
                         aria-hidden="true"
                       />
                     </div>
                     <div
                       className={`mt-4 rounded-2xl p-1.5 transition-all duration-500 ${
-                        on ? "bg-ink text-white shadow-[0_18px_40px_-20px_rgba(23,33,44,0.7)]" : "bg-white/60 text-ink"
+                        on ? "bg-night text-white shadow-[0_18px_40px_-20px_rgba(23,33,44,0.7)]" : "bg-surface/60 text-ink"
                       }`}
                       style={{ opacity: 1 - dist * 0.45, transform: `scale(${1 - dist * 0.06})` }}
                     >
                       <h3 className="px-4 py-3.5 text-center text-lg font-bold">{m.title[lang]}</h3>
                       <ul
                         className={`divide-y divide-dashed rounded-xl px-4 text-center text-sm ${
-                          on ? "divide-ink/20 bg-white text-ink" : "divide-steel/25 bg-white/50 text-ink/70"
+                          on ? "divide-ink/20 bg-surface text-ink" : "divide-steel/25 bg-surface/50 text-ink/70"
                         }`}
                       >
                         {m.items.map((it) => (
@@ -201,7 +201,7 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
               aria-label={L.prev[lang]}
-              className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-white text-ink transition hover:border-ink disabled:opacity-35"
+              className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-surface text-ink transition hover:border-ink disabled:opacity-35"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
@@ -215,7 +215,7 @@ export default function HistoryCarousel({ lang }: { lang: Locale }) {
               onClick={() => goTo(active + 1)}
               disabled={active === N - 1}
               aria-label={L.next[lang]}
-              className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-white text-ink transition hover:border-ink disabled:opacity-35"
+              className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-surface text-ink transition hover:border-ink disabled:opacity-35"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M9 18l6-6-6-6" />

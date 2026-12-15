@@ -1,9 +1,11 @@
 @import "tailwindcss";
-@import "@fontsource/arimo/400.css";
-@import "@fontsource/arimo/500.css";
-@import "@fontsource/arimo/600.css";
-@import "@fontsource/arimo/700.css";
-@import "@fontsource/oswald/500.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/montserrat/500.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
 @import "@fontsource/oswald/600.css";
 
 /*
@@ -16,30 +18,34 @@
   The SMPTE colour-bar strip is the one decorative signature; nothing else is coloured.
 */
 @theme {
-  --color-ink: #17212c;
-  --color-ink-2: #243241;
-  --color-paper: #f4f6f8;
+  /* Design A (dark): ink = primary text, paper = alternate band, surface = cards, night = deepest band */
+  --color-ink: #f3f5f8;
+  --color-ink-2: #c9d1da;
+  --color-paper: #0c1016;
+  --color-surface: #10141b;
+  --color-night: #05070b;
+  --color-night-2: #161c25;
   --color-white: #ffffff;
-  --color-steel: #5a6776;
-  --color-line: #d8dee5;
+  --color-steel: #9aa6b4;
+  --color-line: rgb(255 255 255 / 0.1);
   --color-tally: #d92a1c;
   --color-tally-dark: #b32014;
-
-  /* One typeface everywhere (matches the logo tagline, Arial-metric, full Mongolian Cyrillic) */
-  --font-display: "Arimo", Arial, "Liberation Sans", sans-serif;
-  --font-sans: "Arimo", Arial, "Liberation Sans", sans-serif;
   --color-brand: #0077b6;
+  --color-accent: #7cc6ff;
 
-  /* Type scale (1.25, Bringhurst-style rhythm on a 16px base) */
+  /* Headings Montserrat, everything else Manrope (both with full Mongolian Cyrillic) */
+  --font-display: "Montserrat", Arial, sans-serif;
+  --font-sans: "Manrope", Arial, sans-serif;
+
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
-  --text-4xl: 3.052rem;
-  --text-5xl: 3.815rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.0625rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.125rem;
 }
 
 html {
@@ -58,7 +64,7 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: #07090d;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -72,8 +78,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
@@ -404,3 +411,83 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   70% { box-shadow: 0 0 0 10px rgb(217 42 28 / 0); }
   100% { box-shadow: 0 0 0 0 rgb(217 42 28 / 0); }
 }
+
+
+/* A light island inside the dark theme (white product stage, form fields on white, etc.) */
+.theme-light {
+  --color-ink: #17212c;
+  --color-ink-2: #243241;
+  --color-paper: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-steel: #5a6776;
+  --color-line: #d8dee5;
+  --color-accent: #0077b6;
+  color: var(--color-ink);
+}
+
+/* ---------- Design A: header, soft buttons ---------- */
+.site-header-bg {
+  position: absolute;
+  inset: 0 0 -28px 0;
+  background: linear-gradient(180deg, rgb(7 9 13 / 0.82) 0%, rgb(7 9 13 / 0.5) 60%, rgb(7 9 13 / 0) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+  pointer-events: none;
+}
+.nav-pill {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.25s, color 0.25s;
+}
+.nav-pill:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); color: #fff; }
+.nav-pill[aria-current="page"] { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); }
+/* See-through outlined buttons (navbar, hero, Sennheiser "Shop now") */
+.soft-btn {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s, border-color 0.25s;
+}
+.soft-btn:hover { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.75); }
+.soft-btn-blue {
+  background: rgb(0 119 182 / 0.22);
+  color: #fff;
+  border: 1px solid rgb(124 198 255 / 0.5);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s, border-color 0.25s;
+}
+.soft-btn-blue:hover { background: rgb(0 119 182 / 0.4); border-color: rgb(124 198 255 / 0.85); }
+.soft-btn-ink {
+  background: rgb(17 20 24 / 0.03);
+  color: #111418;
+  border: 1px solid rgb(17 20 24 / 0.45);
+  transition: background 0.25s, border-color 0.25s;
+}
+.soft-btn-ink:hover { background: rgb(17 20 24 / 0.08); border-color: #111418; }
+.solid-btn {
+  background: var(--color-brand);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: filter 0.2s;
+}
+.solid-btn:hover { filter: brightness(1.1); }
+
+/* ---------- Design A: home hero ---------- */
+.ah-hero { display: grid; position: relative; overflow: hidden; background: #05070b; touch-action: pan-y; }
+.ah-slide { grid-area: 1 / 1; position: relative; min-height: 640px; opacity: 0; visibility: hidden; transition: opacity 0.7s, visibility 0s 0.7s; }
+.ah-slide.is-on { opacity: 1; visibility: visible; transition: opacity 0.7s; }
+.ah-ledgrid { background-color: rgb(5 7 11 / 0.55); background-image: radial-gradient(rgb(124 198 255 / 0.22) 1px, transparent 1.6px); background-size: 6px 6px; }
+.ah-hud { font: 600 12px/1 "Courier New", monospace; letter-spacing: 0.12em; color: #c9d1da; }
+.ah-rec { animation: ah-blink 1.4s steps(2) infinite; }
+@keyframes ah-blink { 50% { opacity: 0; } }
+.ah-eq { display: flex; align-items: flex-end; gap: 3px; height: 64px; opacity: 0.55; }
+.ah-eq span { flex: 1; height: 20%; border-radius: 2px 2px 0 0; background: linear-gradient(#7cc6ff, #0077b6); animation: ah-eq 1.2s ease-in-out infinite alternate; }
+@keyframes ah-eq { 0% { height: 12%; } 50% { height: 85%; } 100% { height: 35%; } }
+@media (max-width: 640px) { .ah-eq span:nth-child(n + 33) { display: none; } }
+/* Partner logos are dark-on-light files: show them white on the dark theme */
+.brand-on-dark { filter: brightness(0) invert(1); opacity: 0.75; }

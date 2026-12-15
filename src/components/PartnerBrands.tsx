@@ -14,7 +14,7 @@ export function PartnerBrands({ lang }: { lang: Locale }) {
               {g.brands.map((b) => {
                 const body = (
                   <>
-                    <span className={`flex h-16 w-full items-center justify-center rounded-md ${b.dark ? "bg-ink px-3" : ""}`}>
+                    <span className={`flex h-16 w-full items-center justify-center rounded-md ${b.dark ? "bg-night px-3" : ""}`}>
                       {b.logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={`${basePath}/brands/${b.logo}`} alt={b.name} className="max-h-12 max-w-[85%] object-contain" />
@@ -25,11 +25,11 @@ export function PartnerBrands({ lang }: { lang: Locale }) {
                     {b.logo && <span className="mt-3 text-sm text-steel">{b.name}</span>}
                   </>
                 );
-                const cls = "flex h-full flex-col items-center rounded-lg border border-line bg-white px-4 py-5 text-center";
+                const cls = "flex h-full flex-col items-center rounded-lg border border-line bg-surface px-4 py-5 text-center";
                 return (
                   <li key={b.name}>
                     {b.site ? (
-                      <a href={b.site} target="_blank" rel="noopener noreferrer" className={`${cls} transition-colors hover:border-brand`}>
+                      <a href={b.site} target="_blank" rel="noopener noreferrer" className={`${cls} transition-colors hover:border-accent`}>
                         {body}
                       </a>
                     ) : (

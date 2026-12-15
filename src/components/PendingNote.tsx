@@ -10,7 +10,7 @@ export default function PendingNote({ text, lang, dark = false }: { text: Text; 
   return (
     <p
       className={`mt-6 inline-flex items-center gap-2 rounded-sm border px-3 py-1.5 text-sm ${
-        dark ? "border-white/20 bg-white/5 text-white/75" : "border-line bg-paper text-steel"
+        dark ? "border-white/20 bg-surface/5 text-white/75" : "border-line bg-paper text-steel"
       }`}
     >
       <span className="h-2 w-2 shrink-0 rounded-full bg-tally" aria-hidden="true" />

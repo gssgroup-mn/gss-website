@@ -37,7 +37,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
 
   const chip = (active: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
-      active ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand"
+      active ? "border-accent bg-brand text-white" : "border-line bg-surface text-ink hover:border-accent"
     }`;
 
   return (
@@ -58,7 +58,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
           <select
             value={year}
             onChange={(e) => setYear(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="rounded-md border border-line bg-white px-3 py-1.5 text-ink"
+            className="rounded-md border border-line bg-surface px-3 py-1.5 text-ink"
           >
             <option value="all">{L.anyYear[lang]}</option>
             {years.map((y) => (
@@ -71,11 +71,11 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-line bg-white p-8 text-steel">{L.none[lang]}</p>
+        <p className="mt-6 rounded-lg border border-line bg-surface p-8 text-steel">{L.none[lang]}</p>
       ) : (
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
-            <li key={p.id} className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+            <li key={p.id} className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={basePath + projectImage(p.id)}
