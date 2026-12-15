@@ -28,10 +28,10 @@ jobs:
         env:
           NEXT_PUBLIC_STAGING: "1"
           NEXT_PUBLIC_BASE_PATH: /gss-website
-          # Repository variables (Settings > Secrets and variables > Actions > Variables).
-          # Left empty, the form stays in "staging preview" mode and sends nothing.
-          NEXT_PUBLIC_INQUIRY_ENDPOINT: ${{ vars.INQUIRY_ENDPOINT }}
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          # Inquiry form -> Cloudflare Worker "gss-inquiry" -> Power Automate "GSS Sales - Web Inquiry".
+          # Both values are public by design (they ship in the page); the secrets live in the Worker.
+          NEXT_PUBLIC_INQUIRY_ENDPOINT: https://gss-inquiry.jolly-star-9eb4.workers.dev/
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAGwdcYUGVIF9fopv
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
