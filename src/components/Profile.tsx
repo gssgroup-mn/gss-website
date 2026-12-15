@@ -141,7 +141,7 @@ export function SolutionProfile({ k, lang }: { k: SolutionKey; lang: Locale }) {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold">{L.projects[lang]}</h2>
             <Link href={`${href(lang, ["projects"])}#${k}`} className="font-semibold text-brand hover:underline">
-              {L.allProjects[lang]} ({related.length})
+              {L.allProjects[lang]} →
             </Link>
           </div>
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

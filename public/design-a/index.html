@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GSS — Нүүр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#f3f5f8;text-decoration:none}a:hover{color:#7cc6ff}
+.brandlogo{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.75}
+.eq{display:flex;align-items:flex-end;gap:3px;height:64px}
+.eq span{flex:1;background:linear-gradient(#7cc6ff,#0077b6);border-radius:2px 2px 0 0;height:20%;animation:eqb 1.2s ease-in-out infinite alternate}
+@keyframes eqb{0%{height:12%}50%{height:85%}100%{height:35%}}
+.ledgrid{background-image:radial-gradient(rgba(124,198,255,.22) 1px,transparent 1.6px);background-size:6px 6px}
+.hs{grid-area:1/1;position:relative;min-height:640px}
+.rec{animation:blink 1.4s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+
+header nav{gap:2px!important}
+header nav a{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s,color .25s}
+header nav a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);color:#fff}
+header nav a[aria-current]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.navcta{transition:background .25s,border-color .25s}.navcta:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.navshop{transition:background .25s,border-color .25s}.navshop:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mqr 40s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+.herocta{transition:background .25s,border-color .25s}.herocta:hover{background:rgba(0,119,182,.4)!important;border-color:rgba(124,198,255,.85)!important}
+.herosec{transition:background .25s,border-color .25s}.herosec:hover{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.6)!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="background: #07090d; color: #f3f5f8; font-family: Manrope, Arial, sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; margin-bottom: -84px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: -28px; background: linear-gradient(180deg, rgba(7,9,13,.82) 0%, rgba(7,9,13,.5) 60%, rgba(7,9,13,0) 100%); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); pointer-events: none"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" aria-label="GSS нүүр"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 36px; width: auto; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500; margin-left: auto">
+<a href="solutions.html">Шийдлүүд</a><a href="#tools">Төлөвлөх хэрэгсэл</a><a href="projects.html">Төслүүд</a><a href="about.html">Бидний тухай</a><a href="sennheiser-hearing.html">Sennheiser Hearing</a>
+</nav>
+<a href="#" style="font-size: 14px; color: #9aa6b4">EN</a>
+<a href="https://globalstore.mn" class="navshop" aria-label="Онлайн дэлгүүр — globalstore.mn" title="globalstore.mn" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #fff; background: rgba(255,255,255,.06); backdrop-filter: blur(8px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+<a href="#contact" class="navcta" style="background: rgba(255,255,255,.06); color: #fff; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); font-weight: 600; font-size: 15px">Үнийн санал авах</a>
+</div>
+</header>
+
+<section onMouseEnter="{{ enter }}" onMouseLeave="{{ leave }}" aria-roledescription="carousel" aria-label="Онцлох мэдээлэл" style="display: grid; position: relative; overflow: hidden; background: #05070b">
+<div class="hs" style="{{ s0 }}">
+<img src="assets/project-06.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1)">
+<div class="ledgrid" style="position: absolute; inset: 0; background-color: rgba(5,7,11,.55)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,7,11,.96) 0%, rgba(5,7,11,.82) 45%, rgba(5,7,11,.2) 100%)"></div>
+<div style="position: absolute; top: 104px; right: 32px; display: flex; gap: 18px; font: 600 12px/1 'Courier New', monospace; letter-spacing: .12em; color: #c9d1da"><span><span class="rec" style="color: #ff4d4d">●</span> REC</span><span>4K 50p</span><span>SMPTE-2110</span><span>48 kHz</span></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 120px 32px 150px; box-sizing: border-box">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(170,210,245,.7); font-weight: 500">Globalsmart Solution · 2015 оноос</p>
+<h1 style="margin: 0; max-width: 760px; font-family: Montserrat, Arial, sans-serif; font-weight: 600; font-size: 50px; line-height: 1.12; letter-spacing: -.01em; color: rgba(243,245,248,.92)">Мэргэжлийн дуу, дүрсний системийн цогц шийдэл</h1>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; font-weight: 400; color: rgba(214,221,229,.68); max-width: 600px">Бид мэргэжлийн дуу, дүрсний системийг төлөвлөлтөөс эхлэн тоног төхөөрөмжийн сонголт, нийлүүлэлт, суурилуулалт, ашиглалт, засвар үйлчилгээ хүртэл цогцоор нь шийднэ.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px"><a href="#contact" class="herocta" style="background: rgba(0,119,182,.22); color: #fff; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(124,198,255,.5); backdrop-filter: blur(8px); font-weight: 600">Үнийн санал авах</a><a href="solutions.html" class="herosec" style="background: rgba(255,255,255,.04); color: rgba(243,245,248,.9); padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); font-weight: 500">Шийдлүүдийг үзэх</a></div>
+</div>
+<div class="eq" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px; opacity: .55"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="64"><span style="{{ b.css }}"></span></sc-for></div>
+</div>
+<div class="hs" style="{{ s1 }}">
+<img src="assets/m5-banner-2560.webp" alt="Sennheiser MOMENTUM 5 Wireless — Dolby Atmos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%">
+<div style="position: absolute; left: 10%; top: 74%"><a href="https://globalstore.mn/t/audio/headphones" style="background: #fff; color: #07090d; padding: 14px 24px; border-radius: 8px; font-weight: 600; display: inline-block">Онлайн дэлгүүрээс үзэх ↗</a></div>
+</div>
+<div class="hs" style="{{ s2 }}; background: radial-gradient(ellipse at 70% 60%, #15283c, #05070b 70%)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 100px 32px 80px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0"><p style="margin: 0 0 18px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #7cc6ff; font-weight: 600">Шинэ · Blackmagic Design 2110 IP</p><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 42px; line-height: 1.12">Blackmagic Ethernet Switch 820</h2><p style="margin: 22px 0 0; font-size: 18px; color: #c9d1da">SMPTE-2110 IP видео сүлжээний 100G свитч: 8 ширхэг 100G порт, 10G болон 1G портуудтай. Камер, свитчер, мониторуудыг нэг IP сүлжээнд холбож, урд самбараасаа шууд чиглүүлнэ.</p><a href="#contact" class="herocta" style="display: inline-block; margin-top: 32px; background: rgba(0,119,182,.22); color: #fff; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(124,198,255,.5); backdrop-filter: blur(8px); font-weight: 600">Үнийн санал авах</a></div>
+<div style="flex: 1 1 560px; min-width: 0; background: #eef1f4; border-radius: 18px; padding: 28px; box-shadow: 0 40px 80px rgba(0,0,0,.5)"><img src="assets/bmd-switch-820-1600.webp" alt="Blackmagic Ethernet Switch 820" style="width: 100%; display: block; mix-blend-mode: multiply"></div>
+</div>
+</div>
+<div style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><button type="button" aria-label="{{ d.label }}" onClick="{{ d.go }}" style="height: 4px; border: 0; padding: 0; border-radius: 2px; cursor: pointer; {{ d.css }}"></button></sc-for></div>
+</section>
+
+
+<section style="border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+<div><div style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 31px">2015</div><div style="color: #9aa6b4; font-size: 14px">GSS байгуулагдсан</div></div>
+<div><div style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 31px">2018</div><div style="color: #9aa6b4; font-size: 14px">Sennheiser-ийн онцгой эрхт түнш</div></div>
+<div><div style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 31px">20+</div><div style="color: #9aa6b4; font-size: 14px">Албан ёсны түнш брэнд</div></div>
+<div><div style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 31px">5</div><div style="color: #9aa6b4; font-size: 14px">Шийдлийн чиглэл</div></div>
+</div>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px"><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px">Шинэ мэдээ</h2><a href="news.html" style="color: #7cc6ff; font-weight: 600">Бүх мэдээ →</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="https://globalstore.mn/t/audio/headphones" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block"><img src="assets/m5-banner-2560.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 78% 50%; display: block; background: #0c1016"><div style="padding: 18px 20px 22px"><p style="margin: 0 0 6px; color: #7cc6ff; font-size: 13px; font-weight: 600">Шинэ бүтээгдэхүүн</p><h3 style="margin: 0 0 6px; font-family: Montserrat, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25">Sennheiser MOMENTUM 5 Wireless</h3><p style="margin: 0; color: #9aa6b4; font-size: 14px">8 микрофонтой ANC, 57 цаг хүртэл, сольж болох батарей.</p></div></a>
+<a href="#contact" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block"><img src="assets/bmd-switch-820-1600.webp" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; display: block; background: #0c1016"><div style="padding: 18px 20px 22px"><p style="margin: 0 0 6px; color: #7cc6ff; font-size: 13px; font-weight: 600">Шинэ технологи</p><h3 style="margin: 0 0 6px; font-family: Montserrat, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25">Blackmagic Ethernet Switch 820</h3><p style="margin: 0; color: #9aa6b4; font-size: 14px">SMPTE-2110 IP видеоны 100G свитч.</p></div></a>
+<a href="#" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block"><img src="assets/event-8-1.jpg" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; display: block; background: #0c1016"><div style="padding: 18px 20px 22px"><p style="margin: 0 0 6px; color: #7cc6ff; font-size: 13px; font-weight: 600">2025 · Арга хэмжээ</p><h3 style="margin: 0 0 6px; font-family: Montserrat, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25">Playtime 2025</h3><p style="margin: 0; color: #9aa6b4; font-size: 14px">GSS-ийн тайз, дуу, гэрлийн шийдэл.</p></div></a>
+<a href="about.html" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block"><div style="aspect-ratio: 4 / 3; background: linear-gradient(135deg, #0077b6, #062c4a); display: flex; align-items: center; justify-content: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 75px; color: #fff; letter-spacing: -.04em">10</span></div><div style="padding: 18px 20px 22px"><p style="margin: 0 0 6px; color: #7cc6ff; font-size: 13px; font-weight: 600">2025</p><h3 style="margin: 0 0 6px; font-family: Montserrat, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25">GSS 10 жилийн ой</h3><p style="margin: 0; color: #9aa6b4; font-size: 14px">Мэргэжлийн дуу, дүрсний салбарт 10 жил.</p></div></a>
+</div>
+</section>
+
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 104px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px; letter-spacing: -.01em">Шийдлүүд</h2>
+<a href="solutions.html" style="color: #7cc6ff; font-weight: 600">Бүх шийдэл →</a>
+</div>
+<p style="margin: 0 0 14px; font-size: 13px; letter-spacing: .18em; color: #9aa6b4; font-weight: 600">PRO AV</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<a href="broadcast-and-film.html" style="position: relative; display: block; border-radius: 14px; overflow: hidden; min-height: 340px">
+<img src="assets/project-01.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,13,0) 30%, rgba(7,9,13,.92) 100%)"></div>
+<div style="position: absolute; left: 28px; right: 28px; bottom: 26px"><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Broadcast and Film</h3><p style="margin: 8px 0 0; color: #c9d1da; font-size: 15px">Телевиз, студи, кино үйлдвэрлэлийн мэргэжлийн тоног төхөөрөмж ба систем</p></div>
+</a>
+<a href="solutions.html#audio" style="position: relative; display: block; border-radius: 14px; overflow: hidden; min-height: 340px">
+<img src="assets/event-3-1.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,13,0) 30%, rgba(7,9,13,.92) 100%)"></div>
+<div style="position: absolute; left: 28px; right: 28px; bottom: 26px"><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Professional Audio Solutions</h3><p style="margin: 8px 0 0; color: #c9d1da; font-size: 15px">Спикер систем, микрофон, студийн тоног төхөөрөмж</p></div>
+</a>
+</div>
+<p style="margin: 40px 0 14px; font-size: 13px; letter-spacing: .18em; color: #9aa6b4; font-weight: 600">CORPORATE</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="solutions.html#display" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block">
+<img src="assets/project-05.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<div style="padding: 22px 24px 26px"><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Visual Display Solutions</h3><p style="margin: 8px 0 0; color: #9aa6b4; font-size: 15px">LED дэлгэц, проекц, мэдээллийн дэлгэц</p></div></a>
+<a href="solutions.html#lighting" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block">
+<img src="assets/project-09.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<div style="padding: 22px 24px 26px"><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Professional Lighting Solutions</h3><p style="margin: 8px 0 0; color: #9aa6b4; font-size: 15px">Концерт, театр, студи, кино зураг авалтын гэрэлтүүлэг</p></div></a>
+<a href="solutions.html#conference" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; display: block">
+<img src="assets/project-22.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<div style="padding: 22px 24px 26px"><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Conference Room Solutions</h3><p style="margin: 8px 0 0; color: #9aa6b4; font-size: 15px">Хурлын өрөө, дуу өсгөлт, зарлан мэдээлэх систем</p></div></a>
+</div>
+</section>
+
+
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 104px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px">Онцлох төслүүд</h2>
+<a href="projects.html" style="color: #7cc6ff; font-weight: 600">Бүх төсөл →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
+<a href="projects.html" style="display: block"><img src="assets/project-15.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block"><p style="margin: 18px 0 4px; color: #7cc6ff; font-size: 13px; font-weight: 600">2022 · LED, дэлгэц</p><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Чингис хааны үндэсний музей</h3><p style="margin: 4px 0 0; color: #9aa6b4; font-size: 15px">3–8 давхрын дижитал үзэсгэлэнгийн аудио, видео систем</p></a>
+<a href="projects.html" style="display: block"><img src="assets/project-25.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block"><p style="margin: 18px 0 4px; color: #7cc6ff; font-size: 13px; font-weight: 600">2025 · Өргөн нэвтрүүлэг</p><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">ESN телевиз</h3><p style="margin: 4px 0 0; color: #9aa6b4; font-size: 15px">Э-спортын нэвтрүүлгийн систем</p></a>
+<a href="projects.html" style="display: block"><img src="assets/project-14.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block"><p style="margin: 18px 0 4px; color: #7cc6ff; font-size: 13px; font-weight: 600">2022 · Өргөн нэвтрүүлэг</p><h3 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">Bloomberg TV Mongolia</h3><p style="margin: 4px 0 0; color: #9aa6b4; font-size: 15px">Студийн камерын систем</p></a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 22px; font-size: 13px; letter-spacing: .18em; color: #9aa6b4; font-weight: 600">БИДЭНТЭЙ ХАМТРАГЧ БАЙГУУЛЛАГУУД</p>
+<div class="mq"><div class="mq-track"><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">МҮОНРТ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Сентрал ТВ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Bloomberg TV Mongolia</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Тэнгэр ТВ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">UBS</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Дэлхийн банк</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Улсын Дээд шүүх</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Төрийн ордон</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Чингис хааны үндэсний музей</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">МУИС</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Premier Sports Network</span><span aria-hidden="true" style="display: contents"><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">МҮОНРТ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Сентрал ТВ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Bloomberg TV Mongolia</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Тэнгэр ТВ</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">UBS</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Дэлхийн банк</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Улсын Дээд шүүх</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Төрийн ордон</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Чингис хааны үндэсний музей</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">МУИС</span><span style="flex: none; padding: 0 28px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600; color: #c9d1da; white-space: nowrap; border-left: 1px solid rgba(255,255,255,.12)">Premier Sports Network</span></span></div></div>
+</section>
+
+<section style="border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><p style="margin: 0; font-size: 13px; letter-spacing: .18em; color: #9aa6b4; font-weight: 600">ХАМТРАГЧ БРЭНДҮҮД</p><a href="partners.html" style="color: #7cc6ff; font-weight: 600; font-size: 14px">Бүх брэнд →</a></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 36px"><div class="mq"><div class="mq-track" style="animation-duration: 60s"><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-arri.png" alt="ARRI"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-rossvideo.png" alt="Ross Video"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-panasonic.png" alt="Panasonic"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-blackmagic.png" alt="Blackmagic Design"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Fujinon</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-aja.png" alt="AJA"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Teradek</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-sennheiser.png" alt="Sennheiser"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-neumann.png" alt="Neumann"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-mackie.png" alt="Mackie"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/midas.png" alt="Midas"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-turbosound.png" alt="Turbosound"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-tannoy.png" alt="Tannoy"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-labgruppen.png" alt="Lab.gruppen"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-universalaudio.png" alt="Universal Audio"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-williamsav.png" alt="Williams AV"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Dataton</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-absen.png" alt="Absen"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">ITC</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-ddw.png" alt="DDW"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Claypaky</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Aputure</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Extron</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-taiden.png" alt="Taiden"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">TOA</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-aver.png" alt="AVer"></div><span aria-hidden="true" style="display: contents"><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-arri.png" alt="ARRI"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-rossvideo.png" alt="Ross Video"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-panasonic.png" alt="Panasonic"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-blackmagic.png" alt="Blackmagic Design"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Fujinon</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-aja.png" alt="AJA"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Teradek</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-sennheiser.png" alt="Sennheiser"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-neumann.png" alt="Neumann"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-mackie.png" alt="Mackie"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/midas.png" alt="Midas"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-turbosound.png" alt="Turbosound"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-tannoy.png" alt="Tannoy"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-labgruppen.png" alt="Lab.gruppen"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-universalaudio.png" alt="Universal Audio"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-williamsav.png" alt="Williams AV"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Dataton</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-absen.png" alt="Absen"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">ITC</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-ddw.png" alt="DDW"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Claypaky</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Aputure</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">Extron</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-taiden.png" alt="Taiden"></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><span style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .02em; color: #c9d1da; white-space: nowrap">TOA</span></div><div style="flex: none; height: 64px; padding: 0 36px; display: flex; align-items: center"><img class="brandlogo" src="assets/brand-aver.png" alt="AVer"></div></span></div></div></div>
+</section>
+
+<section id="tools" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px 40px">
+<h2 style="margin: 0 0 12px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px">Төлөвлөх хэрэгсэл</h2>
+<p style="margin: 0 0 36px; color: #9aa6b4; max-width: 620px">Худалдан авахаасаа өмнө хэмжээ, тоо ширхэг, зай тооцоогоо өөрөө хийгээд үзээрэй.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 560px); gap: 16px">
+<a href="led-calculator.html" style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 30px; display: block">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7cc6ff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M3 8h18M3 12h18M9 4v12M15 4v12M12 16v4M8 20h8"/></svg>
+<h3 style="margin: 18px 0 6px; font-family: Montserrat, sans-serif; font-size: 22px; font-weight: 600">LED тооцоолуур</h3><p style="margin: 0; color: #9aa6b4; font-size: 15px">Дэлгэцийн хэмжээ, pixel pitch, модулийн тоо, үзэх зай.</p></a>
+
+
+</div>
+</section>
+
+<section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 56px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 31px; line-height: 1.15">Таны төсөлд бид туслая</h2>
+<p style="margin: 16px 0 28px; color: #b6c0cc">Хүсэлтээ үлдээвэл манай инженер 24 ажлын цагт эргэн холбогдоно.</p>
+<p style="margin: 0; font-size: 15px; color: #9aa6b4">Борлуулалт</p><p style="margin: 0 0 14px; font-size: 20px; font-weight: 600">+976 7511-5577</p>
+<p style="margin: 0; font-size: 15px; color: #9aa6b4">И-мэйл</p><p style="margin: 0 0 14px; font-size: 20px; font-weight: 600">sales@gssgroup.mn</p>
+<p style="margin: 0; font-size: 15px; color: #9aa6b4">Хаяг</p><p style="margin: 0; font-size: 15px">UB Platinum, 5 давхар, Энхтайвны өргөн чөлөө, Баянгол дүүрэг</p>
+</div>
+<form style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Нэр<input type="text" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Утас<input type="tel" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">И-мэйл<input type="email" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Байгууллага<input type="text" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></label>
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #b6c0cc">Хүсэлт<textarea rows="4" style="background: #07090d; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 13px 14px; color: #f3f5f8; font: inherit"></textarea></label>
+<button type="button" style="grid-column: span 2; background: #0077b6; color: #fff; border: 0; border-radius: 8px; padding: 15px; font: 600 16px Manrope, sans-serif; cursor: pointer">Илгээх</button>
+</form>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; color: #9aa6b4">
+<div style="max-width: 320px"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 34px; width: auto; display: block; margin-bottom: 14px">Глобал Нэгдэл группийн мэргэжлийн дуу, дүрсний компани.</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Шийдлүүд</span><a href="solutions.html">Broadcast and Film</a><a href="solutions.html">Pro Audio</a><a href="solutions.html">Visual Display</a><a href="solutions.html">Lighting</a><a href="solutions.html">Conference Room</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Компани</span><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="partners.html">Хамтрагч брэндүүд</a><a href="news.html">Мэдээ, арга хэмжээ</a><a href="showroom.html">Шоурүм</a><a href="contact.html">Холбоо барих</a><a href="#">Онлайн дэлгүүр ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Холбоо барих</span><span>+976 7511-5577</span><span>+976 7511-5151</span><span>sales@gssgroup.mn</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px 28px; font-size: 13px; color: #6f7b89">© 2026 Globalsmart Solution LLC</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, hover: false }; }
+  componentDidMount() { this.t = setInterval(() => { if (!this.state.hover) this.setState({ i: (this.state.i + 1) % 3 }); }, 4500); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const css = (n) => n === this.state.i ? 'opacity:1;visibility:visible;transition:opacity .7s' : 'opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s';
+    const bars = [];
+    for (let k = 0; k < 64; k++) bars.push({ css: 'animation-delay:-' + ((k * 37) % 23) / 10 + 's;animation-duration:' + (0.8 + ((k * 13) % 9) / 10) + 's' });
+    return {
+      s0: css(0), s1: css(1), s2: css(2), bars,
+      enter: () => this.setState({ hover: true }), leave: () => this.setState({ hover: false }),
+      dots: [0, 1, 2].map((n) => ({ css: n === this.state.i ? this.props.dotOn : this.props.dotOff, go: () => this.setState({ i: n }), label: 'Слайд ' + (n + 1) })),
+    };
+  }
+}
+
+dcMount(Component, {"dotOn": "width:28px;background:#fff", "dotOff": "width:12px;background:rgba(255,255,255,.4)"});
+</script>
+</body>
+</html>

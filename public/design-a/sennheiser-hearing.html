@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GSS — Sennheiser Hearing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#f3f5f8;text-decoration:none}a:hover{color:#7cc6ff}
+.brandlogo{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.75}
+.sh-item{position:absolute;left:50%;top:0;width:520px;height:520px;max-width:80vw;max-height:80vw;border:0;padding:0;background:none;cursor:pointer;transition:transform .7s cubic-bezier(.22,1,.36,1),filter .7s,opacity .7s}
+.sh-name{font-family:Montserrat,sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;line-height:1.25;background:none;border:0;padding:0;cursor:pointer;text-align:left;transition:color .3s}
+@keyframes shf{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+header nav{gap:2px!important}
+header nav a{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s,color .25s}
+header nav a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);color:#fff}
+header nav a[aria-current]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.navcta{transition:background .25s,border-color .25s}.navcta:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.navshop{transition:background .25s,border-color .25s}.navshop:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+.sb-i{transition:background .25s,border-color .25s}.sb-i:hover{background:rgba(17,20,24,.08)!important;border-color:#111418!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="background: #07090d; color: #f3f5f8; font-family: Manrope, Arial, sans-serif; font-size: 16px; line-height: 1.6">
+<header style="position: sticky; top: 0; z-index: 10">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: -28px; background: linear-gradient(180deg, rgba(7,9,13,.82) 0%, rgba(7,9,13,.5) 60%, rgba(7,9,13,0) 100%); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); pointer-events: none"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="index.html" aria-label="GSS нүүр"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 36px; width: auto; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500; margin-left: auto">
+<a href="solutions.html">Шийдлүүд</a><a href="index.html#tools">Төлөвлөх хэрэгсэл</a><a href="projects.html">Төслүүд</a><a href="about.html">Бидний тухай</a><a href="sennheiser-hearing.html" style="color: #7cc6ff" aria-current="page">Sennheiser Hearing</a>
+</nav>
+<a href="#" style="font-size: 14px; color: #9aa6b4">EN</a>
+<a href="https://globalstore.mn" class="navshop" aria-label="Онлайн дэлгүүр — globalstore.mn" title="globalstore.mn" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #fff; background: rgba(255,255,255,.06); backdrop-filter: blur(8px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+<a href="#contact" class="navcta" style="background: rgba(255,255,255,.06); color: #fff; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); font-weight: 600; font-size: 15px">Үнийн санал авах</a>
+</div>
+</header>
+<section style="background: #fff; color: #111418; position: relative; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 72px; position: relative">
+<div style="position: absolute; left: 32px; top: 56px; z-index: 3"><p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #5b6470">Sennheiser Hearing</p>
+<sc-for list="{{ names }}" as="m" hint-placeholder-count="3"><div><button type="button" class="sh-name" onClick="{{ m.go }}" style="{{ m.css }}">{{ m.label }}</button></div></sc-for></div>
+<div onMouseEnter="{{ enter }}" onMouseLeave="{{ leave }}" style="position: relative; height: 520px; margin: 0 auto">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="3"><button type="button" class="sh-item" onClick="{{ it.go }}" aria-label="{{ it.alt }}" style="{{ it.css }}"><img src="{{ it.src }}" alt="{{ it.alt }}" style="width: 100%; height: 100%; object-fit: contain; animation: shf 6s ease-in-out infinite"></button></sc-for>
+</div>
+<div style="text-align: center; position: relative; z-index: 3">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 41px; line-height: 1.12; text-transform: uppercase; color: #111418">{{ name }}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5b6470">{{ type }}</p>
+<a href="https://globalstore.mn/t/audio/headphones" class="sb-i" style="display: inline-flex; gap: 8px; margin-top: 26px; background: rgba(17,20,24,.03); color: #111418; border: 1px solid rgba(17,20,24,.45); padding: 14px 32px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Shop now ↗</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0 0 14px; font-size: 13px; letter-spacing: .2em; color: #7cc6ff; font-weight: 600">АЛБАН ЁСНЫ ДИСТРИБЬЮТЕР · 2024 ОНООС</p><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 41px; line-height: 1.12; letter-spacing: -.005em">Sennheiser Hearing – Experience Sound Like Never Before</h1></div>
+<div style="flex: 1 1 520px; min-width: 0"><p style="margin: 0 0 16px; color: #e4e9ef; font-size: 19px">1945 онд үүсгэн байгуулагдсан Sennheiser брэнд нь дэлхийн аудио технологийн салбарт тэргүүлэгч брэндүүдийн нэг бөгөөд дуу авианы дээд зэргийн чанар, шинэлэг технологи, сонсох онцгой мэдрэмжийг хэрэглэгчдэд хүргэдгээрээ дэлхийд танигдсан юм.</p><p style="margin: 0 0 16px; color: #9aa6b4">Sennheiser брэнд нь олон арван жилийн туршлага, инженерчлэлийн ур чадвар, тасралтгүй хөгжүүлэлтийг орчин үеийн дэвшилтэт технологитой хослуулан аудио технологийн салбарт шинэ стандартыг тодорхойлсоор байна.</p><p style="margin: 0 0 16px; color: #9aa6b4">Хөгжмийн хамгийн нарийн өнгө аясыг мэдрэх, өдөр тутмын харилцаанд яриаг тод сонсох гээд дуу авиатай холбоотой бүхий л хэрэглээнд Sennheiser чанар, тав тух, сонсох онцгой мэдрэмжийг эрхэмлэдэг.</p><p style="margin: 24px 0 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px">Sennheiser – Building the Future of Audio.</p></div>
+</section>
+
+<section style="border-top: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 40px"><h2 style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 33px">Бүтээгдэхүүний төрлүүд</h2></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; flex-direction: row; gap: 56px; align-items: center">
+<img src="assets/accentum-plus-800.webp" alt="Wireless &amp; Wired Headphones" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 16px">
+<div style="flex: 1 1 480px; min-width: 0"><p style="margin: 0 0 10px; font-family: Montserrat, sans-serif; color: #7cc6ff; font-weight: 700">01</p><h3 style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 27px">Wireless &amp; Wired Headphones</h3><p style="margin: 0 0 18px; font-size: 19px; color: #e4e9ef; font-style: italic">Don't just listen to your music. Feel it.</p><p style="margin: 0 0 12px; color: #9aa6b4">80 гаруй жилийн турш Sennheiser нь аудио технологийн салбарт өндөр чанар, шинэлэг шийдэл, инженерчлэлийн ур чадвараараа тэргүүлж, мэргэжлийн түвшний дуугаралтыг өдөр тутмын хэрэглээний тав тухтай хослуулсан чихэвчийг бүтээсээр ирсэн.</p><p style="margin: 0 0 12px; color: #9aa6b4">Найдвартай ажиллагаа, хэрэглэхэд хялбар байдал, дуу авианы гайхалтай чанарыг хослуулсан Sennheiser-ийн чихэвчнүүд нь хөгжмийн жинхэнэ таашаалыг бүрэн мэдрэх боломжийг танд олгоно.</p><a href="https://globalstore.mn/t/audio/headphones" style="display: inline-block; margin-top: 8px; color: #7cc6ff; font-weight: 600">Shop now ↗</a></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 56px; align-items: center">
+<img src="assets/momentum-tw5-800.webp" alt="True Wireless Earbuds" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 16px">
+<div style="flex: 1 1 480px; min-width: 0"><p style="margin: 0 0 10px; font-family: Montserrat, sans-serif; color: #7cc6ff; font-weight: 700">02</p><h3 style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 27px">True Wireless Earbuds</h3><p style="margin: 0 0 18px; font-size: 19px; color: #e4e9ef; font-style: italic">Earbuds that put sound first.</p><p style="margin: 0 0 12px; color: #9aa6b4">Sennheiser-ийн шинэ үеийн утасгүй чихэвчнүүд нь дэвшилтэт аудио технологи, инновацыг хослуулж, хаана ч, хэзээ ч хөгжмийг өндөр чанартай сонсох боломжийг бүрдүүлнэ.</p><p style="margin: 0 0 12px; color: #9aa6b4">Хэрэглэгчдийн төрөл бүрийн хэрэгцээ, хүсэл сонирхол, үнийн сонголтод нийцүүлэн загвар бүрийг нарийн боловсруулж, дуу авианы чанар болон хэрэглээний тав тухыг эрхэмлэн бүтээсэн. Ингэснээр хүн бүр өөрийн хэрэгцээнд тохирсон Sennheiser-ийн сонсох онцгой мэдрэмжийг мэдрэх боломжтой.</p><a href="https://globalstore.mn/t/audio/headphones" style="display: inline-block; margin-top: 8px; color: #7cc6ff; font-weight: 600">Shop now ↗</a></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; flex-direction: row; gap: 56px; align-items: center">
+<img src="assets/hd-800s-800.webp" alt="Audiophiles" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 16px">
+<div style="flex: 1 1 480px; min-width: 0"><p style="margin: 0 0 10px; font-family: Montserrat, sans-serif; color: #7cc6ff; font-weight: 700">03</p><h3 style="margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 27px">Audiophiles</h3><p style="margin: 0 0 18px; font-size: 19px; color: #e4e9ef; font-style: italic">Дуу авианы төгс чанар. Хөгжмийн жинхэнэ мэдрэмж.</p><p style="margin: 0 0 12px; color: #9aa6b4">Sennheiser-ийн Аудиофил чихэвчнүүд нь дуу авиаг үнэн зөв, эх хувилбарт нь аль болох ойр сонсгохоос илүү өргөн хүрээний мэдрэмжийг бий болгодог. Энэ нь бичлэг бүрд шингэсэн хөгжмийн өнгө аяс, нарийн деталь, тухайн агшны сэтгэл хөдлөлийг гүн гүнзгий мэдрэх онцгой туршлага юм.</p><p style="margin: 0 0 12px; color: #9aa6b4">Тухайн дуу хөгжимд ямар нэгэн өнгө нэмэхгүй, эх бичлэгийн жинхэнэ төрхийг алдагдуулахгүйгээр хамгийн тэнцвэртэй, нарийвчлалтайгаар хүргэх нь Sennheiser-ийн эрхэм зорилго билээ.</p><a href="https://globalstore.mn/t/audio/headphones" style="display: inline-block; margin-top: 8px; color: #7cc6ff; font-weight: 600">Shop now ↗</a></div>
+</div>
+</section>
+<section style="position: relative; margin-top: 72px"><img src="assets/m5-banner-2560.webp" alt="Sennheiser MOMENTUM 5 Wireless — Dolby Atmos" style="width: 100%; display: block; aspect-ratio: 2560 / 1124; object-fit: cover">
+<div style="position: absolute; left: 10%; top: 72%"><a href="https://globalstore.mn/t/audio/headphones" style="background: #fff; color: #07090d; padding: 14px 24px; border-radius: 8px; font-weight: 600; display: inline-block">Онлайн дэлгүүрээс үзэх ↗</a></div></section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 96px"><div style="background: #10141b; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 48px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between"><div><h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 25px">globalstore.mn дээр захиалаарай</h2><p style="margin: 8px 0 0; color: #9aa6b4">Sennheiser–Sonova Consumer Hearing-ийн албан ёсны дистрибьютерээс баталгаатай худалдан аваарай.</p></div><a href="https://globalstore.mn/t/audio/headphones" style="background: #fff; color: #07090d; padding: 15px 26px; border-radius: 8px; font-weight: 600">Онлайн дэлгүүр ↗</a></div></section>
+<footer style="border-top: 1px solid rgba(255,255,255,.08)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; color: #9aa6b4">
+<div style="max-width: 320px"><img src="assets/gss-logo-white.svg" alt="GSS" style="height: 34px; width: auto; display: block; margin-bottom: 14px">Глобал Нэгдэл группийн мэргэжлийн дуу, дүрсний компани.</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Компани</span><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="partners.html">Хамтрагч брэндүүд</a><a href="news.html">Мэдээ, арга хэмжээ</a><a href="showroom.html">Шоурүм</a><a href="contact.html">Холбоо барих</a><a href="#">Онлайн дэлгүүр ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #f3f5f8; font-weight: 600">Холбоо барих</span><span>+976 7511-5577</span><span>+976 7511-5151</span><span>sales@gssgroup.mn</span></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px 28px; font-size: 13px; color: #6f7b89">© 2026 Globalsmart Solution LLC</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, hover: false }; }
+  componentDidMount() { this.t = setInterval(() => { if (!this.state.hover) this.setState({ i: (this.state.i + 1) % 3 }); }, 2000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const P = [['MOMENTUM True Wireless 5', 'Утасгүй чихэвч', 'assets/momentum-tw5-800.webp'], ['ACCENTUM Plus Wireless', 'Утасгүй толгойн чихэвч', 'assets/accentum-plus-800.webp'], ['HD 660S2', 'Аудиофил чихэвч', 'assets/hd-660s2-800.webp']];
+    const i = this.state.i, n = P.length;
+    const slot = (k) => { let d = (k - i + n) % n; if (d > n / 2) d -= n; return d; };
+    return {
+      name: P[i][0], type: 'Sennheiser · ' + P[i][1],
+      names: P.map((p, k) => ({ label: p[0], css: k === i ? this.props.nameOn : this.props.nameOff, go: () => this.setState({ i: k }) })),
+      items: P.map((p, k) => { const s = slot(k); return { src: p[2], alt: s === 0 ? p[0] : '', css: s === 0 ? 'transform:translateX(-50%) scale(1);filter:none;opacity:1;z-index:2' : 'transform:translateX(calc(-50% + ' + s + ' * 430px)) scale(.5);filter:blur(6px);opacity:.45;z-index:1', go: () => this.setState({ i: k }) }; }),
+      enter: () => this.setState({ hover: true }), leave: () => this.setState({ hover: false }),
+    };
+  }
+}
+
+dcMount(Component, {"nameOn": "color:#111418", "nameOff": "color:transparent;-webkit-text-stroke:1px rgba(17,20,24,.35)"});
+</script>
+</body>
+</html>

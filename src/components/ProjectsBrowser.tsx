@@ -9,7 +9,6 @@ const L = {
   all: { mn: "Бүгд", en: "All" },
   year: { mn: "Он", en: "Year" },
   anyYear: { mn: "Бүх он", en: "All years" },
-  count: { mn: "төсөл", en: "projects" },
   none: { mn: "Энэ шүүлтүүрт төсөл алга. Өөр ангилал эсвэл он сонгоно уу.", en: "No projects match. Pick another category or year." },
   customerPending: { mn: "Захиалагч тодорхойлогдоно", en: "Customer to be confirmed" },
 };
@@ -45,13 +44,13 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={chip(cat === "all")} aria-pressed={cat === "all"} onClick={() => setCat("all")}>
-          {L.all[lang]} ({projects.length})
+          {L.all[lang]}
         </button>
         {order
           .filter((k) => counts[k])
           .map((k) => (
             <button key={k} type="button" className={chip(cat === k)} aria-pressed={cat === k} onClick={() => setCat(k)}>
-              {categoryLabel[k][lang]} ({counts[k]})
+              {categoryLabel[k][lang]}
             </button>
           ))}
         <label className="ml-auto flex items-center gap-2 text-sm text-steel">
@@ -71,14 +70,10 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
         </label>
       </div>
 
-      <p className="mt-6 text-sm text-steel" aria-live="polite">
-        {shown.length} {L.count[lang]}
-      </p>
-
       {shown.length === 0 ? (
         <p className="mt-6 rounded-lg border border-line bg-white p-8 text-steel">{L.none[lang]}</p>
       ) : (
-        <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
             <li key={p.id} className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pages, ui, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { contact, projects } from "@/content/profile";
+import { contact } from "@/content/profile";
 import { ProjectCard } from "@/components/Profile";
 import { brandGroups } from "@/content/brands";
 import HeroSlider from "@/components/HeroSlider";
@@ -72,7 +72,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold text-ink md:text-3xl">{t(copy.projectsH, lang)}</h2>
             <Link href={href(lang, ["projects"])} className="font-semibold text-brand hover:underline">
-              {t(copy.allProjects, lang)} ({projects.length})
+              {t(copy.allProjects, lang)} →
             </Link>
           </div>
           <p className="mt-3 max-w-2xl text-steel">{t(copy.projectsLead, lang)}</p>
