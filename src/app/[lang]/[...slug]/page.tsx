@@ -62,7 +62,7 @@ function Moved({ to, lang }: { to: string; lang: Locale }) {
       <link rel="canonical" href={url} />
       <p className="text-steel">
         {lang === "mn" ? "Энэ хуудас шинэ хаяг руу шилжсэн: " : "This page has moved: "}
-        <a href={url} className="font-semibold text-brand hover:underline">
+        <a href={url} className="font-semibold text-accent hover:underline">
           {url}
         </a>
       </p>
@@ -74,7 +74,7 @@ function Moved({ to, lang }: { to: string; lang: Locale }) {
 function StudioClosed({ lang }: { lang: Locale }) {
   return (
     <section className="container-site py-12 md:py-16">
-      <div className="rounded-lg border border-line bg-white p-6 md:p-10">
+      <div className="rounded-lg border border-line bg-surface p-6 md:p-10">
         <p className="text-xl font-bold">
           {lang === "mn" ? "Тайзны 3D төлөвлөгчийг шинэчилж байна." : "We are updating the 3D stage planner."}
         </p>
@@ -84,7 +84,7 @@ function StudioClosed({ lang }: { lang: Locale }) {
             : "It will be back soon. Meanwhile, try the LED calculator or talk to one of our engineers."}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={href(lang, ["led-calculator"])} className="rounded-md border border-line px-5 py-3 font-semibold hover:border-brand">
+          <Link href={href(lang, ["led-calculator"])} className="rounded-md border border-line px-5 py-3 font-semibold hover:border-accent">
             {lang === "mn" ? "LED тооцоолуур" : "LED calculator"}
           </Link>
           <Link href={href(lang, ["contact"])} className="rounded-md bg-brand px-5 py-3 font-semibold text-white hover:brightness-110">
@@ -124,10 +124,10 @@ const extras: Record<string, (lang: Locale) => React.ReactNode> = {
     <section className="container-site pt-12">
       <Link
         href={href(lang, ["led-calculator"])}
-        className="group grid items-center gap-6 rounded-lg border border-line bg-white p-6 hover:border-brand md:grid-cols-[minmax(0,1fr)_auto] md:p-8"
+        className="group grid items-center gap-6 rounded-lg border border-line bg-surface p-6 hover:border-accent md:grid-cols-[minmax(0,1fr)_auto] md:p-8"
       >
         <span>
-          <span className="block text-xl font-bold group-hover:text-brand">
+          <span className="block text-xl font-bold group-hover:text-accent">
             {lang === "mn" ? "LED дэлгэцээ өөрөө тооцоолоод үзээрэй" : "Work out your LED screen yourself"}
           </span>
           <span className="mt-1 block text-steel">
@@ -164,7 +164,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <section className="border-b border-line bg-white">
+      <section className="border-b border-line bg-surface">
         <div className="container-site py-12 md:py-16">
           <nav aria-label="Breadcrumb" className="text-sm text-steel">
             <ol className="flex flex-wrap gap-x-2">
@@ -223,7 +223,7 @@ export default async function Page({ params }: Props) {
       {ownCta.has(path.join("/")) ? null : showForm ? (
         <section className="container-site py-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
-            <div className="rounded-md border border-line bg-white p-6 md:p-10">
+            <div className="rounded-md border border-line bg-surface p-6 md:p-10">
               <InquiryForm lang={lang} />
             </div>
             <ContactDetails lang={lang} />
@@ -231,7 +231,7 @@ export default async function Page({ params }: Props) {
         </section>
       ) : (
         <section className="container-site py-12">
-          <div className="flex flex-col gap-4 rounded-md bg-ink px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-10">
+          <div className="flex flex-col gap-4 rounded-md bg-night px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-10">
             <p className="font-display text-xl measure">
               {lang === "mn"
                 ? "Танд тохирох системийг манай инженер сонгож өгнө."

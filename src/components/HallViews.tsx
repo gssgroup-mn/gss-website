@@ -48,11 +48,11 @@ export default function HallViews({ lang }: { lang: Locale }) {
   }, []);
   const seg = (active: boolean) =>
     `px-4 py-1.5 text-sm font-medium rounded-[5px] transition-colors disabled:opacity-40 ${
-      active ? "bg-white text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
+      active ? "bg-surface text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
     }`;
 
   return (
-    <figure className="overflow-hidden rounded-lg border border-white/10 bg-white text-ink">
+    <figure className="overflow-hidden rounded-lg border border-white/10 bg-surface text-ink">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper px-3 py-2">
         <div className="inline-flex rounded-md bg-line/60 p-1" role="tablist" aria-label={t(c.views, lang)}>
           {([["2d", c.v2d], ["3d", c.v3d], ["plan", c.vPlan]] as [View, Text][]).map(([v, label]) => (
@@ -66,7 +66,7 @@ export default function HallViews({ lang }: { lang: Locale }) {
       {view === "3d" && (
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
           <HallScene3D />
-          <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-white/80 px-1.5 py-0.5 text-xs text-steel">{t(c.drag, lang)}</p>
+          <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-surface/80 px-1.5 py-0.5 text-xs text-steel">{t(c.drag, lang)}</p>
         </div>
       )}
       {view === "2d" && <Section lang={lang} />}
@@ -112,7 +112,7 @@ function Section({ lang }: { lang: Locale }) {
   const boxes = Array.from({ length: a.boxes }, (_, i) => i);
   let angle = 0;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-white" role="img" aria-label={t(c.section, lang)}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-surface" role="img" aria-label={t(c.section, lang)}>
       {/* rays from the hang to the front, middle and back of the seating */}
       {[HALL.audience.z0 + 1, (HALL.audience.z0 + HALL.audience.z1) / 2, HALL.audience.z1 - 1].map((z) => (
         <line key={z} x1={X(a.z)} y1={Y(a.top - 1.4)} x2={X(z)} y2={Y(floorAt(z) + HALL.earHeight)} stroke="#0077b6" strokeOpacity="0.35" strokeDasharray="5 4" />
@@ -152,7 +152,7 @@ function Plan({ lang }: { lang: Locale }) {
   const X = (x: number) => W / 2 + x * s;
   const Z = (z: number) => 15 + z * s;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-xl bg-white" role="img" aria-label={t(c.above, lang)}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-xl bg-surface" role="img" aria-label={t(c.above, lang)}>
       <rect x={X(-HALL.width / 2)} y={Z(0)} width={HALL.width * s} height={HALL.depth * s} fill="#f4f6f8" stroke="#9aa5b1" />
       <rect x={X(-HALL.stage.width / 2)} y={Z(0)} width={HALL.stage.width * s} height={HALL.stage.depth * s} fill="#5a6776" />
       <text x={X(0)} y={Z(HALL.stage.depth / 2) + 4} fontSize="13" textAnchor="middle" fill="#ffffff">

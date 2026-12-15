@@ -7,7 +7,7 @@ import { basePath, t } from "@/lib/i18n";
 export default function SennheiserInfo({ lang }: { lang: Locale }) {
   return (
     <>
-      <section className="bg-white">
+      <section className="bg-surface">
         <div className="container-site border-t border-line py-16 md:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-ink md:text-4xl">{t(intro.title, lang)}</h2>
@@ -21,7 +21,7 @@ export default function SennheiserInfo({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white pb-20 md:pb-28">
+      <section className="bg-surface pb-20 md:pb-28">
         <div className="container-site">
           <h2 className="sh-title text-center uppercase" style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}>
             {t(intro.categoriesTitle, lang)}

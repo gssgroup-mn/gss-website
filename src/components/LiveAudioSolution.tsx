@@ -129,7 +129,7 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
         <h2 className="text-2xl font-bold md:text-3xl">{t(c.venuesH, lang)}</h2>
         <ul className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {venues.map((v) => (
-            <li key={v.title.en} className="border-l-2 border-brand pl-5">
+            <li key={v.title.en} className="border-l-2 border-accent pl-5">
               <h3 className="text-lg font-semibold">{t(v.title, lang)}</h3>
               <p className="mt-1.5 text-steel">{t(v.body, lang)}</p>
             </li>
@@ -138,7 +138,7 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
       </section>
 
       {/* Signal chain: a real sequence, drawn as one line through five stations */}
-      <section className="border-y border-line bg-white">
+      <section className="border-y border-line bg-surface">
         <div className="container-site py-14 md:py-16">
           <h2 className="text-2xl font-bold md:text-3xl">{t(c.chainH, lang)}</h2>
           <p className="mt-3 text-steel measure">{t(c.chainLead, lang)}</p>
@@ -149,10 +149,10 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full border-2 ${
-                    i === chain.length - 1 ? "border-brand bg-brand" : "border-brand bg-white"
+                    i === chain.length - 1 ? "border-accent bg-brand" : "border-accent bg-surface"
                   }`}
                 >
-                  <span className={`h-2 w-2 rounded-full ${i === chain.length - 1 ? "bg-white" : "bg-brand"}`} />
+                  <span className={`h-2 w-2 rounded-full ${i === chain.length - 1 ? "bg-surface" : "bg-brand"}`} />
                 </span>
                 <h3 className="font-semibold">{t(s.title, lang)}</h3>
                 <p className="mt-1 text-sm text-steel">{t(s.body, lang)}</p>
@@ -167,7 +167,7 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
         <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title.en} className="flex gap-4">
-              <span className="text-3xl font-bold leading-none text-brand tabular-nums" aria-hidden="true">
+              <span className="text-3xl font-bold leading-none text-accent tabular-nums" aria-hidden="true">
                 {i + 1}
               </span>
               <div>
@@ -180,7 +180,7 @@ export default function LiveAudioSolution({ lang }: { lang: Locale }) {
       </section>
 
       {/* EASE Focus */}
-      <section id="ease-focus" className="bg-ink text-white">
+      <section id="ease-focus" className="bg-night text-white">
         <div className="container-site py-14 md:py-16">
           <div>
             <h2 className="text-2xl font-bold md:text-3xl">{t(c.easeH, lang)}</h2>

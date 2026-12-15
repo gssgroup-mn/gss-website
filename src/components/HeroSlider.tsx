@@ -2,167 +2,150 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { heroSlides as slides } from "@/content/hero";
+import { heroSlides } from "@/content/hero";
 import type { Locale } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 
-// Home page slider. Starts at once and moves on every INTERVAL ms on every device; pauses while
-// the mouse is over it or keyboard focus is inside it. No arrows or dots (by request); a swipe
-// or the arrow keys still move it. Text is HTML, never baked into images.
-
-const L = {
-  label: { mn: "Онцлох мэдээлэл", en: "Highlights" },
-} as const;
-
+// Design A hero: three stacked slides that cross-fade every 4.5 s and pause on hover or focus.
+// 1) company — studio photo under an LED-pixel grid, a recorder read-out and a moving level meter
+// 2) MOMENTUM 5 — the finished banner, edge to edge, with the shop button under its lettering
+// 3) Blackmagic Ethernet Switch 820 — text with the rack unit on a light panel
 const INTERVAL = 4500;
+const BARS = Array.from({ length: 64 }, (_, k) => ({
+  delay: `-${((k * 37) % 23) / 10}s`,
+  duration: `${0.8 + ((k * 13) % 9) / 10}s`,
+}));
 
 export default function HeroSlider({ lang }: { lang: Locale }) {
-  const n = slides.length;
-  const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState(false);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = heroSlides.length;
   const startX = useRef<number | null>(null);
+  const [company, m5, bmd] = heroSlides;
 
-  const running = !hovered && n > 1;
   useEffect(() => {
-    if (!running) return;
-    const id = window.setTimeout(() => setActive((a) => (a + 1) % n), INTERVAL);
+    if (paused) return;
+    const id = window.setTimeout(() => setI((v) => (v + 1) % n), INTERVAL);
     return () => window.clearTimeout(id);
-  }, [running, active, n]);
+  }, [i, paused, n]);
 
-  const pick = (i: number) => setActive(((i % n) + n) % n);
+  const go = (k: number) => setI(((k % n) + n) % n);
+  const cls = (k: number) => `ah-slide ${k === i ? "is-on" : ""}`;
+  const external = (h: string | string[]) => typeof h === "string";
 
   return (
     <section
-      className="hero relative overflow-hidden bg-white"
+      className="ah-hero"
       aria-roledescription="carousel"
-      aria-label={t(L.label, lang)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={(e) =>
-        !e.currentTarget.contains(e.relatedTarget as Node) && setHovered(false)
-      }
+      aria-label={lang === "mn" ? "Онцлох мэдээлэл" : "Highlights"}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") pick(active - 1);
-        if (e.key === "ArrowRight") pick(active + 1);
+        if (e.key === "ArrowLeft") go(i - 1);
+        if (e.key === "ArrowRight") go(i + 1);
       }}
       onPointerDown={(e) => (startX.current = e.clientX)}
       onPointerUp={(e) => {
         if (startX.current === null) return;
         const dx = e.clientX - startX.current;
         startX.current = null;
-        if (Math.abs(dx) > 60) pick(active + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
       }}
     >
-      <div className="hero-track">
-        {slides.map((s, i) => {
-          const on = i === active;
-          const Title = i === 0 ? "h1" : "h2";
-          const external = typeof s.cta.href === "string";
-          const ctaClass =
-            "mt-9 inline-block rounded-md bg-brand px-7 py-3.5 font-semibold text-white hover:brightness-110";
-          return (
-            <div
-              key={s.id}
-              className={`hero-slide ${on ? "is-on" : ""} ${s.banner ? "is-banner" : `container-site ${s.image ? (s.wide ? "has-wide" : "has-image") : ""}`}`}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} / ${n}`}
-              aria-hidden={on ? undefined : true}
-              inert={!on}
-            >
-              {s.banner ? (
-                <>
-                  <div className="hero-banner-frame">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`${basePath}/products/${s.banner}-1280.webp`}
-                      srcSet={`${basePath}/products/${s.banner}-1280.webp 1280w, ${basePath}/products/${s.banner}-2560.webp 2560w`}
-                      sizes="100vw"
-                      alt={s.imageAlt ?? ""}
-                      loading={i === 0 ? "eager" : "lazy"}
-                      draggable={false}
-                      className="hero-banner-img"
-                    />
-                    <Title className="sr-only">{t(s.title, lang)}</Title>
-                    <p className="sr-only">{t(s.lead, lang)}</p>
-                    <div className="hero-banner-cta">
-                      {external ? (
-                        <a
-                          href={s.cta.href as string}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-ink hover:bg-white/90"
-                        >
-                          {t(s.cta.label, lang)}{" "}
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <Link
-                          href={href(lang, s.cta.href as string[])}
-                          className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-ink hover:bg-white/90"
-                        >
-                          {t(s.cta.label, lang)}
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="hero-text">
-                    {s.eyebrow && (
-                      <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-                        {t(s.eyebrow, lang)}
-                      </p>
-                    )}
-                    <Title className="max-w-3xl text-4xl font-bold leading-tight text-ink md:text-5xl">
-                      {t(s.title, lang)}
-                    </Title>
-                    <p className="mt-6 max-w-2xl text-lg text-steel">
-                      {t(s.lead, lang)}
-                    </p>
-                    {external ? (
-                      <a
-                        href={s.cta.href as string}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={ctaClass}
-                      >
-                        {t(s.cta.label, lang)} <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <Link
-                        href={href(lang, s.cta.href as string[])}
-                        className={ctaClass}
-                      >
-                        {t(s.cta.label, lang)}
-                      </Link>
-                    )}
-                  </div>
-                  {s.image && (
-                    <div className="hero-media">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`${basePath}/products/${s.image}-800.webp`}
-                        srcSet={`${basePath}/products/${s.image}-800.webp 800w, ${basePath}/products/${s.image}-1600.webp 1600w`}
-                        sizes={
-                          s.wide
-                            ? "(min-width: 1216px) 1000px, 90vw"
-                            : "(min-width: 768px) 480px, 70vw"
-                        }
-                        alt={s.imageAlt ?? ""}
-                        loading={i === 0 ? "eager" : "lazy"}
-                        draggable={false}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          );
-        })}
+      {/* 1. Company */}
+      <div className={cls(0)} aria-hidden={i !== 0}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${basePath}/profile/project-06.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="ah-ledgrid absolute inset-0" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,7,11,.96)_0%,rgba(5,7,11,.82)_45%,rgba(5,7,11,.2)_100%)]" />
+        <div className="ah-hud absolute right-5 top-[104px] hidden gap-4 sm:flex md:right-8" aria-hidden="true">
+          <span>
+            <span className="ah-rec text-[#ff4d4d]">●</span> REC
+          </span>
+          <span>4K 50p</span>
+          <span>SMPTE-2110</span>
+          <span>48 kHz</span>
+        </div>
+        <div className="relative mx-auto w-full max-w-[80rem] px-5 pb-36 pt-[150px] md:px-8 md:pt-[180px]">
+          <p className="text-[13px] font-medium uppercase tracking-[0.2em] text-[rgb(170_210_245/0.7)]">
+            Globalsmart Solution · {lang === "mn" ? "2015 оноос" : "since 2015"}
+          </p>
+          <h1 className="mt-5 max-w-[760px] text-[34px] font-semibold leading-[1.12] text-[rgb(243_245_248/0.92)] md:text-[50px]">{t(company.title, lang)}</h1>
+          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.7] text-[rgb(214_221_229/0.68)] md:text-lg">{t(company.lead, lang)}</p>
+          <div className="mt-9 flex flex-wrap gap-3.5">
+            <Link href={href(lang, ["contact"])} className="soft-btn-blue rounded-full px-[26px] py-3.5 font-semibold">
+              {t(company.cta.label, lang)}
+            </Link>
+            <Link href={href(lang, ["solutions"])} className="soft-btn rounded-full px-[26px] py-3.5 font-medium">
+              {lang === "mn" ? "Шийдлүүдийг үзэх" : "See our solutions"}
+            </Link>
+          </div>
+        </div>
+        <div className="ah-eq absolute inset-x-0 bottom-0 px-5 md:px-8" aria-hidden="true">
+          {BARS.map((b, k) => (
+            <span key={k} style={{ animationDelay: b.delay, animationDuration: b.duration }} />
+          ))}
+        </div>
+      </div>
+
+      {/* 2. MOMENTUM 5 banner */}
+      <div className={cls(1)} aria-hidden={i !== 1}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${basePath}/products/m5-banner-1280.webp`}
+          srcSet={`${basePath}/products/m5-banner-1280.webp 1280w, ${basePath}/products/m5-banner-2560.webp 2560w`}
+          sizes="100vw"
+          alt={m5.imageAlt ?? "Sennheiser MOMENTUM 5 Wireless"}
+          className="absolute inset-0 h-full w-full object-cover object-[30%_50%]"
+        />
+        <h2 className="sr-only">{t(m5.title, lang)}</h2>
+        <p className="sr-only">{t(m5.lead, lang)}</p>
+        <div className="absolute bottom-16 left-5 md:bottom-auto md:left-[10%] md:top-[74%]">
+          <a href={m5.cta.href as string} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-white px-6 py-3.5 font-semibold text-[#07090d] hover:bg-white/90">
+            {t(m5.cta.label, lang)} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      {/* 3. Blackmagic Ethernet Switch 820 */}
+      <div className={`${cls(2)} bg-[radial-gradient(ellipse_at_70%_60%,#15283c,#05070b_70%)]`} aria-hidden={i !== 2}>
+        <div className="mx-auto flex w-full max-w-[80rem] flex-wrap items-center gap-10 px-5 pb-20 pt-[130px] md:px-8">
+          <div className="min-w-0 flex-[1_1_440px]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{t(bmd.eyebrow!, lang)}</p>
+            <h2 className="mt-4 text-[32px] font-semibold leading-[1.12] md:text-[42px]">{t(bmd.title, lang)}</h2>
+            <p className="mt-5 text-[17px] text-[#c9d1da]">{t(bmd.lead, lang)}</p>
+            {external(bmd.cta.href) ? null : (
+              <Link href={href(lang, bmd.cta.href as string[])} className="soft-btn-blue mt-8 inline-block rounded-full px-[26px] py-3.5 font-semibold">
+                {t(bmd.cta.label, lang)}
+              </Link>
+            )}
+          </div>
+          <div className="min-w-0 flex-[1_1_560px] rounded-[18px] bg-[#eef1f4] p-7 shadow-[0_40px_80px_rgba(0,0,0,.5)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${basePath}/products/bmd-switch-820-800.webp`}
+              srcSet={`${basePath}/products/bmd-switch-820-800.webp 800w, ${basePath}/products/bmd-switch-820-1600.webp 1600w`}
+              sizes="(min-width: 1024px) 640px, 90vw"
+              alt={bmd.imageAlt ?? ""}
+              className="block w-full mix-blend-multiply"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-[22px] left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+        {heroSlides.map((s, k) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-label={`${lang === "mn" ? "Слайд" : "Slide"} ${k + 1}`}
+            aria-current={k === i ? "true" : undefined}
+            onClick={() => go(k)}
+            className={`h-1 rounded-sm transition-all ${k === i ? "w-7 bg-white" : "w-3 bg-white/40"}`}
+          />
+        ))}
       </div>
     </section>
   );

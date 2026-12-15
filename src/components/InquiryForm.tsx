@@ -86,8 +86,8 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
     }
   }
 
-  const field = "mt-1 block w-full rounded-sm border border-line bg-white px-3 py-2.5 text-base placeholder:text-steel/70 focus:border-ink focus:outline-none";
-  const label = "block text-sm font-medium";
+  const field = "mt-1 block w-full rounded-lg border border-white/15 bg-[#07090d] px-3.5 py-3 text-base text-ink placeholder:text-steel/70 focus:border-accent focus:outline-none";
+  const label = "block text-sm font-medium text-[#b6c0cc]";
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>

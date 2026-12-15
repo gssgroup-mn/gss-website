@@ -29,7 +29,7 @@ export default function ComingSoon({ lang }: { lang: Locale }) {
   const phone = contact.phones[0];
 
   return (
-    <section className="cs relative overflow-hidden bg-ink text-white">
+    <section className="cs relative overflow-hidden bg-night text-white">
       <div className="cs-glow" aria-hidden="true" />
 
       <div className="container-site relative py-14 md:py-20">
@@ -64,11 +64,11 @@ export default function ComingSoon({ lang }: { lang: Locale }) {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-white/5 p-6 backdrop-blur md:p-7">
+          <div className="rounded-xl border border-white/15 bg-surface/5 p-6 backdrop-blur md:p-7">
             <p className="text-sm text-white/60">{t(L.now, lang)}</p>
             <Link
               href={href(lang, ["solutions", "sennheiser-hearing"])}
-              className="mt-3 flex items-center justify-between rounded-lg bg-white px-5 py-4 font-semibold text-ink transition hover:bg-white/90"
+              className="mt-3 flex items-center justify-between rounded-lg bg-surface px-5 py-4 font-semibold text-ink transition hover:bg-surface/90"
             >
               {t(L.sennheiser, lang)} <span aria-hidden="true">→</span>
             </Link>

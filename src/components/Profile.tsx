@@ -53,7 +53,7 @@ function Brands({ list, lang }: { list: string[]; lang: Locale }) {
           const b = brandByName.get(name);
           if (!b?.logo) {
             return (
-              <li key={name} className="flex h-12 items-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink">
+              <li key={name} className="flex h-12 items-center rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink">
                 {name}
               </li>
             );
@@ -65,7 +65,7 @@ function Brands({ list, lang }: { list: string[]; lang: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={b.name}
-                className={`flex h-12 w-28 items-center justify-center rounded-md border px-3 transition-colors hover:border-brand ${b.dark ? "border-ink bg-ink" : "border-line bg-white"}`}
+                className={`flex h-12 w-28 items-center justify-center rounded-md border px-3 transition-colors hover:border-accent ${b.dark ? "border-ink bg-night" : "border-line bg-surface"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`${basePath}/brands/${b.logo}`} alt={b.name} className="max-h-7 max-w-full object-contain" />
@@ -83,7 +83,7 @@ const customerPending: Text = { mn: "Захиалагч тодорхойлогд
 export function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
   const p = projects.find((x) => x.id === id)!;
   return (
-    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={basePath + projectImage(p.id)}
@@ -140,7 +140,7 @@ export function SolutionProfile({ k, lang }: { k: SolutionKey; lang: Locale }) {
         <div className="mt-14">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold">{L.projects[lang]}</h2>
-            <Link href={`${href(lang, ["projects"])}#${k}`} className="font-semibold text-brand hover:underline">
+            <Link href={`${href(lang, ["projects"])}#${k}`} className="font-semibold text-accent hover:underline">
               {L.allProjects[lang]} →
             </Link>
           </div>
@@ -185,14 +185,14 @@ export function AboutProfile({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="border-y border-line bg-white">
+      <section className="border-y border-line bg-surface">
         <div className="container-site py-12 md:py-16">
           <h2 className="text-2xl font-bold">{L.approach[lang]}</h2>
           <p className="mt-2 text-steel">{approachLead[lang]}</p>
           <ol className="mt-8 grid gap-6 md:grid-cols-4">
             {approach.map((a, i) => (
-              <li key={a.title.en} className="border-t-2 border-brand pt-4">
-                <span className="text-sm font-semibold text-brand">{i + 1}</span>
+              <li key={a.title.en} className="border-t-2 border-accent pt-4">
+                <span className="text-sm font-semibold text-accent">{i + 1}</span>
                 <h3 className="mt-1 text-lg font-bold">{a.title[lang]}</h3>
                 <p className="mt-2 text-sm text-ink/80">{a.body[lang]}</p>
               </li>
@@ -214,7 +214,7 @@ export function EventsList({ lang }: { lang: Locale }) {
       <ul className="mt-6 space-y-12" lang="en">
         {list.map((e) => (
           <li key={e.id}>
-            <p className="text-sm font-semibold text-brand">{e.year}</p>
+            <p className="text-sm font-semibold text-accent">{e.year}</p>
             <h2 className="mt-1 text-xl font-bold">{e.title}</h2>
             <div className="mt-4 grid grid-cols-3 gap-3">
               {([1, 2, 3] as const).map((n) => (

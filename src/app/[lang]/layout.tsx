@@ -39,11 +39,11 @@ export default async function LocaleLayout({
   return (
     <html lang={l}>
       <body className="min-h-screen flex flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2">
           {l === "mn" ? "Агуулга руу шилжих" : "Skip to content"}
         </a>
         {isStaging && (
-          <div className="bg-ink-2 text-white/80 text-xs">
+          <div className="bg-night-2 text-white/80 text-xs">
             <div className="container-site py-1.5">{t(ui.draft, l)}</div>
           </div>
         )}

@@ -219,10 +219,10 @@ export default function StageStudio({ lang }: { lang: Locale }) {
   const d = s.dims;
 
   const segBtn = (on: boolean) =>
-    `px-3.5 py-1.5 text-sm font-medium rounded-[5px] transition-colors disabled:opacity-40 ${on ? "bg-white text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"}`;
+    `px-3.5 py-1.5 text-sm font-medium rounded-[5px] transition-colors disabled:opacity-40 ${on ? "bg-surface text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"}`;
 
   return (
-    <div className="border-y border-line bg-white">
+    <div className="border-y border-line bg-surface">
       <style>{`@media print{body *{visibility:hidden}#studio-print,#studio-print *{visibility:visible}#studio-print{position:absolute;inset:0 auto auto 0;width:100%;padding:24px}}`}</style>
 
       {/* steps */}
@@ -238,7 +238,7 @@ export default function StageStudio({ lang }: { lang: Locale }) {
                   aria-current={step === n ? "step" : undefined}
                   className={`flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium ${step === n ? "bg-paper text-ink" : "text-steel hover:text-ink"}`}
                 >
-                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs tabular-nums ${step === n ? "bg-brand text-white" : step > n ? "bg-ink text-white" : "bg-line text-steel"}`}>{n}</span>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs tabular-nums ${step === n ? "bg-brand text-white" : step > n ? "bg-night text-white" : "bg-line text-steel"}`}>{n}</span>
                   {t(label, lang)}
                 </button>
               </li>
@@ -250,7 +250,7 @@ export default function StageStudio({ lang }: { lang: Locale }) {
       <div className="grid lg:h-[calc(100vh-9rem)] lg:min-h-[620px] lg:grid-cols-[minmax(0,1fr)_24rem]">
         {/* stage view */}
         <div className="relative flex min-h-[420px] flex-col bg-paper lg:min-h-0">
-          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-white px-3 py-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-3 py-2">
             <div className="inline-flex rounded-md bg-line/60 p-1" role="tablist">
               {([["3d", L.v3d], ["plan", L.vPlan]] as [View, Text][]).map(([v, label]) => (
                 <button key={v} type="button" role="tab" aria-selected={view === v} disabled={v === "3d" && !webgl} onClick={() => setView(v)} className={segBtn(view === v)}>
@@ -263,11 +263,11 @@ export default function StageStudio({ lang }: { lang: Locale }) {
               {t(L.cablesOn, lang)}
             </label>
             <span className="ml-auto flex gap-2">
-              <button type="button" onClick={() => addPower("outlet")} className="rounded-md border border-line bg-white px-3 py-1.5 text-sm hover:border-ink">
+              <button type="button" onClick={() => addPower("outlet")} className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm hover:border-ink">
                 <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#ea580c] align-middle" aria-hidden="true" />
                 {t(L.addOutlet, lang)}
               </button>
-              <button type="button" onClick={() => addPower("generator")} className="rounded-md border border-line bg-white px-3 py-1.5 text-sm hover:border-ink">
+              <button type="button" onClick={() => addPower("generator")} className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm hover:border-ink">
                 {t(L.addGen, lang)}
               </button>
             </span>
@@ -280,9 +280,9 @@ export default function StageStudio({ lang }: { lang: Locale }) {
                 <StagePlan state={s} showCables={showCables} selected={sel} onSelect={setSel} onMove={onMove} stageLabel={t(L.stage, lang)} screenLabel="LED" />
               </div>
             )}
-            <p className="pointer-events-none absolute left-3 top-3 rounded-sm bg-white/85 px-2 py-1 text-xs text-steel">{t(view === "3d" ? L.hint3d : L.hintPlan, lang)}</p>
+            <p className="pointer-events-none absolute left-3 top-3 rounded-sm bg-surface/85 px-2 py-1 text-xs text-steel">{t(view === "3d" ? L.hint3d : L.hintPlan, lang)}</p>
             {showCables && (
-              <ul className="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded-md bg-white/90 px-3 py-2 text-xs">
+              <ul className="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded-md bg-surface/90 px-3 py-2 text-xs">
                 {(Object.keys(CABLE_COLORS) as CableType[]).map((k) => (
                   <li key={k} className="flex items-center gap-2">
                     <span className="inline-block h-0.5 w-5" style={{ background: CABLE_COLORS[k] }} aria-hidden="true" />
@@ -292,14 +292,14 @@ export default function StageStudio({ lang }: { lang: Locale }) {
               </ul>
             )}
             {selItem && (
-              <div className="absolute bottom-3 right-3 max-w-[16rem] rounded-md border border-line bg-white px-3 py-2.5 text-sm shadow-[0_2px_8px_rgba(23,33,44,0.12)]">
+              <div className="absolute bottom-3 right-3 max-w-[16rem] rounded-md border border-line bg-surface px-3 py-2.5 text-sm shadow-[0_2px_8px_rgba(23,33,44,0.12)]">
                 <p className="font-semibold">{t(KIND_NAME[selItem.kind], lang)}</p>
                 <p className="text-xs text-steel tabular-nums">
                   x {selItem.x.toFixed(1)} {t(L.m, lang)}, {lang === "mn" ? "тайзны ар хананаас" : "from the back wall"} {selItem.z.toFixed(1)} {t(L.m, lang)}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-3">
                   {selItem.moved && (
-                    <button type="button" className="text-brand hover:underline" onClick={() => resetItem(selItem.id)}>
+                    <button type="button" className="text-accent hover:underline" onClick={() => resetItem(selItem.id)}>
                       {t(L.resetPos, lang)}
                     </button>
                   )}
@@ -381,9 +381,9 @@ export default function StageStudio({ lang }: { lang: Locale }) {
                                     role="radio"
                                     aria-checked={on}
                                     onClick={() => setPick(c.id, { product: p.id })}
-                                    className={`flex w-full items-start gap-3 rounded-md border px-3 py-2.5 text-left ${on ? "border-brand bg-brand/5" : "border-line hover:border-ink"}`}
+                                    className={`flex w-full items-start gap-3 rounded-md border px-3 py-2.5 text-left ${on ? "border-accent bg-brand/5" : "border-line hover:border-ink"}`}
                                   >
-                                    <span className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${on ? "border-brand" : "border-line"}`}>
+                                    <span className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${on ? "border-accent" : "border-line"}`}>
                                       {on && <span className="h-2 w-2 rounded-full bg-brand" />}
                                     </span>
                                     <span className="min-w-0 flex-1">
@@ -404,7 +404,7 @@ export default function StageStudio({ lang }: { lang: Locale }) {
                             </div>
                           )}
                           {changed && (
-                            <button type="button" className="mt-1.5 text-sm text-brand hover:underline" onClick={() => setPick(c.id, { product: cur.suggested.product, qty: null })}>
+                            <button type="button" className="mt-1.5 text-sm text-accent hover:underline" onClick={() => setPick(c.id, { product: cur.suggested.product, qty: null })}>
                               {t(L.useSug, lang)}
                             </button>
                           )}
@@ -574,7 +574,7 @@ function Num({ lang, label, unit, k, d, set }: { lang: Locale; label: Text; unit
             onKeyDown={(e) => {
               if (e.key === "Enter") set({ [k]: parseFloat(text.replace(",", ".")) } as Partial<Dims>);
             }}
-            className="w-20 rounded-md border border-line px-2 py-1 text-right text-sm tabular-nums focus:border-brand focus:outline-none"
+            className="w-20 rounded-md border border-line px-2 py-1 text-right text-sm tabular-nums focus:border-accent focus:outline-none"
           />
           <span className="w-8 text-sm text-steel">{t(unit, lang)}</span>
         </span>

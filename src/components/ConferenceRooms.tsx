@@ -133,7 +133,7 @@ export default function ConferenceRooms({ lang }: { lang: Locale }) {
             aria-controls="room-panel"
             onClick={() => setId(r.id)}
             className={`rounded-md border px-4 py-3 text-left transition-colors ${
-              r.id === id ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink"
+              r.id === id ? "border-accent bg-brand text-white" : "border-line bg-surface hover:border-ink"
             }`}
           >
             <span className="block text-lg font-semibold tabular-nums">{t(r.people, lang)}</span>
@@ -146,7 +146,7 @@ export default function ConferenceRooms({ lang }: { lang: Locale }) {
         id="room-panel"
         role="tabpanel"
         aria-labelledby={`tab-${room.id}`}
-        className="mt-8 grid gap-8 rounded-lg border border-line bg-white p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:p-10"
+        className="mt-8 grid gap-8 rounded-lg border border-line bg-surface p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:p-10"
       >
         <div>
           <h3 className="text-2xl font-bold">{t(room.name, lang)}</h3>
@@ -191,7 +191,7 @@ function RoomViews({ lang, kind, people }: { lang: Locale; kind: RoomKind; peopl
   const L = layoutFor(kind);
   const seg = (active: boolean) =>
     `px-4 py-1.5 text-sm font-medium rounded-[5px] transition-colors disabled:opacity-40 ${
-      active ? "bg-white text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
+      active ? "bg-surface text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
     }`;
   return (
     <figure className="min-w-0 self-start overflow-hidden rounded-lg border border-line">
@@ -210,7 +210,7 @@ function RoomViews({ lang, kind, people }: { lang: Locale; kind: RoomKind; peopl
       {view === "3d" && (
         <div className="relative aspect-[4/3] w-full bg-paper">
           <ConferenceScene3D layout={L} />
-          <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-white/80 px-1.5 py-0.5 text-xs text-steel">{t(c.drag, lang)}</p>
+          <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-surface/80 px-1.5 py-0.5 text-xs text-steel">{t(c.drag, lang)}</p>
         </div>
       )}
       {view === "2d" && <FrontWall L={L} lang={lang} />}
@@ -232,7 +232,7 @@ function FrontWall({ L, lang }: { L: Layout; lang: Locale }) {
   const y = (m: number) => 24 + (H - m) * s; // metres above floor -> svg y
   const topM = L.displayBottom + Math.max(...L.displays.map((d) => d.h));
   return (
-    <svg viewBox={`0 0 ${W} ${VH}`} className="block h-auto w-full bg-white" role="img" aria-label={t(c.wall, lang)}>
+    <svg viewBox={`0 0 ${W} ${VH}`} className="block h-auto w-full bg-surface" role="img" aria-label={t(c.wall, lang)}>
       <rect x={x0} y={y(H)} width={L.roomW * s} height={H * s} fill="#f4f6f8" stroke="#d8dee5" />
       <line x1={x0 - 10} x2={x0 + L.roomW * s + 10} y1={y(0)} y2={y(0)} stroke="#9aa5b1" strokeWidth="2" />
       {L.displays.map((d, i) => {
@@ -279,7 +279,7 @@ function PlanView({ L, lang }: { L: Layout; lang: Locale }) {
   const X = (m: number) => x0 + (m + L.roomW / 2) * s;
   const Z = (m: number) => y0 + m * s;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-white" role="img" aria-label={t(c.above, lang)}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-surface" role="img" aria-label={t(c.above, lang)}>
       <rect x={x0} y={y0} width={L.roomW * s} height={L.roomD * s} fill="#f4f6f8" stroke="#9aa5b1" strokeWidth="2" />
       {L.displays.map((d, i) => (
         <rect key={i} x={X(d.x - d.w / 2)} y={y0 + 2} width={d.w * s} height={Math.max(4, 0.08 * s)} fill="#0077b6" />

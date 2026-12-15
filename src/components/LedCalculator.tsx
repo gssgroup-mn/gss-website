@@ -202,10 +202,10 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
 
   const seg = (active: boolean) =>
     `px-4 py-2 text-sm font-medium rounded-[5px] transition-colors ${
-      active ? "bg-white text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
+      active ? "bg-surface text-ink shadow-[0_1px_2px_rgba(23,33,44,0.18)]" : "text-steel hover:text-ink"
     }`;
   const field =
-    "mt-1.5 block w-full rounded-md border border-line bg-white px-3 py-2.5 text-base tabular-nums focus:border-brand focus:outline-none";
+    "mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-base tabular-nums focus:border-accent focus:outline-none";
 
   return (
     <div className="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-12">
@@ -246,7 +246,7 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
                 aria-pressed={cab.id === c.id}
                 onClick={() => setCabId(c.id)}
                 className={`rounded-md border px-3 py-2 text-sm tabular-nums ${
-                  cab.id === c.id ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink"
+                  cab.id === c.id ? "border-accent bg-brand text-white" : "border-line bg-surface hover:border-ink"
                 }`}
               >
                 {c.w}×{c.h}
@@ -268,13 +268,13 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
                   aria-pressed={pitch === p}
                   onClick={() => setPitch(p)}
                   className={`relative rounded-md border px-3 py-2 text-sm tabular-nums ${
-                    pitch === p ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-ink"
+                    pitch === p ? "border-accent bg-brand text-white" : "border-line bg-surface hover:border-ink"
                   }`}
                 >
                   P{p}
                   {ok && (
                     <span
-                      className={`absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full ring-2 ring-paper ${pitch === p ? "bg-white" : "bg-emerald-600"}`}
+                      className={`absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full ring-2 ring-paper ${pitch === p ? "bg-surface" : "bg-emerald-600"}`}
                       title={t(L.fits, lang)}
                     />
                   )}
@@ -296,7 +296,7 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
       {/* Result */}
       <section aria-live="polite" className="min-w-0">
         <h2 className="sr-only">{t(L.result, lang)}</h2>
-        <figure className="overflow-hidden rounded-lg border border-line bg-white">
+        <figure className="overflow-hidden rounded-lg border border-line bg-surface">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-3 py-2">
             <div className="inline-flex rounded-md bg-line/60 p-1" role="tablist" aria-label={t(L.views, lang)}>
               {([["2d", L.v2d], ["3d", L.v3d], ["plan", L.vPlan]] as [View, Text][]).map(([v, label]) => (
@@ -316,7 +316,7 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
             </div>
             {view === "3d" && (
               <div className="flex gap-2">
-                <button type="button" onClick={() => setEyeMode((n) => n + 1)} className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium hover:border-ink">
+                <button type="button" onClick={() => setEyeMode((n) => n + 1)} className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium hover:border-ink">
                   {t(L.eye, lang)}
                 </button>
               </div>
@@ -406,7 +406,7 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
                 zoneBest={[vMin * 2, vMin * 3]}
                 labels={{ tooClose: t(L.tooClose, lang), best: t(L.best, lang), person: t(L.person, lang) }}
               />
-              <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-white/80 px-1.5 py-0.5 text-xs text-steel">{t(L.drag, lang)}</p>
+              <p className="pointer-events-none absolute bottom-2 left-3 rounded-sm bg-surface/80 px-1.5 py-0.5 text-xs text-steel">{t(L.drag, lang)}</p>
             </div>
           )}
           {view === "plan" && <LedPlan lang={lang} realW={r.realW} vMin={vMin} near={near > 0 ? near : 0} />}
@@ -418,7 +418,7 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
               <span>{t(L.person, lang)}</span>
             </span>
             <span className="flex items-center gap-3">
-              <label className="cursor-pointer font-medium text-brand hover:underline">
+              <label className="cursor-pointer font-medium text-accent hover:underline">
                 {t(L.image, lang)}
                 <input
                   type="file"
@@ -448,14 +448,14 @@ export default function LedCalculator({ lang }: { lang: Locale }) {
             [L.ratio, ratioLabel(r.cols * cab.w, r.rows * cab.h)],
             [L.totalPx, (r.resW * r.resH).toLocaleString(lang === "mn" ? "mn-MN" : "en-US")],
           ].map(([k, v]) => (
-            <div key={t(k as Text, lang)} className="bg-white px-4 py-4">
+            <div key={t(k as Text, lang)} className="bg-surface px-4 py-4">
               <dt className="text-sm text-steel">{t(k as Text, lang)}</dt>
               <dd className="mt-1 text-xl font-semibold tabular-nums text-ink">{v as string}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-4 rounded-lg border border-line bg-white px-4 py-4">
+        <div className="mt-4 rounded-lg border border-line bg-surface px-4 py-4">
           <p className="text-sm text-steel">{t(L.viewing, lang)}</p>
           <p className="mt-1 text-lg font-semibold text-ink">
             {t(L.viewingVal, lang)
@@ -502,7 +502,7 @@ function LedPlan({ lang, realW, vMin, near }: { lang: Locale; realW: number; vMi
   );
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-white" role="img" aria-label={t(L.planNote, lang)}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full bg-surface" role="img" aria-label={t(L.planNote, lang)}>
         {band(0, vMin, "rgba(225,29,72,0.14)", L.tooClose)}
         {band(vMin, vMin * 2, "rgba(234,179,8,0.14)", L.okZone)}
         {band(vMin * 2, vMin * 3, "rgba(5,150,105,0.2)", L.best)}
