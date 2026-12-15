@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { approach, approachLead, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
+import { approach, approachLead, companyIntro, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import { sennheiserCategories, sennheiserIntro, shopUrl } from "@/content/sennheiser";
 import InquiryForm from "@/components/InquiryForm";
@@ -215,19 +215,28 @@ export function AboutPage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className={`${wrap} flex flex-wrap gap-14 py-20`}>
-        <div className="min-w-0 flex-[1_1_520px]">
-          <Kicker>{lang === "mn" ? "Эрхэм зорилго" : "Mission"}</Kicker>
-          {mission[lang].map((p, k) => (
+      <section className={`${wrap} pt-20`}>
+        <Kicker>{lang === "mn" ? "Бид хэн бэ" : "Who we are"}</Kicker>
+        <div className="max-w-[900px]">
+          {companyIntro[lang].map((p, k) => (
             <p key={k} className={k === 0 ? "mb-4 text-lg text-[#e4e9ef]" : "text-steel"}>
               {p}
             </p>
           ))}
         </div>
-        <div className="min-w-0 flex-[1_1_380px] rounded-2xl border border-line bg-surface p-9">
-          <Kicker>{lang === "mn" ? "Алсын хараа" : "Vision"}</Kicker>
-          <p className="text-[17px] text-[#e4e9ef]">{t(vision, lang)}</p>
-        </div>
+      </section>
+
+      <section className={`${wrap} grid gap-5 py-16 md:grid-cols-2`}>
+        {[
+          { k: { mn: "Алсын хараа", en: "Vision" }, v: t(vision, lang), c: "#3aa8ff" },
+          { k: { mn: "Эрхэм зорилго", en: "Mission" }, v: mission[lang][0], c: "#2fd3a0" },
+        ].map((x) => (
+          <div key={x.k.en} className="relative overflow-hidden rounded-2xl border border-line bg-surface p-9 md:p-11">
+            <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: x.c }} />
+            <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: x.c }}>{t(x.k, lang)}</p>
+            <p className="font-display text-[21px] font-semibold leading-[1.45] text-[#eef2f6] md:text-[24px]">{x.v}</p>
+          </div>
+        ))}
       </section>
 
       <section className={`${wrap} pb-24`}>
@@ -372,6 +381,9 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className={`${wrap} pb-8 pt-20`}>
+        <h2 className="mb-5 text-[22px] font-semibold md:text-[26px]">
+          {lang === "mn" ? "Sennheiser брэндийн бүтээгдэхүүнүүдийг хүргүүлэн аваарай" : "Get Sennheiser products delivered to you"}
+        </h2>
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-line bg-surface px-8 py-12 md:px-14">
           <div>
             <h2 className="text-[25px] font-semibold">{lang === "mn" ? "globalstore.mn дээр захиалаарай" : "Order on globalstore.mn"}</h2>

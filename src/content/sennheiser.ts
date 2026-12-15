@@ -13,6 +13,12 @@ export type ShowcaseProduct = {
 
 export const sennheiserProducts: ShowcaseProduct[] = [
   {
+    id: "momentum-5",
+    name: "MOMENTUM 5 Wireless",
+    type: { mn: "Утасгүй толгойн чихэвч", en: "Wireless headphones" },
+    image: "momentum-5",
+  },
+  {
     id: "momentum-tw5",
     name: "MOMENTUM True Wireless 5",
     type: { mn: "Утасгүй чихэвч", en: "True wireless earbuds" },
@@ -29,6 +35,12 @@ export const sennheiserProducts: ShowcaseProduct[] = [
     name: "HD 660S2",
     type: { mn: "Аудиофил чихэвч", en: "Audiophile headphones" },
     image: "hd-660s2",
+  },
+  {
+    id: "hd-800s",
+    name: "HD 800 S",
+    type: { mn: "Аудиофил чихэвч", en: "Audiophile headphones" },
+    image: "hd-800s",
   },
 ];
 
