@@ -181,13 +181,42 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
             {/* Floor */}
             <line x1={-mL} x2={W0} y1={H0} y2={H0} stroke="#2a3542" strokeWidth={fs / 16} />
 
-            {/* A 1.75 m person for scale: drawn 50 × 175 units = 0.5 × 1.75 m */}
-            <g transform={`translate(${px} ${H0 - 1.75}) scale(0.01)`} aria-label={tt(L.person)} fill="#9aa6b4">
-              <ellipse cx="25" cy="11" rx="8.5" ry="10.5" />
-              <rect x="21.5" y="20" width="7" height="7" rx="2" />
-              <path d="M15 27C9 28 6 31 5 37L1.5 80C1.3 84 6.3 84.5 6.8 80.5L10.5 46L11 92L12 168C12 174 22 174 22 168L23.6 102H26.4L28 168C28 174 38 174 38 168L39 92L39.5 46L43.2 80.5C43.7 84.5 48.7 84 48.5 80L45 37C44 31 41 28 35 27Z" />
+            {/* A 1.75 m person for scale: drawn in 175 units = 1.75 m */}
+            <g transform={`translate(${px - 0.1} ${H0 - 1.75}) scale(0.01)`} aria-label={tt(L.person)}>
+              <defs>
+                <radialGradient id="led-person-shadow">
+                  <stop offset="0" stopColor="#000" stopOpacity="0.6" />
+                  <stop offset="1" stopColor="#000" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="30" cy="174.5" rx="20" ry="2.6" fill="url(#led-person-shadow)" />
+              <path fill="#2a3442" d="M16.5 80H43.5L43 128 40.6 167H33l-1.6-39-1.4-34.5-1.4 34.5L27 167H19.4L17 128z" />
+              <g fill="#e9eef3">
+                <path d="M19.4 166h7.8c.9 2.6 1 5.4.2 8H15.6c-.4-3.2 1.2-6 3.8-8z" />
+                <path d="M32.8 166h7.8c2.6 2 4.2 4.8 3.8 8H32.6c-.8-2.6-.7-5.4.2-8z" />
+              </g>
+              <g fill="#9aa6b4">
+                <rect x="15.6" y="172.4" width="11.9" height="1.6" rx=".6" />
+                <rect x="32.5" y="172.4" width="11.9" height="1.6" rx=".6" />
+              </g>
+              <path fill="#6fb3e8" d="M23 29.5h14l1.4 52H21.6z" />
+              <g fill="#465569">
+                <path d="M17.5 32.4c2.8-2.4 6.2-3.3 9.3-3.5l.4 3.1-2.2 52.8H16L15 41c-.1-3.6.6-6.6 2.5-8.6z" />
+                <path d="M42.5 32.4c-2.8-2.4-6.2-3.3-9.3-3.5l-.4 3.1 2.2 52.8H44L45 41c.1-3.6-.6-6.6-2.5-8.6z" />
+              </g>
+              <g fill="#3a4757">
+                <path d="M16 34.2c-3.4 1.6-4.6 4.6-5 8.4l-1.6 22 1.4 17.2h5.6l-.4-17 2-28z" />
+                <path d="M44 34.2c3.4 1.6 4.6 4.6 5 8.4l1.6 22-1.4 17.2h-5.6l.4-17-2-28z" />
+              </g>
+              <g fill="#d4ae90">
+                <ellipse cx="13.3" cy="85.2" rx="2.9" ry="3.8" />
+                <ellipse cx="46.7" cy="85.2" rx="2.9" ry="3.8" />
+                <path d="M26.4 20h7.2l.6 10.2-3.8 2.6h-.8l-3.8-2.6z" />
+                <ellipse cx="30" cy="12.6" rx="8" ry="10.2" />
+              </g>
+              <path fill="#262b33" d="M21.7 12.4c-1.4-7 2.6-11.6 8.6-11.6 5.8 0 9.6 4.2 8.2 11.2-1-3.4-3.4-5.4-6.8-5.6-3.6-.2-7.4 1.8-10 6z" />
             </g>
-            <text x={px + 0.25} y={H0 - 1.75 - fs * 0.35} fontSize={fs * 0.8} fill="#9aa6b4" textAnchor="middle">
+            <text x={px + 0.2} y={H0 - 1.75 - fs * 0.35} fontSize={fs * 0.8} fill="#9aa6b4" textAnchor="middle">
               1.75 м
             </text>
           </svg>
