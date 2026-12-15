@@ -19,6 +19,42 @@ export const sennheiserProducts: ShowcaseProduct[] = [
     image: "momentum-5",
   },
   {
+    id: "momentum-tw4",
+    name: "MOMENTUM True Wireless 4",
+    type: { mn: "Утасгүй чихэвч", en: "True wireless earbuds" },
+    image: "momentum-tw4",
+  },
+  {
+    id: "msport1",
+    name: "MSPORT1 Earbuds",
+    type: { mn: "MOMENTUM Sport-ын чихэвчний иж бүрдэл", en: "Earbuds set for MOMENTUM Sport" },
+    image: "msport1",
+  },
+  {
+    id: "accentum-tw",
+    name: "ACCENTUM True Wireless",
+    type: { mn: "Утасгүй чихэвч", en: "True wireless earbuds" },
+    image: "accentum-tw",
+  },
+  {
+    id: "accentum-open",
+    name: "ACCENTUM Open",
+    type: { mn: "Нээлттэй загварын утасгүй чихэвч", en: "Open-fit wireless earbuds" },
+    image: "accentum-open",
+  },
+  {
+    id: "soundprotex",
+    name: "SoundProtex",
+    type: { mn: "Сонсгол хамгаалах чихний бөглөө", en: "Hearing protection earplugs" },
+    image: "soundprotex",
+  },
+  {
+    id: "hd-800s",
+    name: "HD 800 S",
+    type: { mn: "Аудиофил чихэвч", en: "Audiophile headphones" },
+    image: "hd-800s",
+  },
+  {
     id: "accentum-plus",
     name: "ACCENTUM Plus Wireless",
     type: { mn: "Утасгүй толгойн чихэвч", en: "Wireless headphones" },
@@ -29,12 +65,6 @@ export const sennheiserProducts: ShowcaseProduct[] = [
     name: "HD 660S2",
     type: { mn: "Аудиофил чихэвч", en: "Audiophile headphones" },
     image: "hd-660s2",
-  },
-  {
-    id: "hd-800s",
-    name: "HD 800 S",
-    type: { mn: "Аудиофил чихэвч", en: "Audiophile headphones" },
-    image: "hd-800s",
   },
 ];
 
@@ -67,6 +97,8 @@ export type SennheiserCategory = {
   tagline?: Text;
   body: { mn: string[]; en: string[] };
   image?: string;
+  /** A wide picture (…-1280/-2560.webp) shown full width above the text instead of the side image. */
+  banner?: string;
 };
 
 export const sennheiserCategories: SennheiserCategory[] = [
@@ -130,8 +162,8 @@ export const sennheiserCategories: SennheiserCategory[] = [
         "AMBEO Soundbars deliver a breathtaking cinematic experience that guarantees movie nights will never be the same again. Experience unique immersive sound from a single device that recreates a full home theater with the viewer right at the center of the action. All this without any complicated setup process, because our advanced self-calibration learns the acoustics of the room and generates virtual speakers.",
       ],
     },
-    // Temporary: cropped from the official AMBEO Soundbars category display (PDF).
-    image: "ambeo-soundbar",
+    // Shown full width: the official AMBEO Soundbars category display (PDF), uncropped.
+    banner: "ambeo-banner",
   },
   {
     id: "hearing-solutions",
