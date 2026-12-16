@@ -123,6 +123,22 @@ export const pages: PageNode[] = [
     },
   },
   {
+    slug: "meeting-room-planner",
+    title: { mn: "Хурлын танхим төлөвлөгч", en: "Meeting room planner" },
+    summary: {
+      mn: "Танхимын хэмжээ, суудлын тоонд тохирох дэлгэц, дуу, камер. Тун удахгүй.",
+      en: "Displays, audio and cameras to suit your room size and seating. Coming soon.",
+    },
+  },
+  {
+    slug: "projector-calculator",
+    title: { mn: "Проектор тооцоолуур", en: "Projector calculator" },
+    summary: {
+      mn: "Дэлгэцийн хэмжээ, проекторын зай, линз, гэрэлтэлт. Тун удахгүй.",
+      en: "Screen size, throw distance, lens and brightness. Coming soon.",
+    },
+  },
+  {
     slug: "partners",
     inNav: true,
     title: { mn: "Хамтрагч брэндүүд", en: "Partner Brands" },
