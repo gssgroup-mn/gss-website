@@ -8,6 +8,7 @@ import ConferenceRooms from "@/components/ConferenceRooms";
 import SennheiserShowcase from "@/components/SennheiserShowcase";
 import SennheiserInfo from "@/components/SennheiserInfo";
 import ComingSoon from "@/components/ComingSoon";
+import ToolComingSoon from "@/components/ToolComingSoon";
 import StageStudio from "@/components/studio/StageStudio";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 import LedCalculatorA from "@/components/LedCalculatorA";
@@ -102,6 +103,8 @@ function StudioClosed({ lang }: { lang: Locale }) {
 
 // Design A: pages that replace the generic title band and layout.
 const fullPages: Record<string, (lang: Locale) => React.ReactNode> = {
+  "meeting-room-planner": (lang) => <ToolComingSoon lang={lang} slug="meeting-room-planner" />,
+  "projector-calculator": (lang) => <ToolComingSoon lang={lang} slug="projector-calculator" />,
   solutions: (lang) => <SolutionsPage lang={lang} />,
   "solutions/proav": (lang) => <SolutionsPage lang={lang} />,
   "solutions/corporate": (lang) => <SolutionsPage lang={lang} />,

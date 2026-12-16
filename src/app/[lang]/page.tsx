@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { soonLabel, tools } from "@/content/tools";
+import ToolIcon from "@/components/ToolIcon";
 import { BrandLogo } from "@/components/BrandLogo";
 import { company, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
@@ -26,8 +28,6 @@ const T = {
   allBrands: { mn: "Бүх брэнд", en: "All brands" },
   toolsH: { mn: "Төлөвлөх хэрэгсэл", en: "Planning tools" },
   toolsLead: { mn: "Худалдан авахаасаа өмнө хэмжээ, тоо ширхэг, зай тооцоогоо өөрөө хийгээд үзээрэй.", en: "Work out sizes, quantities and distances yourself before you buy." },
-  ledT: { mn: "LED тооцоолуур", en: "LED calculator" },
-  ledD: { mn: "Дэлгэцийн хэмжээ, pixel pitch, модулийн тоо, үзэх зай.", en: "Screen size, pixel pitch, cabinet count and viewing distance." },
   contactH: { mn: "Таны төсөлд бид туслая", en: "Let us help with your project" },
   contactLead: { mn: "Хүсэлтээ үлдээвэл манай инженер ажлын 1 өдрийн дотор эргэн холбогдоно.", en: "Leave a request and one of our engineers will get back to you within one working day." },
   sales: { mn: "Борлуулалт", en: "Sales" },
@@ -208,18 +208,22 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         <BrandMarquee />
       </section>
 
-      {/* Tools: only the LED calculator for now */}
+      {/* Tools: the LED calculator is live, the other two open "Coming soon" */}
       <section className={`${wrap} pt-24`} id="tools">
         <h2 className="text-[28px] font-semibold md:text-[33px]">{t(T.toolsH, lang)}</h2>
         <p className="mb-9 mt-3 max-w-[620px] text-steel">{t(T.toolsLead, lang)}</p>
-        <Link href={href(lang, ["led-calculator"])} className="block max-w-[560px] rounded-[14px] border border-line bg-surface p-7 transition-colors hover:border-white/25">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7cc6ff" strokeWidth="1.6" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="12" rx="1" />
-            <path d="M3 8h18M3 12h18M9 4v12M15 4v12M12 16v4M8 20h8" />
-          </svg>
-          <h3 className="mt-4 text-[21px] font-semibold">{t(T.ledT, lang)}</h3>
-          <p className="mt-1.5 text-[15px] text-steel">{t(T.ledD, lang)}</p>
-        </Link>
+        <div className="grid gap-4 md:grid-cols-3">
+          {tools.map((x) => (
+            <Link key={x.slug} href={href(lang, [x.slug])} className="group relative block rounded-[14px] border border-line bg-surface p-7 transition-colors hover:border-white/25">
+              {!x.ready && (
+                <span className="absolute right-5 top-5 rounded-full border border-white/15 px-2.5 py-1 text-[12px] font-medium text-steel">{t(soonLabel, lang)}</span>
+              )}
+              <ToolIcon icon={x.icon} className="h-[34px] w-[34px]" />
+              <h3 className="mt-4 text-[21px] font-semibold">{t(x.title, lang)}</h3>
+              <p className="mt-1.5 text-[15px] text-steel">{t(x.desc, lang)}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Contact */}
