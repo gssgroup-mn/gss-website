@@ -90,7 +90,7 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
       <section className={`${wrap} pb-14 pt-16 md:pt-20`}>
         <Crumbs lang={lang} items={[{ label: { mn: "Шийдлүүд", en: "Solutions" } }]} />
         <h1 className="max-w-[900px] text-[36px] font-semibold leading-[1.12] md:text-[47px]">
-          {lang === "mn" ? "Таны орчинд тохирсон мэргэжлийн шийдэл" : "Professional solutions for your space"}
+          {lang === "mn" ? "Мэргэжлийн шийдэл" : "Professional solutions"}
         </h1>
         <div className="mt-9 flex flex-wrap gap-2.5">
           {SOLUTIONS.map((s) => (
