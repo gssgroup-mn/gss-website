@@ -446,3 +446,16 @@ export const events = [
 
 export const projectImage = (id: number) => `/profile/project-${String(id).padStart(2, "0")}.jpg`;
 export const eventImage = (id: number, n: 1 | 2 | 3) => `/profile/event-${id}-${n}.jpg`;
+
+/** The Sennheiser showroom: address and opening hours (Dec 2026). */
+export const showroom = {
+  address: {
+    mn: "Central Tower, 2 давхар, 209 тоот, Sennheiser Showroom",
+    en: "Central Tower, 2nd floor, room 209, Sennheiser Showroom",
+  },
+  hours: [
+    { days: { mn: "Даваа – Баасан", en: "Mon – Fri" }, time: "10:00 – 20:00" },
+    { days: { mn: "Амралтын өдрүүд", en: "Weekends" }, time: "11:00 – 20:00" },
+  ],
+  map: "https://www.google.com/maps/search/?api=1&query=Central+Tower+Ulaanbaatar",
+};
