@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { contact, eventImage, events, projectImage, projects, showroom, solutionText, type SolutionKey } from "@/content/profile";
+import { contact, eventImage, events, office, projectImage, projects, showroom, solutionText, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import InquiryForm from "@/components/InquiryForm";
 import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
@@ -210,6 +210,14 @@ function Slot({ label, ratio = "4 / 3" }: { label: string; ratio?: string }) {
 }
 const MAP = showroom.map;
 
+function MapFrame({ src, title, ratio = "16 / 9" }: { src: string; title: string; ratio?: string }) {
+  return (
+    <div className="overflow-hidden rounded-[14px] border border-line bg-surface" style={{ aspectRatio: ratio }}>
+      <iframe src={src} title={title} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full w-full border-0" allowFullScreen />
+    </div>
+  );
+}
+
 function Hours({ lang }: { lang: Locale }) {
   return (
     <span className="block space-y-0.5">
@@ -241,7 +249,7 @@ function Location({ lang }: { lang: Locale }) {
         </a>
       </div>
       <div className="min-w-0 flex-[2_1_560px]">
-        <Slot label={lang === "mn" ? "Газрын зураг — Central Tower, 2 давхар, 209 тоот" : "Map — Central Tower, 2nd floor, room 209"} ratio="16 / 9" />
+        <MapFrame src={showroom.embed} title={lang === "mn" ? "Шоурүмын байршил — Central Tower" : "Showroom location — Central Tower"} />
       </div>
     </div>
   );
@@ -407,7 +415,25 @@ export function ContactPage({ lang }: { lang: Locale }) {
         </div>
       </section>
       <section className={`${wrap} pb-8 pt-16`}>
-        <Slot label={mn ? "Газрын зураг — UB Platinum, 5 давхар" : "Map — UB Platinum, 5th floor"} ratio="21 / 8" />
+        <div className="grid gap-5 md:grid-cols-2">
+          {[
+            { k: mn ? "Оффис" : "Office", v: mn ? "UB Platinum, 5 давхар" : "UB Platinum, 5th floor", m: office },
+            { k: mn ? "Шоурүм" : "Showroom", v: mn ? "Central Tower, 2 давхар, 209 тоот" : "Central Tower, 2nd floor, room 209", m: showroom },
+          ].map((x) => (
+            <div key={x.k}>
+              <div className="mb-3 flex items-baseline justify-between gap-4">
+                <p>
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-accent">{x.k}</span>
+                  <span className="ml-3 text-[15px] text-[#c9d1da]">{x.v}</span>
+                </p>
+                <a href={x.m.map} target="_blank" rel="noopener noreferrer" className="shrink-0 text-sm font-semibold text-accent">
+                  {mn ? "Чиглэл авах" : "Directions"} ↗
+                </a>
+              </div>
+              <MapFrame src={x.m.embed} title={`${x.k} — ${x.v}`} ratio="4 / 3" />
+            </div>
+          ))}
+        </div>
       </section>
     </>
   );
