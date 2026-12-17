@@ -349,8 +349,8 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
           className="block aspect-[2560/1124] w-full object-cover"
         />
         <div className="absolute left-5 top-[72%] md:left-[10%]">
-          <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-white px-6 py-3.5 font-semibold text-[#07090d] hover:bg-white/90">
-            {lang === "mn" ? "Онлайн дэлгүүрээс үзэх" : "Shop now"} ↗
+          <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="soft-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold">
+            {lang === "mn" ? "Онлайн дэлгүүрээс үзэх" : "Shop now"} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
@@ -430,8 +430,8 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                 : "Buy with warranty from the official Sennheiser–Sonova Consumer Hearing distributor."}
             </p>
           </div>
-          <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-[26px] py-[15px] font-semibold text-[#07090d] hover:bg-white/90">
-            {lang === "mn" ? "Онлайн дэлгүүр" : "Online store"} ↗
+          <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold">
+            {lang === "mn" ? "Онлайн дэлгүүр" : "Online store"} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
