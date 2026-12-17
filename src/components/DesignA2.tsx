@@ -255,10 +255,10 @@ function Location({ lang }: { lang: Locale }) {
   );
 }
 
-function Photo({ src, alt, ratio = "4 / 3", className = "" }: { src: string; alt: string; ratio?: string; className?: string }) {
+function Photo({ src, alt, ratio = "4 / 3", className = "", pos }: { src: string; alt: string; ratio?: string; className?: string; pos?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`${basePath}${src}`} alt={alt} loading="lazy" className={`block w-full rounded-[14px] border border-line object-cover ${className}`} style={{ aspectRatio: ratio }} />
+    <img src={`${basePath}${src}`} alt={alt} loading="lazy" className={`block w-full rounded-[14px] border border-line object-cover ${className}`} style={{ aspectRatio: ratio, objectPosition: pos }} />
   );
 }
 
@@ -289,11 +289,11 @@ export function ShowroomPage({ lang }: { lang: Locale }) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { src: "/photos/showroom-g1.webp", alt: mn ? "Шоурүмын танхим" : "Showroom hall" },
-            { src: "/photos/showroom-g2.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign" },
+            { src: "/photos/showroom-g2.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign", pos: "50% 25%" },
             { src: "/photos/showroom-g3.webp", alt: mn ? "Neumann микрофон" : "Neumann microphone" },
             { src: "/photos/showroom-g4.webp", alt: "AMBEO Soundbar" },
           ].map((x) => (
-            <Photo key={x.src} src={x.src} alt={x.alt} ratio="4 / 5" />
+            <Photo key={x.src} src={x.src} alt={x.alt} ratio="4 / 5" pos={"pos" in x ? x.pos : undefined} />
           ))}
         </div>
       </section>
