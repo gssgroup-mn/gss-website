@@ -508,3 +508,15 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   .tl-dot { grid-column: 1; }
   .tl-l, .tl-r { grid-column: 2 !important; text-align: left !important; }
 }
+
+/* Coming-soon pages for planning tools: an engineering blueprint grid */
+.bp {
+  background-color: #061424;
+  background-image:
+    linear-gradient(rgb(124 198 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(124 198 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(124 198 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(124 198 255 / 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  min-height: calc(100vh - 84px);
+}
