@@ -11,12 +11,6 @@ import InquiryForm from "@/components/InquiryForm";
 
 // Design A home page (approved by the director, Dec 2026).
 const T = {
-  stats: [
-    { n: "2015", l: { mn: "GSS байгуулагдсан", en: "GSS founded" } },
-    { n: "2018", l: { mn: "Sennheiser-ийн онцгой эрхт түнш", en: "Exclusive Sennheiser partner" } },
-    { n: "20+", l: { mn: "Албан ёсны түнш брэнд", en: "Official partner brands" } },
-    { n: "5", l: { mn: "Шийдлийн чиглэл", en: "Solution areas" } },
-  ],
   newsH: { mn: "Шинэ мэдээ", en: "What's new" },
   allNews: { mn: "Бүх мэдээ", en: "All news" },
   solutionsH: { mn: "Шийдлүүд", en: "Solutions" },
@@ -79,18 +73,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   return (
     <>
       <HeroSlider lang={lang} />
-
-      {/* Stats */}
-      <section className="border-y border-line">
-        <div className={`${wrap} grid grid-cols-2 gap-6 py-9 md:grid-cols-4`}>
-          {T.stats.map((s) => (
-            <div key={s.n}>
-              <div className="font-display text-[31px] font-semibold">{s.n}</div>
-              <div className="text-sm text-steel">{t(s.l, lang)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* News */}
       <section className={`${wrap} pt-24`}>
