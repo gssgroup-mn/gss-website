@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { contact, eventImage, events, projectImage, projects, solutionText, type SolutionKey } from "@/content/profile";
+import { contact, eventImage, events, projectImage, projects, showroom, solutionText, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import InquiryForm from "@/components/InquiryForm";
 import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
@@ -208,7 +208,20 @@ function Slot({ label, ratio = "4 / 3" }: { label: string; ratio?: string }) {
     </div>
   );
 }
-const MAP = "https://www.google.com/maps/search/?api=1&query=UB+Platinum+Ulaanbaatar";
+const MAP = showroom.map;
+
+function Hours({ lang }: { lang: Locale }) {
+  return (
+    <span className="block space-y-0.5">
+      {showroom.hours.map((h) => (
+        <span key={h.time + h.days.en} className="flex flex-wrap gap-x-3">
+          <span className="min-w-[180px] font-normal text-[#c9d1da]">{t(h.days, lang)}</span>
+          <span>{h.time}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 function Location({ lang }: { lang: Locale }) {
   const row = (k: Text, v: React.ReactNode) => (
@@ -220,15 +233,15 @@ function Location({ lang }: { lang: Locale }) {
   return (
     <div className="flex flex-wrap items-stretch gap-10">
       <div className="flex min-w-0 flex-[1_1_340px] flex-col">
-        {row({ mn: "Хаяг", en: "Address" }, lang === "mn" ? contact.addressMn : contact.address)}
-        {row({ mn: "Цагийн хуваарь", en: "Opening hours" }, "[ЦАГИЙН ХУВААРЬ]")}
+        {row({ mn: "Хаяг", en: "Address" }, t(showroom.address, lang))}
+        {row({ mn: "Цагийн хуваарь", en: "Opening hours" }, <Hours lang={lang} />)}
         {row({ mn: "Холбоо барих", en: "Contact" }, `${contact.phones[0].text} · ${contact.email}`)}
         <a href={MAP} target="_blank" rel="noopener noreferrer" className="solid-btn mt-4 self-start px-6 py-3.5">
           {lang === "mn" ? "Google Maps-аас чиглэл авах" : "Directions in Google Maps"} ↗
         </a>
       </div>
       <div className="min-w-0 flex-[2_1_560px]">
-        <Slot label={lang === "mn" ? "Газрын зураг — UB Platinum, 5 давхар" : "Map — UB Platinum, 5th floor"} ratio="16 / 9" />
+        <Slot label={lang === "mn" ? "Газрын зураг — Central Tower, 2 давхар, 209 тоот" : "Map — Central Tower, 2nd floor, room 209"} ratio="16 / 9" />
       </div>
     </div>
   );
@@ -373,7 +386,13 @@ export function ContactPage({ lang }: { lang: Locale }) {
           {row(mn ? "Оффис" : "Office", <a href={`tel:${contact.phones[1].tel}`}>{contact.phones[1].text}</a>)}
           {row(mn ? "И-мэйл" : "Email", <a href={`mailto:${contact.email}`}>{contact.email}</a>)}
           {row(mn ? "Хаяг" : "Address", <span className="text-base">{mn ? contact.addressMn : contact.address}</span>)}
-          {row(mn ? "Ажлын цаг" : "Opening hours", "[ЦАГИЙН ХУВААРЬ]")}
+          {row(
+            mn ? "Шоурүм" : "Showroom",
+            <span className="block text-base">
+              <span className="mb-2 block">{t(showroom.address, lang)}</span>
+              <Hours lang={lang} />
+            </span>,
+          )}
           <div className="mt-6 flex flex-wrap gap-5">
             <a href="https://globalstore.mn" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent">
               {mn ? "Онлайн дэлгүүр" : "Online store"} ↗
