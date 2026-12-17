@@ -9,12 +9,12 @@ import { Crumbs, wrap } from "@/components/DesignA";
 const L = {
   lead: {
     "meeting-room-planner": {
-      mn: "танхимынхаа хэмжээ, суудлын тоог оруулаад тохирох дэлгэц, дуу, камерын байрлалыг харах хэрэгслийг бид зурж байна.",
-      en: "enter your room size and seating to see where the displays, audio and cameras should go. We are drawing it now.",
+      mn: "танхимынхаа хэмжээ, суудлын тоог оруулаад тохирох дэлгэц, дуу, камерын байрлалыг харах хэрэгслийг бид нэвтрүүлж байна.",
+      en: "enter your room size and seating to see where the displays, audio and cameras should go. We are introducing it soon.",
     },
     "projector-calculator": {
-      mn: "дэлгэцийн хэмжээ, проекторын зай, линз, гэрэлтэлтийг хэдхэн секундэд тооцоолох хэрэгслийг бид зурж байна.",
-      en: "work out screen size, throw distance, lens and brightness in seconds. We are drawing it now.",
+      mn: "дэлгэцийн хэмжээ, проекторын зай, линз, гэрэлтүүлгийг тооцоолох хэрэгслийг бид нэвтрүүлж байна.",
+      en: "work out screen size, throw distance, lens and brightness. We are introducing it soon.",
     },
   } as Record<string, { mn: string; en: string }>,
   quote: { mn: "Инженерээр тооцоолуулах", en: "Ask an engineer" },
