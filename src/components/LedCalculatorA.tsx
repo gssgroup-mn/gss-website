@@ -106,7 +106,7 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
   const label =
     "mb-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-steel";
   const opt = (on: boolean) =>
-    `min-h-11 rounded-lg border px-3.5 py-2.5 text-[15px] font-medium transition-colors ${on ? "border-brand bg-brand text-white" : "border-white/20 bg-transparent text-ink hover:border-white/50"}`;
+    `min-h-11 rounded-lg border px-3.5 py-2.5 text-[15px] font-medium transition-colors ${on ? "border-accent/70 bg-[rgb(0_119_182_/_0.22)] text-white shadow-[inset_0_0_0_1px_rgb(124_198_255_/_0.25)]" : "border-white/20 bg-transparent text-ink hover:border-white/50"}`;
   const stepBtn =
     "h-11 w-11 rounded-lg border border-white/20 text-xl hover:border-white/50";
 
