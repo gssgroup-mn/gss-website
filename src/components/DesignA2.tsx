@@ -244,8 +244,8 @@ function Location({ lang }: { lang: Locale }) {
         {row({ mn: "Хаяг", en: "Address" }, t(showroom.address, lang))}
         {row({ mn: "Цагийн хуваарь", en: "Opening hours" }, <Hours lang={lang} />)}
         {row({ mn: "Холбоо барих", en: "Contact" }, `${contact.phones[0].text} · ${contact.email}`)}
-        <a href={MAP} target="_blank" rel="noopener noreferrer" className="solid-btn mt-4 self-start px-6 py-3.5">
-          {lang === "mn" ? "Google Maps-аас чиглэл авах" : "Directions in Google Maps"} ↗
+        <a href={MAP} target="_blank" rel="noopener noreferrer" className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold mt-4 self-start">
+          {lang === "mn" ? "Google Maps-аас чиглэл авах" : "Directions in Google Maps"} <span aria-hidden="true">↗</span>
         </a>
       </div>
       <div className="min-w-0 flex-[2_1_560px]">
