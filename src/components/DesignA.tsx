@@ -76,11 +76,11 @@ export function BrandMarquee() {
 /* ------------------------------------------------------------------ Solutions */
 
 const SOLUTIONS: { key: SolutionKey; group: "PRO AV" | "CORPORATE"; name: string; path: string[]; img: string }[] = [
-  { key: "broadcast", group: "PRO AV", name: "Broadcast and Film", path: ["solutions", "proav", "broadcast-video-production"], img: "/profile/project-01.jpg" },
-  { key: "audio", group: "PRO AV", name: "Professional Audio Solutions", path: ["solutions", "proav", "professional-audio"], img: "/profile/event-3-1.jpg" },
-  { key: "display", group: "CORPORATE", name: "Visual Display Solutions", path: ["solutions", "corporate", "displays-led-projection"], img: "/profile/project-15.jpg" },
-  { key: "lighting", group: "CORPORATE", name: "Professional Lighting Solutions", path: ["solutions", "corporate", "lighting"], img: "/profile/project-09.jpg" },
-  { key: "conference", group: "CORPORATE", name: "Conference Room Solutions", path: ["solutions", "corporate", "conference-rooms"], img: "/profile/project-22.jpg" },
+  { key: "broadcast", group: "PRO AV", name: "Broadcast and Film", path: ["solutions", "proav", "broadcast-video-production"], img: "/photos/sol-broadcast.webp" },
+  { key: "audio", group: "PRO AV", name: "Professional Audio Solutions", path: ["solutions", "proav", "professional-audio"], img: "/photos/sol-audio.webp" },
+  { key: "display", group: "CORPORATE", name: "Visual Display Solutions", path: ["solutions", "corporate", "displays-led-projection"], img: "/photos/hero-stage.webp" },
+  { key: "lighting", group: "CORPORATE", name: "Professional Lighting Solutions", path: ["solutions", "corporate", "lighting"], img: "/photos/sol-lighting.webp" },
+  { key: "conference", group: "CORPORATE", name: "Conference Room Solutions", path: ["solutions", "corporate", "conference-rooms"], img: "/photos/sol-conference.webp" },
 ];
 
 export function SolutionsPage({ lang }: { lang: Locale }) {
@@ -205,7 +205,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
     <>
       <section className="relative -mt-px flex min-h-[520px] items-end">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${basePath}/profile/event-8-1.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`${basePath}/photos/about-building.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,.35),rgba(7,9,13,.95))]" />
         <div className={`${wrap} relative pb-16`}>
           <Crumbs lang={lang} items={[{ label: { mn: "Бидний тухай", en: "About us" } }]} />
