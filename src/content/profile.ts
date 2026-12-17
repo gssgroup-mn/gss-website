@@ -459,11 +459,11 @@ export const showroom = {
   ],
   map: "https://maps.app.goo.gl/mGDx6jcQjPDRaTHZ6",
   /** Google Maps embed (Share → Embed a map): pinned to the place itself, needs no API key. */
-  embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17990.471503101468!2d106.90589583722809!3d47.9112403799102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96924692cd356f%3A0xa17bb4dc949702e5!2sCentral%20Tower%20Ulaanbaatar!5e0!3m2!1sen!2smn!4v1797481464356!5m2!1sen!2smn",
+  embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1336.9680871067517!2d106.91892290451145!3d47.91827242363109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96924692cd356f%3A0xa17bb4dc949702e5!2sCentral%20Tower%20Ulaanbaatar!5e0!3m2!1sen!2smn!4v1797481781449!5m2!1sen!2smn",
 };
 
 /** The office (UB Platinum) on a map. */
 export const office = {
   map: "https://maps.app.goo.gl/NJCa7jvCm8TFcHxdA",
-  embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12720.307369899352!2d106.88983260032852!3d47.9148080598329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96930347d8f6e5%3A0xf550ff1c33a49c05!2z0KPQkSDQv9C70LDRgtC40L3Rg9C8!5e0!3m2!1sen!2smn!4v1797481489490!5m2!1sen!2smn",
+  embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1337.0836584317324!2d106.87300394152625!3d47.91379992685955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96930347d8f6e5%3A0xf550ff1c33a49c05!2z0KPQkSDQv9C70LDRgtC40L3Rg9C8!5e0!3m2!1sen!2smn!4v1797481750691!5m2!1sen!2smn",
 };
