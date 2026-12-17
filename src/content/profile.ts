@@ -459,11 +459,11 @@ export const showroom = {
   ],
   map: "https://maps.app.goo.gl/mGDx6jcQjPDRaTHZ6",
   /** Google Maps embed: needs no API key. Swap the query for exact coordinates ("47.91,106.91") if the pin is off. */
-  embed: "https://www.google.com/maps?q=Central+Tower,+Ulaanbaatar&z=17&output=embed",
+  embed: "https://www.google.com/maps?q=Central+Tower%2C+Sukhbaatar+Square+2%2C+Ulaanbaatar+14200&z=17&output=embed",
 };
 
 /** The office (UB Platinum) on a map. */
 export const office = {
   map: "https://maps.app.goo.gl/NJCa7jvCm8TFcHxdA",
-  embed: "https://www.google.com/maps?q=UB+Platinum,+Ulaanbaatar&z=17&output=embed",
+  embed: "https://www.google.com/maps?q=UB+Platinium%2C+Peace+Avenue%2C+Ulaanbaatar+16052&z=17&output=embed",
 };
