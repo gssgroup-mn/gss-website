@@ -239,9 +239,10 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-md bg-brand px-6 py-3 font-semibold text-white hover:brightness-110 disabled:opacity-60"
+          className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold disabled:cursor-wait disabled:opacity-60"
         >
           {status === "sending" ? t(L.sending, lang) : t(L.send, lang)}
+          {status !== "sending" && <span aria-hidden="true">→</span>}
         </button>
         <p role="status" aria-live="polite" className="text-sm">
           {status === "sent" && (

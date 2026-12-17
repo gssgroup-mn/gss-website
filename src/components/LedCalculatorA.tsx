@@ -424,9 +424,9 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
         <p className="text-[13px] text-steel">{tt(L.note)}</p>
         <Link
           href={href(lang, ["contact"])}
-          className="solid-btn self-start px-[26px] py-[15px]"
+          className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold self-start"
         >
-          {tt(L.quote)}
+          {tt(L.quote)} <span aria-hidden="true">→</span>
         </Link>
       </div>
     </div>
