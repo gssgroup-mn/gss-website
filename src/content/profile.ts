@@ -458,4 +458,12 @@ export const showroom = {
     { days: { mn: "Амралтын өдрүүд", en: "Weekends" }, time: "11:00 – 20:00" },
   ],
   map: "https://www.google.com/maps/search/?api=1&query=Central+Tower+Ulaanbaatar",
+  /** Google Maps embed: needs no API key. Swap the query for exact coordinates ("47.91,106.91") if the pin is off. */
+  embed: "https://www.google.com/maps?q=Central+Tower,+Ulaanbaatar&z=17&output=embed",
+};
+
+/** The office (UB Platinum) on a map. */
+export const office = {
+  map: "https://www.google.com/maps/search/?api=1&query=UB+Platinum+Ulaanbaatar",
+  embed: "https://www.google.com/maps?q=UB+Platinum,+Ulaanbaatar&z=17&output=embed",
 };
