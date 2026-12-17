@@ -64,7 +64,7 @@ export const approachLead: Text = {
 
 export const approach: { title: Text; body: Text }[] = [
   {
-    title: { mn: "Харилцагчаа ойлгох", en: "Understanding our clients" },
+    title: { mn: "Асуудлыг зөв тодорхойлох", en: "Defining the problem right" },
     body: {
       mn: "Үр дүнтэй шийдлийн суурь нь үйлчлүүлэгчийн зорилго, хэрэгцээ, тулгамдаж буй асуудлыг зөв тодорхойлохоос эхэлдэг. Бид харилцагчийн шаардлагыг нарийвчлан судалж, байгууллагын үйл ажиллагаа болон бизнесийн зорилгод нийцсэн оновчтой шийдлийг боловсруулдаг.",
       en: "Understanding our clients' objectives and challenges is the foundation of every successful project. We identify requirements clearly to deliver solutions that meet operational and business needs.",
@@ -78,7 +78,7 @@ export const approach: { title: Text; body: Text }[] = [
     },
   },
   {
-    title: { mn: "Суурилуулалт, тохируулга", en: "Installation & commissioning" },
+    title: { mn: "Суурилуулалт, тохиргоо", en: "Installation & setup" },
     body: {
       mn: "Бид тоног төхөөрөмж, системийн суурилуулалт, холболт, тохируулга болон туршилтыг техникийн стандартын дагуу гүйцэтгэнэ. Ингэснээр системийн найдвартай, тогтвортой ажиллагааг хангаж, үйлдвэрлэлийн үйл явц болон өдөр тутмын ашиглалтын явцад үүсэх эрсдэлийг бууруулна.",
       en: "Our team ensures proper installation, integration and testing of all systems, delivering stable operation and minimising risks throughout production and daily use.",

@@ -122,7 +122,7 @@ const fullPages: Record<string, (lang: Locale) => React.ReactNode> = {
   projects: (lang) => (
     <section className={`${wrap} pt-16 md:pt-20`}>
       <Crumbs lang={lang} items={[{ label: { mn: "Төслүүд", en: "Projects" } }]} />
-      <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{lang === "mn" ? "Хийсэн ажил" : "Our work"}</h1>
+      <h1 className="text-[36px] font-semibold leading-[1.12] md:text-[47px]">{lang === "mn" ? "Онцлох төслүүд" : "Featured projects"}</h1>
       <p className="mt-4 max-w-[640px] text-lg text-[#b6c0cc]">
         {lang === "mn"
           ? "Телевиз, музей, шүүх, олон улсын байгууллагуудад зураг төслөөс хүлээлгэн өгөх хүртэл хэрэгжүүлсэн системүүд."
