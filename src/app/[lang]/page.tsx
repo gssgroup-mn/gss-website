@@ -32,7 +32,7 @@ const T = {
 const NEWS: { img?: string; pos?: string; contain?: boolean; k: Text; title: Text; d: Text; href: string | string[] }[] = [
   { img: "/products/m5-banner-1280.webp", pos: "78% 50%", k: { mn: "Шинэ бүтээгдэхүүн", en: "New product" }, title: { mn: "Sennheiser MOMENTUM 5 Wireless", en: "Sennheiser MOMENTUM 5 Wireless" }, d: { mn: "8 микрофонтой ANC, 57 цаг хүртэл, сольж болох батарей.", en: "8-mic ANC, up to 57 hours, replaceable battery." }, href: "https://globalstore.mn/t/audio/headphones" },
   { img: "/products/bmd-switch-820-800.webp", contain: true, k: { mn: "Шинэ технологи", en: "New technology" }, title: { mn: "Blackmagic Ethernet Switch 820", en: "Blackmagic Ethernet Switch 820" }, d: { mn: "SMPTE-2110 IP видеоны 100G свитч.", en: "A 100G switch for SMPTE-2110 IP video." }, href: ["contact"] },
-  { img: "/profile/event-8-1.jpg", pos: "50% 50%", k: { mn: "2025 · Арга хэмжээ", en: "2025 · Event" }, title: { mn: "Playtime 2025", en: "Playtime 2025" }, d: { mn: "GSS-ийн тайз, дуу, гэрлийн шийдэл.", en: "Stage, sound and lighting by GSS." }, href: ["news"] },
+  { img: "/profile/event-8-1-v2.jpg", pos: "50% 50%", k: { mn: "2025 · Арга хэмжээ", en: "2025 · Event" }, title: { mn: "Playtime 2025", en: "Playtime 2025" }, d: { mn: "GSS-ийн тайз, дуу, гэрлийн шийдэл.", en: "Stage, sound and lighting by GSS." }, href: ["news"] },
   { img: "/photos/news-gss10.webp", pos: "50% 50%", k: { mn: "2025", en: "2025" }, title: { mn: "GSS 10 жилийн ой", en: "GSS turns 10" }, d: { mn: "Мэргэжлийн дуу, дүрсний салбарт 10 жил.", en: "Ten years in professional audio-visual." }, href: ["about"] },
 ];
 

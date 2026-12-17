@@ -444,8 +444,11 @@ export const events = [
   { id: 8, title: "Playtime", year: 2025 },
 ];
 
-export const projectImage = (id: number) => `/profile/project-${String(id).padStart(2, "0")}.jpg`;
-export const eventImage = (id: number, n: 1 | 2 | 3) => `/profile/event-${id}-${n}.jpg`;
+// Photos replaced after launch get a new file name, so browsers and the CDN don't keep showing the old one.
+const REPLACED = new Set(["project-23", "event-8-1"]);
+const named = (base: string) => `/profile/${base}${REPLACED.has(base) ? "-v2" : ""}.jpg`;
+export const projectImage = (id: number) => named(`project-${String(id).padStart(2, "0")}`);
+export const eventImage = (id: number, n: 1 | 2 | 3) => named(`event-${id}-${n}`);
 
 /** The Sennheiser showroom: address and opening hours (Dec 2026). */
 export const showroom = {

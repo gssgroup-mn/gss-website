@@ -13,7 +13,7 @@ const SOL: Record<SolutionKey, { name: string; group: string; path: string[]; im
   broadcast: { name: "Broadcast and Film", group: "Pro AV", path: ["solutions", "proav", "broadcast-video-production"], img: "/photos/sol-broadcast.webp", img2: "/profile/project-06.jpg" },
   audio: { name: "Professional Audio Solutions", group: "Pro AV", path: ["solutions", "proav", "professional-audio"], img: "/photos/sol-audio.webp", img2: "/profile/project-18.jpg" },
   display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/photos/hero-stage.webp", img2: "/profile/project-11.jpg" },
-  lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/photos/sol-lighting.webp", img2: "/profile/event-8-1.jpg" },
+  lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/photos/sol-lighting.webp", img2: "/profile/event-8-1-v2.jpg" },
   conference: { name: "Conference Room Solutions", group: "Corporate", path: ["solutions", "corporate", "conference-rooms"], img: "/photos/sol-conference.webp", img2: "/profile/project-07.jpg" },
 };
 const ORDER: SolutionKey[] = ["broadcast", "audio", "display", "lighting", "conference"];
@@ -289,7 +289,7 @@ export function ShowroomPage({ lang }: { lang: Locale }) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { src: "/photos/showroom-g1.webp", alt: mn ? "Шоурүмын танхим" : "Showroom hall" },
-            { src: "/photos/showroom-g2.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign", pos: "50% 25%" },
+            { src: "/photos/showroom-sennheiser-sign.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign", pos: "50% 25%" },
             { src: "/photos/showroom-g3.webp", alt: mn ? "Neumann микрофон" : "Neumann microphone" },
             { src: "/photos/showroom-g4.webp", alt: "AMBEO Soundbar" },
           ].map((x) => (
