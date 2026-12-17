@@ -213,7 +213,7 @@ const MAP = showroom.map;
 function MapFrame({ src, title, ratio = "16 / 9" }: { src: string; title: string; ratio?: string }) {
   return (
     <div className="overflow-hidden rounded-[14px] border border-line bg-surface" style={{ aspectRatio: ratio }}>
-      <iframe src={src} title={title} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full w-full border-0" allowFullScreen />
+      <iframe src={src} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full border-0" allowFullScreen />
     </div>
   );
 }
