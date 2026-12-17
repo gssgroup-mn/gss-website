@@ -10,11 +10,11 @@ import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
 // Design A: solution detail, partner brands, showroom, news and contact pages.
 
 const SOL: Record<SolutionKey, { name: string; group: string; path: string[]; img: string; img2: string }> = {
-  broadcast: { name: "Broadcast and Film", group: "Pro AV", path: ["solutions", "proav", "broadcast-video-production"], img: "/profile/project-01.jpg", img2: "/profile/project-06.jpg" },
-  audio: { name: "Professional Audio Solutions", group: "Pro AV", path: ["solutions", "proav", "professional-audio"], img: "/profile/event-3-1.jpg", img2: "/profile/project-18.jpg" },
-  display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/profile/project-15.jpg", img2: "/profile/project-11.jpg" },
-  lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/profile/project-09.jpg", img2: "/profile/event-8-1.jpg" },
-  conference: { name: "Conference Room Solutions", group: "Corporate", path: ["solutions", "corporate", "conference-rooms"], img: "/profile/project-22.jpg", img2: "/profile/project-07.jpg" },
+  broadcast: { name: "Broadcast and Film", group: "Pro AV", path: ["solutions", "proav", "broadcast-video-production"], img: "/photos/sol-broadcast.webp", img2: "/profile/project-06.jpg" },
+  audio: { name: "Professional Audio Solutions", group: "Pro AV", path: ["solutions", "proav", "professional-audio"], img: "/photos/sol-audio.webp", img2: "/profile/project-18.jpg" },
+  display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/photos/hero-stage.webp", img2: "/profile/project-11.jpg" },
+  lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/photos/sol-lighting.webp", img2: "/profile/event-8-1.jpg" },
+  conference: { name: "Conference Room Solutions", group: "Corporate", path: ["solutions", "corporate", "conference-rooms"], img: "/photos/sol-conference.webp", img2: "/profile/project-07.jpg" },
 };
 const ORDER: SolutionKey[] = ["broadcast", "audio", "display", "lighting", "conference"];
 const WORK: Text[] = [
@@ -255,6 +255,13 @@ function Location({ lang }: { lang: Locale }) {
   );
 }
 
+function Photo({ src, alt, ratio = "4 / 3", className = "" }: { src: string; alt: string; ratio?: string; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`${basePath}${src}`} alt={alt} loading="lazy" className={`block w-full rounded-[14px] border border-line object-cover ${className}`} style={{ aspectRatio: ratio }} />
+  );
+}
+
 export function ShowroomPage({ lang }: { lang: Locale }) {
   const mn = lang === "mn";
   return (
@@ -270,18 +277,23 @@ export function ShowroomPage({ lang }: { lang: Locale }) {
       </section>
       <section className={`${wrap} grid gap-4 pt-12 md:grid-cols-3`}>
         <div className="md:col-span-2">
-          <Slot label={mn ? "Шоурүмын ерөнхий зураг" : "Showroom"} ratio="16 / 9" />
+          <Photo src="/photos/showroom-main.webp" alt={mn ? "Sennheiser шоурүм" : "Sennheiser showroom"} ratio="16 / 10" className="h-full" />
         </div>
         <div className="flex flex-col gap-4">
-          <Slot label={mn ? "Аудио булан" : "Audio corner"} />
-          <Slot label={mn ? "Камер, студи" : "Cameras and studio"} />
+          <Photo src="/photos/showroom-audio.webp" alt={mn ? "Sennheiser, Neumann микрофоны хана" : "Sennheiser and Neumann microphone wall"} ratio="16 / 10" />
+          <Photo src="/photos/showroom-studio.webp" alt={mn ? "GSS Audio подкаст студи" : "GSS Audio podcast studio"} ratio="16 / 10" />
         </div>
       </section>
       <section className={`${wrap} pt-24`}>
         <Kicker>{mn ? "Шоурүмын зургууд" : "Photos"}</Kicker>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(mn ? ["Үзүүлэнгийн танхим", "Дэлгэц, LED", "Гэрэлтүүлэг", "Хурлын өрөөний шийдэл"] : ["Display hall", "Screens and LED", "Lighting", "Meeting rooms"]).map((x) => (
-            <Slot key={x} label={x} />
+          {[
+            { src: "/photos/showroom-g1.webp", alt: mn ? "Шоурүмын танхим" : "Showroom hall" },
+            { src: "/photos/showroom-g2.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign" },
+            { src: "/photos/showroom-g3.webp", alt: mn ? "Neumann микрофон" : "Neumann microphone" },
+            { src: "/photos/showroom-g4.webp", alt: "AMBEO Soundbar" },
+          ].map((x) => (
+            <Photo key={x.src} src={x.src} alt={x.alt} ratio="4 / 5" />
           ))}
         </div>
       </section>

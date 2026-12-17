@@ -57,7 +57,7 @@ export default function HeroSlider({ lang }: { lang: Locale }) {
       {/* 1. Company */}
       <div className={cls(0)} aria-hidden={i !== 0}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${basePath}/profile/project-06.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`${basePath}/photos/hero-stage.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="ah-ledgrid absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,7,11,.96)_0%,rgba(5,7,11,.82)_45%,rgba(5,7,11,.2)_100%)]" />
         <div className="ah-hud absolute right-5 top-[104px] hidden gap-4 sm:flex md:right-8" aria-hidden="true">
