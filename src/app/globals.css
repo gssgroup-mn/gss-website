@@ -1,12 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource/manrope/400.css";
-@import "@fontsource/manrope/500.css";
-@import "@fontsource/manrope/600.css";
-@import "@fontsource/manrope/700.css";
-@import "@fontsource/montserrat/500.css";
-@import "@fontsource/montserrat/600.css";
-@import "@fontsource/montserrat/700.css";
-@import "@fontsource/oswald/600.css";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/600.css";
+@import "@fontsource/onest/700.css";
 
 /*
   GSS design tokens
@@ -33,9 +29,9 @@
   --color-brand: #0077b6;
   --color-accent: #7cc6ff;
 
-  /* Headings Montserrat, everything else Manrope (both with full Mongolian Cyrillic) */
-  --font-display: "Montserrat", Arial, sans-serif;
-  --font-sans: "Manrope", Arial, sans-serif;
+  /* One soft, clean family for everything: Onest (full Mongolian Cyrillic, Ө Ү included) */
+  --font-display: "Onest", Arial, sans-serif;
+  --font-sans: "Onest", Arial, sans-serif;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -381,7 +377,7 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   pointer-events: none;
 }
 .cs-title {
-  font-family: "Oswald", var(--font-display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3rem, 7vw, 6rem);
   line-height: 0.95;
