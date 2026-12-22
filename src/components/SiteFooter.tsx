@@ -14,6 +14,25 @@ const L = {
   showroom: { mn: "Шоурүм", en: "Showroom" },
 };
 
+const social = [
+  {
+    name: "Facebook",
+    url: "https://www.facebook.com/share/1FJwMxwyCC/",
+    icon: <path d="M16 4h-2.2A3.8 3.8 0 0 0 10 7.8V20M7 11h8" strokeLinecap="round" />,
+  },
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/gssmongolia",
+    icon: (
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="4.5" />
+        <circle cx="12" cy="12" r="3.6" />
+        <circle cx="16.9" cy="7.1" r="0.6" fill="currentColor" />
+      </>
+    ),
+  },
+];
+
 export default function SiteFooter({ lang }: { lang: Locale }) {
   const solutions = pages.find((p) => p.slug === "solutions")!;
   const title = (slug: string) => pages.find((p) => p.slug === slug)!.title;
@@ -33,6 +52,23 @@ export default function SiteFooter({ lang }: { lang: Locale }) {
         <div className="md:col-span-4">
           <Logo className="h-9 w-auto text-white" />
           <p className="mt-4 max-w-xs">{t(L.tagline, lang)}</p>
+          <ul className="mt-6 flex gap-3">
+            {social.map((x) => (
+              <li key={x.name}>
+                <a
+                  href={x.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`GSS ${x.name}`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/50 hover:bg-white/5 hover:text-white"
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                    {x.icon}
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav className="md:col-span-3" aria-label={t(solutions.title, lang)}>
           <p className="font-semibold text-ink">{t(solutions.title, lang)}</p>
