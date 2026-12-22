@@ -18,16 +18,16 @@ const social = [
   {
     name: "Facebook",
     url: "https://www.facebook.com/share/1FJwMxwyCC/",
-    icon: <path d="M16 4h-2.2A3.8 3.8 0 0 0 10 7.8V20M7 11h8" strokeLinecap="round" />,
+    icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
   },
   {
     name: "Instagram",
     url: "https://www.instagram.com/gssmongolia",
     icon: (
       <>
-        <rect x="4" y="4" width="16" height="16" rx="4.5" />
-        <circle cx="12" cy="12" r="3.6" />
-        <circle cx="16.9" cy="7.1" r="0.6" fill="currentColor" />
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <path d="M17.5 6.5h.01" />
       </>
     ),
   },
@@ -60,9 +60,9 @@ export default function SiteFooter({ lang }: { lang: Locale }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`GSS ${x.name}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/50 hover:bg-white/5 hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-[#3b4a5a] text-white transition hover:border-white/60 hover:bg-white/5"
                 >
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {x.icon}
                   </svg>
                 </a>
