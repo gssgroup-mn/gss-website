@@ -318,6 +318,9 @@ export function AboutPage({ lang }: { lang: Locale }) {
 
 /* ------------------------------------------------------------------ Sennheiser Hearing */
 
+/** Category photos cut out of their white backgrounds (…-cut-800.webp); the rest are full photos. */
+const CUT = new Set(["accentum-plus", "momentum-tw5", "hd-800s"]);
+
 export function SennheiserPage({ lang }: { lang: Locale }) {
   const cats = sennheiserCategories.filter((c) => c.id !== "hearing-solutions");
   return (
@@ -393,8 +396,16 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
           ) : (
           <div key={c.id} className={`${wrap} flex flex-wrap items-center gap-14 py-7 ${i % 2 ? "flex-row-reverse" : ""}`}>
             {c.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={`${basePath}/products/${c.image}-800.webp`} alt={c.title} loading="lazy" className="aspect-[4/3] w-full min-w-0 flex-[1_1_420px] rounded-2xl bg-white object-contain" />
+              CUT.has(c.image) ? (
+                <div className="sh-cat w-full min-w-0 flex-[1_1_420px]">
+                  <span className="sh-cat-floor" aria-hidden="true" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${basePath}/products/${c.image}-cut-800.webp`} alt={c.title} loading="lazy" />
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`${basePath}/products/${c.image}-800.webp`} alt={c.title} loading="lazy" className="aspect-[4/3] w-full min-w-0 flex-[1_1_420px] rounded-2xl object-cover" />
+              )
             ) : (
               <div className="relative flex aspect-[4/3] w-full min-w-0 flex-[1_1_420px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_50%_60%,#1d2a3a_0%,#0b0f15_70%)]">
                 <span className="font-display text-[44px] font-semibold tracking-[0.32em] text-white/90">AMBEO</span>

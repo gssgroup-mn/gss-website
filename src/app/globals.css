@@ -166,7 +166,7 @@ body:has(.theme-b) .hover\:text-tally:hover {
   font-family: var(--font-display);
   font-weight: 700;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(23 33 44 / 0.35);
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.38);
   transition: color 0.3s, -webkit-text-stroke-color 0.3s;
   cursor: pointer;
 }
@@ -214,7 +214,7 @@ body:has(.theme-b) .hover\:text-tally:hover {
   height: 18px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(23 33 44 / 0.18), transparent);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.65), transparent);
   z-index: 0;
 }
 .sh-title {
@@ -239,6 +239,49 @@ body:has(.theme-b) .hover\:text-tally:hover {
 .sh-arrow:hover { border-color: var(--color-ink); }
 @media (max-width: 767px) {
   .sh-item:not([data-slot="0"]) { opacity: 0.25; }
+}
+
+.sh-glow {
+  position: absolute;
+  left: 50%;
+  top: 2rem;
+  width: min(900px, 110vw);
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(124 198 255 / 0.16), rgb(124 198 255 / 0.05) 55%, transparent);
+  pointer-events: none;
+}
+/* Sennheiser categories: the cut-out product floats a little in front of its panel */
+.sh-cat {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgb(124 198 255 / 0.16), rgb(124 198 255 / 0.04) 55%, transparent 80%),
+    linear-gradient(180deg, #10151d, #0b0e13);
+}
+.sh-cat-floor {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 7%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+}
+.sh-cat img {
+  position: absolute;
+  left: 7%;
+  top: -9%;
+  width: 86%;
+  height: 108%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.6)) drop-shadow(0 8px 12px rgb(0 0 0 / 0.45));
+  animation: sh-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-cat img { animation: none; }
 }
 
 /* ---------- Home hero slider ---------- */

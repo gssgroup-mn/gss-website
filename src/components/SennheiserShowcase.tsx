@@ -5,7 +5,7 @@ import { sennheiserProducts as products, shopUrl } from "@/content/sennheiser";
 import type { Locale } from "@/content/site";
 import { basePath, t } from "@/lib/i18n";
 
-// Product showcase in the style of a fashion lookbook: the chosen headphone floats in the
+// Product showcase in the style of a fashion lookbook, on the page's dark ground (photos cut out of their white backgrounds): the chosen headphone floats in the
 // centre, its neighbours wait blurred at the sides, and the model name sits large below.
 // It moves on by itself every 2 s and pauses while the mouse is over the product or focus is inside;
 // no arrows or counter (by request); the names, a swipe or the arrow keys still move it.
@@ -41,7 +41,7 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
 
   return (
     <section
-      className="sh-showcase theme-light relative overflow-hidden bg-white"
+      className="sh-showcase relative overflow-hidden bg-[#07090d]"
       aria-roledescription="carousel"
       aria-label={t(L.carousel, lang)}
       onFocus={() => setHovered(true)}
@@ -51,6 +51,8 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
         if (e.key === "ArrowRight") go(active + 1);
       }}
     >
+      {/* Soft light behind the product, so dark headphones stand out on the dark page */}
+      <div aria-hidden="true" className="sh-glow" />
       <div className="container-site relative pb-14 pt-10 md:pb-20 md:pt-14">
         {/* Model list, top left (desktop) */}
         <div className="relative z-20 lg:absolute lg:left-8 lg:top-14">
@@ -101,8 +103,8 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
                 <span className="sh-float">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`${basePath}/products/${x.image}-800.webp`}
-                    srcSet={`${basePath}/products/${x.image}-800.webp 800w, ${basePath}/products/${x.image}-1600.webp 1600w`}
+                    src={`${basePath}/products/${x.image}-cut-800.webp`}
+                    srcSet={`${basePath}/products/${x.image}-cut-800.webp 800w, ${basePath}/products/${x.image}-cut-1600.webp 1600w`}
                     sizes="(min-width: 1024px) 560px, 80vw"
                     alt={s === 0 ? x.name : ""}
                     draggable={false}
@@ -129,7 +131,7 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
             href={shopUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="soft-btn-ink mt-7 inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold uppercase tracking-wider transition"
+            className="soft-btn mt-7 inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold uppercase tracking-wider transition"
           >
             {t(L.shop, lang)} <span aria-hidden="true">↗</span>
           </a>
