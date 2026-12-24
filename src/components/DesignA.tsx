@@ -151,8 +151,9 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
             <Kicker>Consumer</Kicker>
             <h2 className="mb-3.5 text-[28px] font-semibold md:text-[30px]">Sennheiser Hearing</h2>
             <p className="mb-6 text-steel">{t(sennheiserIntro.closing, lang)}</p>
-            <Link href={href(lang, ["solutions", "sennheiser-hearing"])} className="inline-block rounded-lg bg-white px-[22px] py-3 font-semibold text-[#07090d] hover:bg-white/90">
+            <Link href={href(lang, ["solutions", "sennheiser-hearing"])} className="soft-btn-blue group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-semibold">
               {lang === "mn" ? "Бүтээгдэхүүн үзэх" : "See the products"}
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </div>
           {/* Cut-out headphones on the card's own colour, each over a soft light with a floor shadow */}
