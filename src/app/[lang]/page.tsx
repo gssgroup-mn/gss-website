@@ -200,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               {!x.ready && (
                 <span className="absolute right-5 top-5 rounded-full border border-white/15 px-2.5 py-1 text-[12px] font-medium text-steel">{t(soonLabel, lang)}</span>
               )}
-              <ToolIcon icon={x.icon} className="h-[34px] w-[34px]" />
+              <ToolIcon icon={x.icon} size="lg" />
               <h3 className="mt-4 text-[21px] font-semibold">{t(x.title, lang)}</h3>
               <p className="mt-1.5 text-[15px] text-steel">{t(x.desc, lang)}</p>
             </Link>
