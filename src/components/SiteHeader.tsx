@@ -76,10 +76,10 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
                         <li key={x.slug}>
                           <Link
                             href={href(lang, [x.slug])}
-                            className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-white/[0.06]"
+                            className="flex items-start gap-3.5 rounded-xl px-3.5 py-3 transition-colors hover:bg-white/[0.06]"
                             aria-current={pathname.startsWith(`/${lang}/${x.slug}`) ? "page" : undefined}
                           >
-                            <ToolIcon icon={x.icon} className="mt-0.5 h-6 w-6 shrink-0" />
+                            <ToolIcon icon={x.icon} />
                             <span className="min-w-0">
                               <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
                                 {t(x.title, lang)}
