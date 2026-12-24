@@ -155,11 +155,18 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
               {lang === "mn" ? "Бүтээгдэхүүн үзэх" : "See the products"}
             </Link>
           </div>
-          <div className="flex min-w-0 flex-[1_1_460px] bg-white">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${basePath}/products/accentum-plus-800.webp`} alt="Sennheiser ACCENTUM Plus" loading="lazy" className="aspect-square w-1/2 object-contain" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${basePath}/products/hd-800s-800.webp`} alt="Sennheiser HD 800 S" loading="lazy" className="aspect-square w-1/2 object-contain" />
+          {/* Cut-out headphones on the card's own colour, each over a soft light with a floor shadow */}
+          <div className="sh-duo flex min-w-0 flex-[1_1_460px] px-4 py-6">
+            {[
+              { img: "accentum-plus", alt: "Sennheiser ACCENTUM Plus" },
+              { img: "hd-800s", alt: "Sennheiser HD 800 S" },
+            ].map((x) => (
+              <div key={x.img} className="sh-duo-item">
+                <span className="sh-cat-floor" aria-hidden="true" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${basePath}/products/${x.img}-cut-800.webp`} alt={x.alt} loading="lazy" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
