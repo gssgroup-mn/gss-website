@@ -43,6 +43,7 @@ const L = {
     mn: "Жин, цахилгаан зарцуулалт, гэрэлтэлт нь тухайн бүтээгдэхүүнээс хамаарах тул үнийн саналд тусгана.",
     en: "Weight, power and brightness depend on the exact product and are given in the quotation.",
   },
+  from: { mn: "LED дэлгэц — тооцоолуураас", en: "LED screen — from the calculator" },
   quote: {
     mn: "Энэ хэмжээгээр үнийн санал авах",
     en: "Request a quote for this size",
@@ -101,6 +102,18 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
       v: `≈ ${(pitch * 2).toFixed(1)}–${(pitch * 3).toFixed(1)} м`,
     },
   ];
+
+  // The result goes to the inquiry form on the contact page, which fills its fields from the URL.
+  const summary = [
+    `${tt(L.from)}:`,
+    `${tt(L.env)}: ${tt(L[env])}`,
+    `${tt(L.size).replace(/, м$|, m$/, "")}: ${w} × ${h} ${lang === "mn" ? "м" : "m"}`,
+    `${tt(L.real)}: ${rw.toFixed(2)} × ${rh.toFixed(2)} ${lang === "mn" ? "м" : "m"} (${(rw * rh).toFixed(1)} ${lang === "mn" ? "м²" : "m²"})`,
+    `${tt(L.count)}: ${cab.w}×${cab.h} ${lang === "mn" ? "мм" : "mm"}, ${cols * rows} ${tt(L.pcs)} (${cols} × ${rows})`,
+    `Pixel pitch: P${pitch}, ${tt(L.res).toLowerCase()} ${pxW} × ${pxH} px`,
+    `${tt(L.near)}: ≈ ${pitch} ${lang === "mn" ? "м" : "m"}`,
+  ].join("\n");
+  const quoteHref = `${href(lang, ["contact"])}?interest=displays-led-projection&request=${encodeURIComponent(summary)}#inquiry`;
 
   const card = "rounded-2xl border border-line bg-surface p-6";
   const label =
@@ -423,7 +436,7 @@ export default function LedCalculatorA({ lang }: { lang: Locale }) {
         </dl>
         <p className="text-[13px] text-steel">{tt(L.note)}</p>
         <Link
-          href={href(lang, ["contact"])}
+          href={quoteHref}
           className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold self-start"
         >
           {tt(L.quote)} <span aria-hidden="true">→</span>

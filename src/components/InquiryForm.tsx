@@ -100,7 +100,11 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
     const q = new URLSearchParams(window.location.search);
     const req = q.get("request");
     const interest = q.get("interest");
-    if (req && requestRef.current && !requestRef.current.value) requestRef.current.value = req.slice(0, 2000);
+    if (req && requestRef.current && !requestRef.current.value) {
+      requestRef.current.value = req.slice(0, 2000);
+      // Show the whole prefilled text, e.g. the LED calculator's 7-line result.
+      requestRef.current.rows = Math.min(12, Math.max(4, req.split("\n").length + 1));
+    }
     if (interest && interestRef.current && [...interestRef.current.options].some((o) => o.value === interest)) {
       interestRef.current.value = interest;
     }
@@ -165,7 +169,7 @@ export default function InquiryForm({ lang, compact = false }: { lang: Locale; c
   const label = "block text-sm font-medium text-[#b6c0cc]";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>
+    <form id="inquiry" onSubmit={onSubmit} className="scroll-mt-36 space-y-5" noValidate={false}>
       {/* Spam trap: hidden from people; bots fill it in and the Worker drops the request. */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label>
