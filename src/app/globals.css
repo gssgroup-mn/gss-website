@@ -280,8 +280,27 @@ body:has(.theme-b) .hover\:text-tally:hover {
   filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.6)) drop-shadow(0 8px 12px rgb(0 0 0 / 0.45));
   animation: sh-float 6s ease-in-out infinite;
 }
+/* Sennheiser Hearing card on the solutions page: two cut-out headphones side by side */
+.sh-duo-item {
+  position: relative;
+  width: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(124 198 255 / 0.2), rgb(124 198 255 / 0.06) 60%, transparent);
+}
+.sh-duo-item img {
+  position: absolute;
+  inset: 8% 6% 12%;
+  width: 88%;
+  height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 26px rgb(0 0 0 / 0.6)) drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  animation: sh-float 6s ease-in-out infinite;
+}
+.sh-duo-item:nth-child(2) img { animation-delay: -3s; }
+.sh-duo-item .sh-cat-floor { bottom: 6%; }
 @media (prefers-reduced-motion: reduce) {
-  .sh-cat img { animation: none; }
+  .sh-cat img,
+  .sh-duo-item img { animation: none; }
 }
 
 /* ---------- Home hero slider ---------- */
