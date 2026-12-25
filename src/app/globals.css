@@ -604,7 +604,7 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   /* --r: radius cut out of each card's inner corner, around the centre circle; --o: half the grid gap */
   .quad {
     --r: 150px;
-    --o: 10px;
+    --o: 16px;
     -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
     mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
   }

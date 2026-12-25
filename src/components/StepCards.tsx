@@ -73,7 +73,7 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
 
   return (
     <div ref={ref} className={`relative ${visible ? "" : "sa-paused"}`}>
-      <ol className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+      <ol className="grid gap-4 lg:grid-cols-2 lg:gap-8">
         {steps.map((s, i) => {
           const [c1, c2] = COLORS[i];
           const q = QUAD[i];
