@@ -215,7 +215,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${basePath}/photos/about-team-marathon.webp`} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_50%]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,.35),rgba(7,9,13,.95))]" />
-        <div className={`${wrap} relative pb-16`}>
+        <div className={`${wrap} relative pb-8 md:pb-7`}>
           <Crumbs lang={lang} items={[{ label: { mn: "Бидний тухай", en: "About us" } }]} />
           <h1 className="max-w-[900px] text-[34px] font-semibold leading-[1.12] md:text-[47px]">
             {lang === "mn" ? "2015 оноос мэргэжлийн дуу, дүрсний цогц шийдлийг хүргэж байна" : "Delivering complete audio-visual solutions since 2015"}
