@@ -228,13 +228,14 @@ export function AboutPage({ lang }: { lang: Locale }) {
       <section className={`${wrap} pb-24`}>
         <Kicker>{lang === "mn" ? "Бидний ажилладаг зарчим" : "How we work"}</Kicker>
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-[640px] text-[28px] font-semibold leading-tight md:text-[33px]">
+          {/* On large screens the title sits in the circle at the centre of the steps instead */}
+          <h2 className="max-w-[640px] text-[28px] font-semibold leading-tight md:text-[33px] lg:sr-only">
             {lang === "mn" ? "Санаанаас ашиглалт хүртэл 4 алхам" : "Four steps from idea to operation"}
           </h2>
           <p className="max-w-[460px] text-steel">{t(approachLead, lang)}</p>
         </div>
         <div className="mb-6 h-0.5 rounded bg-[linear-gradient(90deg,#3aa8ff,#2fd3c4,#9b7bff,#ffb04a)]" aria-hidden="true" />
-        <StepCards steps={approach} lang={lang} />
+        <StepCards steps={approach} lang={lang} title={lang === "mn" ? "Санаанаас ашиглалт хүртэл 4 алхам" : "Four steps from idea to operation"} />
       </section>
 
       <section className="border-t border-line">
