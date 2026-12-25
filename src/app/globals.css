@@ -645,3 +645,35 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   filter: drop-shadow(0 0 10px rgb(124 198 255 / 0.25));
 }
 
+/* ---------- About: animated line art in the step cards (StepArt.tsx) ---------- */
+.sa * { transform-box: view-box; }
+.sa .sa-spin { animation: sa-spin 4.5s linear infinite; }
+.sa .sa-spin-slow { animation: sa-spin 26s linear infinite; }
+.sa .sa-spin-rev { animation: sa-spin 18s linear infinite reverse; }
+@keyframes sa-spin { to { transform: rotate(360deg); } }
+.sa .sa-ripple { transform-origin: 100px 80px; animation: sa-ripple 3.6s ease-out infinite; opacity: 0; }
+.sa .sa-d1 { animation-delay: 0.9s; }
+.sa .sa-d2 { animation-delay: 1.8s; }
+.sa .sa-d3 { animation-delay: 2.7s; }
+@keyframes sa-ripple { 0% { transform: scale(0.15); opacity: 0.8; } 100% { transform: scale(1); opacity: 0; } }
+.sa .sa-blip { animation: sa-blip 3.6s ease-in-out infinite; opacity: 0.2; }
+@keyframes sa-blip { 0%, 100% { opacity: 0.15; } 12% { opacity: 1; } 40% { opacity: 0.35; } }
+.sa .sa-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: sa-draw 7s ease-in-out infinite; }
+@keyframes sa-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 35%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.sa .sa-ping { transform-box: fill-box; transform-origin: center; animation: sa-ping 2.8s ease-out infinite; opacity: 0; }
+@keyframes sa-ping { 0% { transform: scale(0.3); opacity: 0.9; } 70%, 100% { transform: scale(1.4); opacity: 0; } }
+.sa .sa-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: sa-bar 1.2s ease-in-out infinite alternate; }
+@keyframes sa-bar { 0% { transform: scaleY(0.18); } 100% { transform: scaleY(1); } }
+.sa .sa-wave { animation: sa-wave 3.2s linear infinite; }
+.sa .sa-slow { animation-duration: 5s; }
+@keyframes sa-wave { to { transform: translateX(var(--shift)); } }
+.sa .sa-pulse { stroke-dasharray: 0.22 0.78; animation: sa-pulse 2.4s linear infinite; }
+@keyframes sa-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Stop when off screen (set by StepCards) or when the visitor prefers less motion */
+.sa-paused .sa * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sa * { animation: none !important; }
+  .sa .sa-ripple, .sa .sa-ping { opacity: 0; }
+  .sa .sa-blip { opacity: 0.8; }
+}
+
