@@ -597,3 +597,51 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   min-height: calc(100vh - 84px);
 }
+
+/* ---------- About: 4-step quadrant infographic ---------- */
+.quad-arc { display: none; }
+@media (min-width: 1024px) {
+  /* --r: radius cut out of each card's inner corner, around the centre circle; --o: half the grid gap */
+  .quad {
+    --r: 150px;
+    --o: 10px;
+    -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
+    mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + 1px));
+  }
+  .quad-tl { --cx: calc(100% + var(--o)); --cy: calc(100% + var(--o)); }
+  .quad-tr { --cx: calc(0% - var(--o)); --cy: calc(100% + var(--o)); }
+  .quad-br { --cx: calc(0% - var(--o)); --cy: calc(0% - var(--o)); }
+  .quad-bl { --cx: calc(100% + var(--o)); --cy: calc(0% - var(--o)); }
+  .quad-arc {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    transition: opacity 0.5s ease;
+    background: radial-gradient(
+      circle at var(--cx) var(--cy),
+      transparent calc(var(--r) + 1px),
+      var(--c1) calc(var(--r) + 1px),
+      var(--c1) calc(var(--r) + 2.5px),
+      transparent calc(var(--r) + 2.5px)
+    );
+  }
+  .quad:hover .quad-arc,
+  .quad:focus-visible .quad-arc,
+  .quad[data-open="true"] .quad-arc { opacity: 1; }
+}
+/* Four-colour ring: blue top-left, green top-right, purple bottom-right, orange bottom-left */
+.quad-ring {
+  background: conic-gradient(
+    from -90deg,
+    #3aa8ff 3deg 87deg, transparent 87deg 93deg,
+    #2fd3c4 93deg 177deg, transparent 177deg 183deg,
+    #9b7bff 183deg 267deg, transparent 267deg 273deg,
+    #ffb04a 273deg 357deg, transparent 357deg 363deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  filter: drop-shadow(0 0 10px rgb(124 198 255 / 0.25));
+}
+
