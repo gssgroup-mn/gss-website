@@ -166,12 +166,16 @@ body:has(.theme-b) .hover\:text-tally:hover {
   font-family: var(--font-display);
   font-weight: 700;
   color: transparent;
-  -webkit-text-stroke: 1px #69b7ef;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
   transition: color 0.3s, -webkit-text-stroke-color 0.3s;
   cursor: pointer;
 }
 .sh-name:hover { -webkit-text-stroke-color: var(--color-ink); }
 .sh-name.is-active { color: var(--color-ink); -webkit-text-stroke-color: transparent; }
+/* Two-tone names: first word white, the rest #69b7ef (outlined in the list, filled when active and in the title) */
+.sh-name .sh-rest { -webkit-text-stroke-color: #69b7ef; }
+.sh-name.is-active .sh-rest,
+.sh-title .sh-rest { color: #69b7ef; -webkit-text-stroke-color: transparent; }
 
 .sh-stage {
   --size: clamp(260px, 42vw, 540px);
