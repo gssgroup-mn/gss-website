@@ -3,6 +3,7 @@
 import type { Text } from "@/content/site";
 
 export const shopUrl = "https://globalstore.mn/t/audio/headphones";
+export const soundbarShopUrl = "https://globalstore.mn/t/audio/soundbar";
 
 export type ShowcaseProduct = {
   id: string;
@@ -97,6 +98,8 @@ export type SennheiserCategory = {
   tagline?: Text;
   body: { mn: string[]; en: string[] };
   image?: string;
+  /** Store page for "Shop now"; defaults to the headphones page. */
+  shop?: string;
   /** A wide picture (…-1280/-2560.webp) shown full width above the text instead of the side image. */
   banner?: string;
 };
@@ -163,6 +166,7 @@ export const sennheiserCategories: SennheiserCategory[] = [
       ],
     },
     image: "ambeo-soundbars",
+    shop: soundbarShopUrl,
   },
   {
     id: "hearing-solutions",
