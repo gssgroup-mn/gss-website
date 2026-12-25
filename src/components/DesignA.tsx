@@ -4,6 +4,7 @@ import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { approach, approachLead, companyIntro, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
+import StepCards from "@/components/StepCards";
 import { sennheiserCategories, sennheiserIntro, shopUrl } from "@/content/sennheiser";
 import InquiryForm from "@/components/InquiryForm";
 import SennheiserShowcase from "@/components/SennheiserShowcase";
@@ -182,29 +183,6 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
 
 /* ------------------------------------------------------------------ About */
 
-const STEP_COLORS = [
-  ["#3aa8ff", "#0077b6"],
-  ["#2fd3c4", "#0a8f86"],
-  ["#9b7bff", "#5b3fd1"],
-  ["#ffb04a", "#d9771b"],
-];
-const STEP_ICONS = [
-  <g key="1">
-    <circle cx="12" cy="8" r="4" />
-    <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-  </g>,
-  <g key="2">
-    <path d="M3 21l3-1 12-12-2-2L4 18z" />
-    <path d="M14 6l2 2" />
-    <path d="M3 3h7M3 3v7" />
-  </g>,
-  <path key="ic3" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />,
-  <g key="3">
-    <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-    <rect x="3" y="14" width="4" height="6" rx="1.5" />
-    <rect x="17" y="14" width="4" height="6" rx="1.5" />
-  </g>,
-];
 const TL_COLORS = ["#3aa8ff", "#2fc4d3", "#2fd3a0", "#9b7bff", "#c77bff", "#ffb04a"];
 
 export function AboutPage({ lang }: { lang: Locale }) {
@@ -256,29 +234,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
           <p className="max-w-[460px] text-steel">{t(approachLead, lang)}</p>
         </div>
         <div className="mb-6 h-0.5 rounded bg-[linear-gradient(90deg,#3aa8ff,#2fd3c4,#9b7bff,#ffb04a)]" aria-hidden="true" />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {approach.map((s, i) => {
-            const [c1, c2] = STEP_COLORS[i];
-            return (
-              <li key={i} className="relative overflow-hidden rounded-[18px] border border-line bg-surface px-[26px] py-[30px]">
-                <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg,${c1},${c2})` }} aria-hidden="true" />
-                <div className="absolute -right-[60px] -top-[60px] h-[200px] w-[200px] rounded-full" style={{ background: `radial-gradient(closest-side, ${c1}33, transparent)` }} aria-hidden="true" />
-                <div className="relative mb-5 flex items-center justify-between">
-                  <span className="inline-flex h-[52px] w-[52px] items-center justify-center rounded-[14px]" style={{ background: `${c1}1f`, border: `1px solid ${c1}55` }}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={c1} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {STEP_ICONS[i]}
-                    </svg>
-                  </span>
-                  <span className="bg-clip-text font-display text-[34px] font-semibold leading-none text-transparent" style={{ backgroundImage: `linear-gradient(180deg,${c1},${c2})` }}>
-                    0{i + 1}
-                  </span>
-                </div>
-                <h3 className="relative mb-3 text-[19px] font-semibold leading-snug">{t(s.title, lang)}</h3>
-                <p className="relative text-[15px] leading-[1.65] text-steel">{t(s.body, lang)}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <StepCards steps={approach} lang={lang} />
       </section>
 
       <section className="border-t border-line">
