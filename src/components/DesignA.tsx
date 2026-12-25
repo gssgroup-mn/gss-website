@@ -211,9 +211,9 @@ export function AboutPage({ lang }: { lang: Locale }) {
   const gss = history.filter((h) => parseInt(h.year, 10) >= 2015 && h.era === "gss");
   return (
     <>
-      <section className="relative -mt-px flex min-h-[520px] items-end">
+      <section className="relative -mt-px flex min-h-[520px] items-end md:min-h-[640px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${basePath}/photos/about-team-marathon.webp`} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_40%]" />
+        <img src={`${basePath}/photos/about-team-marathon.webp`} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_75%]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,.35),rgba(7,9,13,.95))]" />
         <div className={`${wrap} relative pb-16`}>
           <Crumbs lang={lang} items={[{ label: { mn: "Бидний тухай", en: "About us" } }]} />
