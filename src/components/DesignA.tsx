@@ -395,7 +395,7 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                     {p}
                   </p>
                 ))}
-                <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
+                <a href={c.shop ?? shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
                   Shop now ↗
                 </a>
               </div>
@@ -431,7 +431,7 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                 </p>
                 )
         )}
-              <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
+              <a href={c.shop ?? shopUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-accent">
                 Shop now ↗
               </a>
             </div>
