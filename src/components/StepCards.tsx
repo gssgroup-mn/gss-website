@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import StepArt from "@/components/StepArt";
 import type { Locale, Text } from "@/content/site";
 import { basePath, t } from "@/lib/i18n";
 
@@ -18,10 +19,10 @@ const COLORS: [string, string][] = [
 const PHOTOS = ["project-04", "project-09", "project-21", "project-17"];
 // Corner of each card that faces the centre, grid position, and where its content sits (away from that corner).
 const QUAD = [
-  { cls: "quad-tl", order: "lg:order-1", content: "lg:justify-start", glow: "0% 0%" },
-  { cls: "quad-tr", order: "lg:order-2", content: "lg:justify-start lg:pl-[160px]", glow: "100% 0%" },
-  { cls: "quad-br", order: "lg:order-4", content: "lg:justify-end lg:pl-[160px]", glow: "100% 100%" },
-  { cls: "quad-bl", order: "lg:order-3", content: "lg:justify-end", glow: "0% 100%" },
+  { cls: "quad-tl", order: "lg:order-1", content: "lg:justify-start", glow: "0% 0%", art: "lg:right-auto lg:left-9 lg:bottom-7" },
+  { cls: "quad-tr", order: "lg:order-2", content: "lg:justify-start lg:pl-[160px]", glow: "100% 0%", art: "lg:right-9 lg:bottom-7" },
+  { cls: "quad-br", order: "lg:order-4", content: "lg:justify-end lg:pl-[160px]", glow: "100% 100%", art: "lg:bottom-auto lg:right-9 lg:top-7" },
+  { cls: "quad-bl", order: "lg:order-3", content: "lg:justify-end", glow: "0% 100%", art: "lg:bottom-auto lg:right-auto lg:left-9 lg:top-7" },
 ];
 const ICONS = [
   <g key="1">
@@ -45,13 +46,23 @@ const EASE = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 export default function StepCards({ steps, lang, title }: { steps: { title: Text; body: Text }[]; lang: Locale; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
+  // Pause the line-art animations while the section is off screen.
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const toggle = (i: number) => {
     // Only touch screens toggle on tap; with a mouse the card follows the pointer.
     if (window.matchMedia("(hover: none)").matches) setOpen((o) => (o === i ? null : i));
   };
 
   return (
-    <div className="relative">
+    <div ref={ref} className={`relative ${visible ? "" : "sa-paused"}`}>
       <ol className="grid gap-4 lg:grid-cols-2 lg:gap-5">
         {steps.map((s, i) => {
           const [c1, c2] = COLORS[i];
@@ -64,7 +75,7 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
                 aria-expanded={open === i}
                 data-open={open === i}
                 style={{ "--c1": c1, "--glow": `${c1}55` } as React.CSSProperties}
-                className={`quad ${q.cls} group relative flex min-h-[220px] w-full flex-col overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--c1)_30%,transparent)] bg-surface p-7 text-left outline-none transition-[border-color,box-shadow] lg:min-h-[360px] lg:p-9 ${q.content} ${EASE} hover:border-[var(--c1)] hover:shadow-[0_0_30px_var(--glow)] focus-visible:border-[var(--c1)] data-[open=true]:border-[var(--c1)] data-[open=true]:shadow-[0_0_30px_var(--glow)]`}
+                className={`quad ${q.cls} group relative flex min-h-[270px] w-full flex-col overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--c1)_30%,transparent)] bg-surface p-7 text-left outline-none transition-[border-color,box-shadow] lg:min-h-[360px] lg:p-9 ${q.content} ${EASE} hover:border-[var(--c1)] hover:shadow-[0_0_30px_var(--glow)] focus-visible:border-[var(--c1)] data-[open=true]:border-[var(--c1)] data-[open=true]:shadow-[0_0_30px_var(--glow)]`}
               >
                 {/* Resting colour glow from the outer corner */}
                 <div className="absolute inset-0" style={{ background: `radial-gradient(60% 70% at ${q.glow}, ${c1}26, transparent 70%)` }} aria-hidden="true" />
@@ -80,6 +91,13 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
                   className={`absolute inset-0 bg-[rgb(7_9_13_/_0.72)] opacity-0 backdrop-blur-[6px] transition-opacity ${EASE} group-hover:opacity-100 group-focus-visible:opacity-100 group-data-[open=true]:opacity-100`}
                   aria-hidden="true"
                 />
+                {/* Animated line art in the empty corner; fades out when the photo and text come in */}
+                <div
+                  className={`pointer-events-none absolute bottom-4 right-4 h-[120px] w-[150px] opacity-90 transition-opacity lg:h-[160px] lg:w-[200px] ${q.art} ${EASE} group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[open=true]:opacity-0`}
+                  aria-hidden="true"
+                >
+                  <StepArt i={i} color={c1} />
+                </div>
                 {/* Thin coloured edge along the curved inner corner (large screens) */}
                 <span className="quad-arc" aria-hidden="true" />
 
