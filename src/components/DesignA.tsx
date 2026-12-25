@@ -224,9 +224,11 @@ export function AboutPage({ lang }: { lang: Locale }) {
         ].map((x) => (
           <RevealItem key={x.k.en}>
           <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-9 md:p-11">
+            {/* Wash in the top-border colour, fading from left to right */}
+            <span className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${x.c}38, ${x.c}12 45%, transparent 85%)` }} aria-hidden="true" />
             <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: x.c }} />
-            <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: x.c }}>{t(x.k, lang)}</p>
-            <p className="font-display text-[21px] font-semibold leading-[1.45] text-[#eef2f6] md:text-[24px]">{x.v}</p>
+            <p className="relative mb-5 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: x.c }}>{t(x.k, lang)}</p>
+            <p className="relative font-display text-[21px] font-semibold leading-[1.45] text-[#eef2f6] md:text-[24px]">{x.v}</p>
           </div>
           </RevealItem>
         ))}
