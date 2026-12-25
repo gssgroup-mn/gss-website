@@ -30,6 +30,19 @@ function slot(i: number, active: number, n: number) {
 const display = (name: string) =>
   name.replace(/\b([A-Z])([A-Z]{3,}\d*)\b/g, (_, a: string, b: string) => a + b.toLowerCase());
 
+// First word in white, the rest in the accent blue ("Momentum" + " 5 Wireless").
+function TwoTone({ name }: { name: string }) {
+  const n = display(name);
+  const i = n.indexOf(" ");
+  if (i < 0) return <>{n}</>;
+  return (
+    <>
+      {n.slice(0, i)}
+      <span className="sh-rest">{n.slice(i)}</span>
+    </>
+  );
+}
+
 export default function SennheiserShowcase({ lang }: { lang: Locale }) {
   const [active, setActive] = useState(0);
   const n = products.length;
@@ -71,7 +84,7 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
                   aria-current={i === active ? "true" : undefined}
                   className={`sh-name text-left text-xl leading-[1.25] ${i === active ? "is-active" : ""}`}
                 >
-                  {display(x.name)}
+                  <TwoTone name={x.name} />
                 </button>
               </li>
             ))}
@@ -126,7 +139,7 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
         <div className="relative z-20 mt-2 text-center">
           <div aria-live={hovered ? "polite" : "off"}>
             <h2 key={p.id} className="sh-title sh-swap">
-              {display(p.name)}
+              <TwoTone name={p.name} />
             </h2>
             <p key={`${p.id}-type`} className="sh-swap mt-2 text-sm text-steel">
               Sennheiser · {t(p.type, lang)}
