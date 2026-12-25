@@ -21,6 +21,16 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
   const pathname = usePathname() || `/${lang}/`;
   const [open, setOpen] = useState(false);
   const isHome = /^\/(mn|en)\/?$/.test(pathname);
+  // About page: the header lies clear over the hero photo and turns solid dark once the page scrolls.
+  const isClearTop = /^\/(mn|en)\/about\/?$/.test(pathname);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!isClearTop) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isClearTop]);
 
   const switchHref = pathname.replace(/^\/(mn|en)(?=\/|$)/, `/${otherLocale(lang)}`);
   const title = (slug: string) => pages.find((p) => p.slug === slug)!.title;
@@ -47,7 +57,9 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
   };
 
   return (
-    <header className={`site-header sticky top-0 z-40 ${isHome ? "-mb-[84px]" : ""}`}>
+    <header
+      className={`site-header sticky top-0 z-40 ${isHome || isClearTop ? "-mb-[84px]" : ""} ${isClearTop ? (scrolled ? "is-solid" : "is-clear") : ""}`}
+    >
       <div className="site-header-bg" aria-hidden="true" />
       <div className="relative mx-auto flex h-[84px] w-full max-w-[80rem] items-center gap-5 px-5 md:px-8">
         <Link href={href(lang)} className="flex shrink-0 items-center" aria-label={`${company.short} — ${t(ui.home, lang)}`}>
