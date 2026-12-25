@@ -33,8 +33,8 @@ export function Crumbs({ lang, items }: { lang: Locale; items: { label: Text; to
   );
 }
 
-export function Kicker({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{children}</p>;
+export function Kicker({ children, color = "text-accent" }: { children: React.ReactNode; color?: string }) {
+  return <p className={`mb-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] ${color}`}>{children}</p>;
 }
 
 /** Inquiry form in the design A panel, with a heading and lead on the left. */
@@ -336,7 +336,7 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
       <SennheiserShowcase lang={lang} />
       <section className={`${wrap} flex flex-wrap gap-14 py-24`}>
         <div className="min-w-0 flex-[1_1_420px]">
-          <Kicker>{lang === "mn" ? "Албан ёсны дистрибьютер · 2024 оноос" : "Official distributor · since 2024"}</Kicker>
+          <Kicker color="text-[#69b7ef]">{lang === "mn" ? "Албан ёсны дистрибьютер · 2024 оноос" : "Official distributor · since 2024"}</Kicker>
           <h1 className="text-[32px] font-semibold leading-[1.12] md:text-[41px]">{t(sennheiserIntro.title, lang)}</h1>
         </div>
         <div className="min-w-0 flex-[1_1_520px]">
