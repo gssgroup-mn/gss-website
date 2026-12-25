@@ -17,6 +17,16 @@ const COLORS: [string, string][] = [
   ["#ffb04a", "#d9771b"],
 ];
 const PHOTOS = ["project-04", "project-09", "project-21", "project-17"];
+// At rest: white cards washed with a pale tint of the step colour.
+// On hover/tap they turn dark: photo, dark glass, white text.
+// The tint is strongest in the corner with the icon (top-left for the top row, bottom-left for the
+// bottom row) and fades to white across the card.
+const TINTS = [
+  "bg-linear-to-br from-sky-300 via-sky-100 via-45% to-white",
+  "bg-linear-to-br from-emerald-300 via-emerald-100 via-45% to-white",
+  "bg-linear-to-tr from-purple-300 via-purple-100 via-45% to-white",
+  "bg-linear-to-tr from-amber-300 via-amber-100 via-45% to-white",
+];
 // Corner of each card that faces the centre, grid position, and where its content sits (away from that corner).
 const QUAD = [
   { cls: "quad-tl", order: "lg:order-1", content: "lg:justify-start", glow: "0% 0%", art: "lg:right-auto lg:left-9 lg:bottom-7" },
@@ -74,11 +84,9 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
                 onClick={() => toggle(i)}
                 aria-expanded={open === i}
                 data-open={open === i}
-                style={{ "--c1": c1, "--glow": `${c1}55` } as React.CSSProperties}
-                className={`quad ${q.cls} group relative flex min-h-[270px] w-full flex-col overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--c1)_30%,transparent)] bg-surface p-7 text-left outline-none transition-[border-color,box-shadow] lg:min-h-[360px] lg:p-9 ${q.content} ${EASE} hover:border-[var(--c1)] hover:shadow-[0_0_30px_var(--glow)] focus-visible:border-[var(--c1)] data-[open=true]:border-[var(--c1)] data-[open=true]:shadow-[0_0_30px_var(--glow)]`}
+                style={{ "--c1": c1, "--glow": `${c1}88` } as React.CSSProperties}
+                className={`quad ${q.cls} group relative flex min-h-[270px] w-full flex-col overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--c1)_35%,transparent)] ${TINTS[i]} p-7 text-left outline-none transition-[border-color,box-shadow] lg:min-h-[300px] lg:p-9 ${q.content} ${EASE} hover:border-[var(--c1)] hover:shadow-[0_0_30px_var(--glow)] shadow-[0_14px_40px_-12px_var(--glow)] focus-visible:border-[var(--c1)] data-[open=true]:border-[var(--c1)] data-[open=true]:shadow-[0_0_30px_var(--glow)]`}
               >
-                {/* Resting colour glow from the outer corner */}
-                <div className="absolute inset-0" style={{ background: `radial-gradient(60% 70% at ${q.glow}, ${c1}26, transparent 70%)` }} aria-hidden="true" />
                 {/* Photo + dark glass: hidden at rest */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -93,10 +101,14 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
                 />
                 {/* Animated line art in the empty corner; fades out when the photo and text come in */}
                 <div
-                  className={`pointer-events-none absolute bottom-4 right-4 h-[120px] w-[150px] opacity-90 transition-opacity lg:h-[160px] lg:w-[200px] ${q.art} ${EASE} group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[open=true]:opacity-0`}
+                  className={`pointer-events-none absolute bottom-4 right-4 h-[120px] w-[150px] opacity-90 transition-opacity lg:h-[124px] lg:w-[155px] ${q.art} ${EASE} group-hover:opacity-0 group-focus-visible:opacity-0 group-data-[open=true]:opacity-0`}
                   aria-hidden="true"
                 >
-                  <StepArt i={i} color={c1} />
+                  {/* Soft colour glow behind the art */}
+                  <div className="absolute -inset-6 rounded-full blur-2xl" style={{ background: `radial-gradient(closest-side, ${c1}aa, ${c1}33 60%, transparent)` }} />
+                  <div className="relative h-full w-full">
+                    <StepArt i={i} color={c2} />
+                  </div>
                 </div>
                 {/* Thin coloured edge along the curved inner corner (large screens) */}
                 <span className="quad-arc" aria-hidden="true" />
@@ -112,7 +124,7 @@ export default function StepCards({ steps, lang, title }: { steps: { title: Text
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className="text-[21px] font-semibold leading-snug text-white">{t(s.title, lang)}</h3>
+                  <h3 className={`text-[21px] font-semibold leading-snug text-slate-900 transition-colors ${EASE} group-hover:text-white group-focus-visible:text-white group-data-[open=true]:text-white`}>{t(s.title, lang)}</h3>
                   {/* Description: opens from 0 height and fades in */}
                   <div className={`grid grid-rows-[0fr] transition-[grid-template-rows] ${EASE} group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] group-data-[open=true]:grid-rows-[1fr]`}>
                     <div className="overflow-hidden">
