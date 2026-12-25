@@ -25,6 +25,11 @@ function slot(i: number, active: number, n: number) {
   return d;
 }
 
+// Names shown with only the first letter capitalised ("MOMENTUM" -> "Momentum");
+// short model codes such as "HD" stay as they are.
+const display = (name: string) =>
+  name.replace(/\b([A-Z])([A-Z]{3,}\d*)\b/g, (_, a: string, b: string) => a + b.toLowerCase());
+
 export default function SennheiserShowcase({ lang }: { lang: Locale }) {
   const [active, setActive] = useState(0);
   const n = products.length;
@@ -64,9 +69,9 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
                   type="button"
                   onClick={() => go(i)}
                   aria-current={i === active ? "true" : undefined}
-                  className={`sh-name text-left text-xl uppercase leading-[1.25] ${i === active ? "is-active" : ""}`}
+                  className={`sh-name text-left text-xl leading-[1.25] ${i === active ? "is-active" : ""}`}
                 >
-                  {x.name}
+                  {display(x.name)}
                 </button>
               </li>
             ))}
@@ -120,8 +125,8 @@ export default function SennheiserShowcase({ lang }: { lang: Locale }) {
         {/* Name, type and shop button */}
         <div className="relative z-20 mt-2 text-center">
           <div aria-live={hovered ? "polite" : "off"}>
-            <h2 key={p.id} className="sh-title sh-swap uppercase">
-              {p.name}
+            <h2 key={p.id} className="sh-title sh-swap">
+              {display(p.name)}
             </h2>
             <p key={`${p.id}-type`} className="sh-swap mt-2 text-sm text-steel">
               Sennheiser · {t(p.type, lang)}
