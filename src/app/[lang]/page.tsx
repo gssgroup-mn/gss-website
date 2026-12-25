@@ -8,6 +8,7 @@ import { contact, projects, projectImage } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import HeroSlider from "@/components/HeroSlider";
 import InquiryForm from "@/components/InquiryForm";
+import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
 
 // Design A home page (approved by the director, Dec 2026).
 const T = {
@@ -55,14 +56,14 @@ const brands = brandGroups.flatMap((g) => g.brands);
 
 function Head({ title, more, lang }: { title: Text; more?: { label: Text; to: string[] }; lang: Locale }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+    <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-5">
       <h2 className="text-[28px] font-semibold md:text-[33px]">{t(title, lang)}</h2>
       {more && (
         <Link href={href(lang, more.to)} className="font-semibold text-accent">
           {t(more.label, lang)} →
         </Link>
       )}
-    </div>
+    </Reveal>
   );
 }
 
@@ -77,7 +78,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       {/* News */}
       <section className={`${wrap} pt-24`}>
         <Head title={T.newsH} more={{ label: T.allNews, to: ["news"] }} lang={lang} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {NEWS.map((x) => {
             const inner = (
               <>
@@ -97,17 +98,21 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               </>
             );
             const c = "block overflow-hidden rounded-[14px] border border-line bg-surface transition-colors hover:border-white/25";
-            return typeof x.href === "string" ? (
-              <a key={x.title.en} href={x.href} target="_blank" rel="noopener noreferrer" className={c}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={x.title.en} href={href(lang, x.href)} className={c}>
-                {inner}
-              </Link>
+            return (
+              <RevealItem key={x.title.en}>
+                {typeof x.href === "string" ? (
+                  <a href={x.href} target="_blank" rel="noopener noreferrer" className={c}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href={href(lang, x.href)} className={c}>
+                    {inner}
+                  </Link>
+                )}
+              </RevealItem>
             );
           })}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* Solutions */}
@@ -115,11 +120,12 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         <Head title={T.solutionsH} more={{ label: T.allSolutions, to: ["solutions"] }} lang={lang} />
         {(["PRO AV", "CORPORATE"] as const).map((g) => (
           <div key={g} className="mt-8 first:mt-0">
-            <p className="mb-3.5 text-[13px] font-semibold tracking-[0.18em] text-steel">{g}</p>
-            <div className={`grid gap-4 ${g === "PRO AV" ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-              {SOL.filter((s) => s.group === g).map((s) =>
-                s.big ? (
-                  <Link key={s.title} href={href(lang, s.path)} className="group relative block min-h-[340px] overflow-hidden rounded-[14px]">
+            <Reveal as="p" className="mb-3.5 text-[13px] font-semibold tracking-[0.18em] text-steel">{g}</Reveal>
+            <RevealGroup className={`grid gap-4 ${g === "PRO AV" ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+              {SOL.filter((s) => s.group === g).map((s) => (
+                <RevealItem key={s.title}>
+                {s.big ? (
+                  <Link href={href(lang, s.path)} className="group relative block min-h-[340px] overflow-hidden rounded-[14px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={basePath + s.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,13,0)_30%,rgba(7,9,13,.92)_100%)]" />
@@ -129,7 +135,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
                     </div>
                   </Link>
                 ) : (
-                  <Link key={s.title} href={href(lang, s.path)} className="block overflow-hidden rounded-[14px] border border-line bg-surface transition-colors hover:border-white/25">
+                  <Link href={href(lang, s.path)} className="block overflow-hidden rounded-[14px] border border-line bg-surface transition-colors hover:border-white/25">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={basePath + s.img} alt="" loading="lazy" className="block aspect-video w-full object-cover" />
                     <div className="px-6 pb-6 pt-5">
@@ -137,9 +143,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
                       <p className="mt-2 text-[15px] text-steel">{t(s.d, lang)}</p>
                     </div>
                   </Link>
-                ),
-              )}
-            </div>
+                )}
+                </RevealItem>
+              ))}
+            </RevealGroup>
           </div>
         ))}
       </section>
@@ -147,24 +154,27 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       {/* Featured projects */}
       <section className={`${wrap} pt-24`}>
         <Head title={T.projectsH} more={{ label: T.allProjects, to: ["projects"] }} lang={lang} />
-        <div className="grid gap-5 md:grid-cols-3">
+        <RevealGroup className="grid gap-5 md:grid-cols-3">
           {FEATURED.map((id) => {
             const p = projects.find((x) => x.id === id)!;
             return (
-              <Link key={id} href={href(lang, ["projects"])} className="group block">
+              <RevealItem key={id}>
+              <Link href={href(lang, ["projects"])} className="group block">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={basePath + projectImage(id)} alt="" loading="lazy" className="block aspect-video w-full rounded-xl object-cover" />
                 <p className="mt-4 text-[13px] font-semibold text-accent">{p.year}</p>
                 <h3 className="mt-1 text-[19px] font-semibold group-hover:text-accent">{p.customer?.[lang]}</h3>
                 <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>
               </Link>
+              </RevealItem>
             );
           })}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* Clients and brands */}
       <section className={`${wrap} pt-20`}>
+        <Reveal>
         <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em] text-steel">{t(T.clientsH, lang)}</p>
         <div className="brand-marquee">
           <div className="brand-marquee-track" style={{ animationDuration: "40s" }}>
@@ -179,8 +189,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
       <section className={`${wrap} pt-12`}>
+        <Reveal>
         <div className="mb-2 flex items-baseline justify-between gap-4">
           <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-steel">{t(T.brandsH, lang)}</p>
           <Link href={href(lang, ["partners"])} className="text-sm font-semibold text-accent">
@@ -188,15 +200,19 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           </Link>
         </div>
         <BrandMarquee />
+        </Reveal>
       </section>
 
       {/* Tools: the LED calculator is live, the other two open "Coming soon" */}
       <section className={`${wrap} pt-24`} id="tools">
-        <h2 className="text-[28px] font-semibold md:text-[33px]">{t(T.toolsH, lang)}</h2>
-        <p className="mb-9 mt-3 max-w-[620px] text-steel">{t(T.toolsLead, lang)}</p>
-        <div className="grid gap-4 md:grid-cols-3">
+        <Reveal>
+          <h2 className="text-[28px] font-semibold md:text-[33px]">{t(T.toolsH, lang)}</h2>
+          <p className="mb-9 mt-3 max-w-[620px] text-steel">{t(T.toolsLead, lang)}</p>
+        </Reveal>
+        <RevealGroup className="grid gap-4 md:grid-cols-3">
           {tools.map((x) => (
-            <Link key={x.slug} href={href(lang, [x.slug])} className="group relative block rounded-[14px] border border-line bg-surface p-7 transition-colors hover:border-white/25">
+            <RevealItem key={x.slug}>
+            <Link href={href(lang, [x.slug])} className="group relative block rounded-[14px] border border-line bg-surface p-7 transition-colors hover:border-white/25">
               {!x.ready && (
                 <span className="absolute right-5 top-5 rounded-full border border-white/15 px-2.5 py-1 text-[12px] font-medium text-steel">{t(soonLabel, lang)}</span>
               )}
@@ -204,13 +220,14 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               <h3 className="mt-4 text-[21px] font-semibold">{t(x.title, lang)}</h3>
               <p className="mt-1.5 text-[15px] text-steel">{t(x.desc, lang)}</p>
             </Link>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* Contact */}
       <section className={`${wrap} py-24`} id="contact">
-        <div className="flex flex-wrap gap-12 rounded-[20px] border border-line bg-surface p-7 md:p-14">
+        <Reveal className="flex flex-wrap gap-12 rounded-[20px] border border-line bg-surface p-7 md:p-14">
           <div className="min-w-0 flex-[1_1_340px]">
             <h2 className="text-[28px] font-semibold leading-tight md:text-[31px]">{t(T.contactH, lang)}</h2>
             <p className="mb-7 mt-4 text-[#b6c0cc]">{t(T.contactLead, lang)}</p>
@@ -238,7 +255,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           <div className="min-w-0 flex-[1_1_460px]">
             <InquiryForm lang={lang} compact />
           </div>
-        </div>
+        </Reveal>
       </section>
       <span className="hidden">{company.short}</span>
     </>

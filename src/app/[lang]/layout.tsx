@@ -1,3 +1,4 @@
+import { MotionProvider } from "@/components/MotionPrimitives";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -49,7 +50,7 @@ export default async function LocaleLayout({
         )}
         <SiteHeader lang={l} />
         <main id="main" className="flex-1">
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </main>
         <SiteFooter lang={l} />
       </body>

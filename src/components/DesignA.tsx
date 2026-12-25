@@ -4,6 +4,7 @@ import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { approach, approachLead, companyIntro, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
+import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
 import StepCards from "@/components/StepCards";
 import { sennheiserCategories, sennheiserIntro, shopUrl } from "@/content/sennheiser";
 import InquiryForm from "@/components/InquiryForm";
@@ -42,7 +43,7 @@ export function Kicker({ children, color = "text-accent" }: { children: React.Re
 export function FormPanel({ lang, title, lead }: { lang: Locale; title: Text; lead: Text }) {
   return (
     <section className={`${wrap} py-24`} id="contact">
-      <div className="flex flex-wrap gap-12 rounded-[20px] border border-line bg-surface p-7 md:p-14">
+      <Reveal className="flex flex-wrap gap-12 rounded-[20px] border border-line bg-surface p-7 md:p-14">
         <div className="min-w-0 flex-[1_1_340px]">
           <h2 className="text-[28px] font-semibold leading-tight md:text-[31px]">{t(title, lang)}</h2>
           <p className="mt-4 text-[#b6c0cc]">{t(lead, lang)}</p>
@@ -50,7 +51,7 @@ export function FormPanel({ lang, title, lead }: { lang: Locale; title: Text; le
         <div className="min-w-0 flex-[1_1_460px]">
           <InquiryForm lang={lang} compact />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -109,7 +110,7 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
         const head =
           s.group !== group ? (
             <div className={`${wrap} pt-12`}>
-              <p className="border-t border-white/10 pt-5 text-[13px] font-semibold tracking-[0.2em] text-accent">{s.group}</p>
+              <Reveal as="p" className="border-t border-white/10 pt-5 text-[13px] font-semibold tracking-[0.2em] text-accent">{s.group}</Reveal>
             </div>
           ) : null;
         group = s.group;
@@ -117,9 +118,11 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
           <div key={s.key}>
             {head}
             <section id={s.key} className={`${wrap} flex scroll-mt-24 flex-wrap items-center gap-14 py-10 ${i % 2 ? "flex-row-reverse" : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={basePath + s.img} alt="" loading="lazy" className="aspect-[4/3] w-full min-w-0 flex-[1_1_480px] rounded-2xl object-cover" />
-              <div className="min-w-0 flex-[1_1_480px]">
+              <Reveal className="min-w-0 flex-[1_1_480px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={basePath + s.img} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+              </Reveal>
+              <Reveal delay={0.1} className="min-w-0 flex-[1_1_480px]">
                 <h2 className="mb-5 text-[28px] font-semibold leading-[1.12] md:text-[30px]">{s.name}</h2>
                 {txt.paragraphs[lang].map((p, k) => (
                   <p key={k} className={`mb-3.5 ${k === 0 ? "text-[17px] text-[#e4e9ef]" : "text-[15px] text-steel"}`}>
@@ -141,13 +144,13 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
                     {lang === "mn" ? "Зөвлөгөө авах" : "Get advice"} →
                   </a>
                 </div>
-              </div>
+              </Reveal>
             </section>
           </div>
         );
       })}
       <section id="hearing" className={`${wrap} scroll-mt-24 pt-16`}>
-        <div className="flex flex-wrap items-center overflow-hidden rounded-[20px] border border-line bg-surface">
+        <Reveal className="flex flex-wrap items-center overflow-hidden rounded-[20px] border border-line bg-surface">
           <div className="min-w-0 flex-[1_1_460px] px-8 py-12 md:px-14">
             <Kicker>Consumer</Kicker>
             <h2 className="mb-3.5 text-[28px] font-semibold md:text-[30px]">Sennheiser Hearing</h2>
@@ -170,7 +173,7 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
       <FormPanel
         lang={lang}
@@ -202,30 +205,35 @@ export function AboutPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className={`${wrap} pt-20`}>
-        <Kicker>{lang === "mn" ? "Бид хэн бэ" : "Who we are"}</Kicker>
-        <div className="max-w-[900px]">
-          {companyIntro[lang].map((p, k) => (
-            <p key={k} className={k === 0 ? "mb-4 text-lg text-[#e4e9ef]" : "text-steel"}>
-              {p}
-            </p>
-          ))}
-        </div>
+        <Reveal>
+          <Kicker>{lang === "mn" ? "Бид хэн бэ" : "Who we are"}</Kicker>
+          <div className="max-w-[900px]">
+            {companyIntro[lang].map((p, k) => (
+              <p key={k} className={k === 0 ? "mb-4 text-lg text-[#e4e9ef]" : "text-steel"}>
+                {p}
+              </p>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
-      <section className={`${wrap} grid gap-5 py-16 md:grid-cols-2`}>
+      <RevealGroup as="section" className={`${wrap} grid gap-5 py-16 md:grid-cols-2`}>
         {[
           { k: { mn: "Алсын хараа", en: "Vision" }, v: t(vision, lang), c: "#3aa8ff" },
           { k: { mn: "Эрхэм зорилго", en: "Mission" }, v: mission[lang][0], c: "#2fd3a0" },
         ].map((x) => (
-          <div key={x.k.en} className="relative overflow-hidden rounded-2xl border border-line bg-surface p-9 md:p-11">
+          <RevealItem key={x.k.en}>
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-9 md:p-11">
             <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: x.c }} />
             <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: x.c }}>{t(x.k, lang)}</p>
             <p className="font-display text-[21px] font-semibold leading-[1.45] text-[#eef2f6] md:text-[24px]">{x.v}</p>
           </div>
+          </RevealItem>
         ))}
-      </section>
+      </RevealGroup>
 
       <section className={`${wrap} pb-24`}>
+        <Reveal>
         <Kicker>{lang === "mn" ? "Бидний ажилладаг зарчим" : "How we work"}</Kicker>
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
           {/* On large screens the title sits in the circle at the centre of the steps instead */}
@@ -235,13 +243,18 @@ export function AboutPage({ lang }: { lang: Locale }) {
           <p className="max-w-[460px] text-steel">{t(approachLead, lang)}</p>
         </div>
         <div className="mb-6 h-0.5 rounded bg-[linear-gradient(90deg,#3aa8ff,#2fd3c4,#9b7bff,#ffb04a)]" aria-hidden="true" />
-        <StepCards steps={approach} lang={lang} title={lang === "mn" ? "Санаанаас ашиглалт хүртэл 4 алхам" : "Four steps from idea to operation"} />
+        </Reveal>
+        <Reveal>
+          <StepCards steps={approach} lang={lang} title={lang === "mn" ? "Санаанаас ашиглалт хүртэл 4 алхам" : "Four steps from idea to operation"} />
+        </Reveal>
       </section>
 
       <section className="border-t border-line">
         <div className="mx-auto w-full max-w-[70rem] px-5 pb-10 pt-20 md:px-8">
-          <p className="mb-3.5 text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{lang === "mn" ? "Бидний түүх" : "Our story"}</p>
-          <h2 className="mb-14 text-center text-[28px] font-semibold md:text-[33px]">2015–2025</h2>
+          <Reveal>
+            <p className="mb-3.5 text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{lang === "mn" ? "Бидний түүх" : "Our story"}</p>
+            <h2 className="mb-14 text-center text-[28px] font-semibold md:text-[33px]">2015–2025</h2>
+          </Reveal>
           <div className="tl">
             <div className="tl-line" aria-hidden="true" />
             <ol>
@@ -249,7 +262,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
                 const c = TL_COLORS[Math.min(TL_COLORS.length - 1, Math.floor((i * TL_COLORS.length) / gss.length))];
                 const left = i % 2 === 0;
                 return (
-                  <li key={`${h.year}-${h.title.en}`} className="tl-row">
+                  <Reveal as="li" key={`${h.year}-${h.title.en}`} className="tl-row">
                     <div className={`${left ? "tl-l" : "tl-r"} relative overflow-hidden rounded-2xl border border-line bg-surface px-6 py-[22px]`}>
                       <div className="absolute bottom-0 top-0 w-[3px]" style={{ background: c, [left ? "right" : "left"]: 0 }} aria-hidden="true" />
                       <div className="font-display text-[28px] font-semibold leading-tight" style={{ color: c }}>
@@ -259,7 +272,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
                       <div className="text-sm leading-relaxed text-steel">{h.items.map((x) => t(x, lang)).join(" ")}</div>
                     </div>
                     <div className="tl-dot h-[18px] w-[18px] rounded-full border-[3px] bg-[#07090d]" style={{ borderColor: c, boxShadow: `0 0 0 6px ${c}22, 0 0 18px ${c}88` }} aria-hidden="true" />
-                  </li>
+                  </Reveal>
                 );
               })}
             </ol>
@@ -268,8 +281,10 @@ export function AboutPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className={`${wrap} pt-16`}>
-        <h2 className="mb-6 text-[28px] font-semibold md:text-[33px]">{lang === "mn" ? "Хамтран ажилладаг брэндүүд" : "Brands we work with"}</h2>
-        <BrandMarquee />
+        <Reveal>
+          <h2 className="mb-6 text-[28px] font-semibold md:text-[33px]">{lang === "mn" ? "Хамтран ажилладаг брэндүүд" : "Brands we work with"}</h2>
+          <BrandMarquee />
+        </Reveal>
       </section>
 
       <FormPanel
@@ -292,21 +307,21 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
     <>
       <SennheiserShowcase lang={lang} />
       <section className={`${wrap} flex flex-wrap gap-14 py-24`}>
-        <div className="min-w-0 flex-[1_1_420px]">
+        <Reveal className="min-w-0 flex-[1_1_420px]">
           <Kicker color="text-[#69b7ef]">{lang === "mn" ? "Албан ёсны дистрибьютер · 2024 оноос" : "Official distributor · since 2024"}</Kicker>
           <h1 className="text-[32px] font-semibold leading-[1.12] md:text-[41px]">{t(sennheiserIntro.title, lang)}</h1>
-        </div>
-        <div className="min-w-0 flex-[1_1_520px]">
+        </Reveal>
+        <Reveal delay={0.1} className="min-w-0 flex-[1_1_520px]">
           {sennheiserIntro.body[lang].map((p, k) => (
             <p key={k} className={`mb-4 ${k === 0 ? "text-lg text-[#e4e9ef]" : "text-steel"}`}>
               {p}
             </p>
           ))}
           <p className="mt-6 font-display text-[19px] font-semibold">{t(sennheiserIntro.closing, lang)}</p>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="relative">
+      <Reveal as="section" className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${basePath}/products/m5-banner-1280.webp`}
@@ -321,15 +336,15 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
             {lang === "mn" ? "Онлайн дэлгүүрээс үзэх" : "Shop now"} <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </section>
+      </Reveal>
 
       <section className="border-t border-line pt-24">
         <div className={wrap}>
-          <h2 className="mb-6 text-[28px] font-semibold md:text-[33px]">{t(sennheiserIntro.categoriesTitle, lang)}</h2>
+          <Reveal as="h2" className="mb-6 text-[28px] font-semibold md:text-[33px]">{t(sennheiserIntro.categoriesTitle, lang)}</Reveal>
         </div>
         {cats.map((c, i) =>
           c.banner ? (
-          <div key={c.id} className={`${wrap} py-10`}>
+          <Reveal key={c.id} className={`${wrap} py-10`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/products/${c.banner}-1280.webp`}
@@ -357,9 +372,9 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
           ) : (
-          <div key={c.id} className={`${wrap} flex flex-wrap items-center gap-14 py-7 ${i % 2 ? "flex-row-reverse" : ""}`}>
+          <Reveal key={c.id} className={`${wrap} flex flex-wrap items-center gap-14 py-7 ${i % 2 ? "flex-row-reverse" : ""}`}>
             {c.image ? (
               CUT.has(c.image) ? (
                 <div className="sh-cat w-full min-w-0 flex-[1_1_420px]">
@@ -392,12 +407,12 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
                 Shop now ↗
               </a>
             </div>
-          </div>
+          </Reveal>
         ))}
       </section>
 
       <section className={`${wrap} pb-8 pt-20`}>
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-line bg-surface px-8 py-12 md:px-14">
+        <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-line bg-surface px-8 py-12 md:px-14">
           <div>
             <h2 className="text-[25px] font-semibold">{lang === "mn" ? "Sennheiser брэндийн бүтээгдэхүүнүүдийг хүргүүлэн аваарай" : "Get Sennheiser products delivered to you"}</h2>
             <p className="mt-2 text-steel">
@@ -409,7 +424,7 @@ export function SennheiserPage({ lang }: { lang: Locale }) {
           <a href={shopUrl} target="_blank" rel="noopener noreferrer" className="soft-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold">
             {lang === "mn" ? "Онлайн дэлгүүр" : "Online store"} <span aria-hidden="true">↗</span>
           </a>
-        </div>
+        </Reveal>
       </section>
     </>
   );

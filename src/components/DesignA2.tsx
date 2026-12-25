@@ -1,3 +1,4 @@
+import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
@@ -96,56 +97,70 @@ export function SolutionDetailPage({ k, lang }: { k: SolutionKey; lang: Locale }
       </section>
 
       <section className={`${wrap} pt-24`}>
-        <Kicker>{lang === "mn" ? "Бидний хийдэг ажил" : "What we do"}</Kicker>
+        <Reveal>
+          <Kicker>{lang === "mn" ? "Бидний хийдэг ажил" : "What we do"}</Kicker>
+        </Reveal>
         <div className="flex flex-wrap gap-14">
-          <div className="min-w-0 flex-[1_1_520px]">
+          <Reveal className="min-w-0 flex-[1_1_520px]">
             {txt.paragraphs[lang].slice(1).map((p, i) => (
               <p key={i} className="mb-4 text-[17px] text-steel">
                 {p}
               </p>
             ))}
-          </div>
-          <ol className="min-w-0 flex-[1_1_380px]">
+          </Reveal>
+          <RevealGroup as="ol" className="min-w-0 flex-[1_1_380px]">
             {WORK.map((w, i) => (
-              <li key={w.en} className="flex items-baseline gap-[18px] border-b border-white/10 py-4">
+              <RevealItem as="li" stretch={false} key={w.en} className="flex items-baseline gap-[18px] border-b border-white/10 py-4">
                 <span className="font-display font-semibold text-accent">0{i + 1}</span>
                 <span className="font-display text-[19px] font-semibold">{t(w, lang)}</span>
-              </li>
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
       </section>
 
       <section className={`${wrap} pt-24`}>
-        <Kicker>{lang === "mn" ? "Брэндүүд" : "Brands"}</Kicker>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Reveal>
+          <Kicker>{lang === "mn" ? "Брэндүүд" : "Brands"}</Kicker>
+        </Reveal>
+        <RevealGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {txt.brands.map((b) => (
-            <BrandTile key={b} name={b} />
+            <RevealItem key={b}>
+              <BrandTile name={b} />
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {related.length > 0 && (
         <section className={`${wrap} pt-24`}>
-          <Kicker>{lang === "mn" ? "Хэрэгжүүлсэн төслүүд" : "Projects delivered"}</Kicker>
-          <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <Kicker>{lang === "mn" ? "Хэрэгжүүлсэн төслүүд" : "Projects delivered"}</Kicker>
+          </Reveal>
+          <RevealGroup className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {related.slice(0, 6).map((p) => (
-              <ProjectCard key={p.id} id={p.id} lang={lang} />
+              <RevealItem key={p.id}>
+                <ProjectCard id={p.id} lang={lang} />
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </section>
       )}
 
       <section className={`${wrap} pt-24`}>
-        <Kicker>{lang === "mn" ? "Бусад шийдэл" : "Other solutions"}</Kicker>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <Kicker>{lang === "mn" ? "Бусад шийдэл" : "Other solutions"}</Kicker>
+        </Reveal>
+        <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ORDER.filter((x) => x !== k).map((x) => (
-            <Link key={x} href={href(lang, SOL[x].path)} className="block rounded-[14px] border border-line bg-surface px-6 py-[22px] transition-colors hover:border-white/25">
+            <RevealItem key={x}>
+            <Link href={href(lang, SOL[x].path)} className="block rounded-[14px] border border-line bg-surface px-6 py-[22px] transition-colors hover:border-white/25">
               <p className="mb-1.5 text-xs uppercase tracking-[0.14em] text-steel">{SOL[x].group}</p>
               <span className="font-display text-[19px] font-semibold">{SOL[x].name} →</span>
             </Link>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       <FormPanel lang={lang} title={{ mn: "Шийдлийн зөвлөгөө авах", en: "Get advice on this solution" }} lead={{ mn: "Хэрэгцээгээ бичээд үлдээгээрэй. Манай борлуулалтын инженер ажлын 1 өдрийн дотор холбогдоно.", en: "Tell us what you need. A sales engineer will contact you within one working day." }} />
@@ -179,19 +194,21 @@ export function PartnersPage({ lang }: { lang: Locale }) {
       </section>
       {brandGroups.map((g, i) => (
         <section key={g.title.en} id={gid(g.title.en)} className={`${wrap} scroll-mt-28 pt-16`}>
-          <div className="mb-6 flex items-center gap-4">
+          <Reveal className="mb-6 flex items-center gap-4">
             <span className="font-display text-[13px] font-semibold text-accent">{String(i + 1).padStart(2, "0")}</span>
             <h2 className="flex-1 text-[20px] font-semibold sm:flex-none sm:text-[22px]">{t(g.title, lang)}</h2>
             <span className="hidden h-px flex-1 bg-white/10 sm:block" />
             <span className="whitespace-nowrap text-sm text-steel">
               {g.brands.length} {lang === "mn" ? "брэнд" : "brands"}
             </span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+          </Reveal>
+          <RevealGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             {g.brands.map((b) => (
-              <PartnerTile key={b.name} b={b} />
+              <RevealItem key={b.name}>
+                <PartnerTile b={b} />
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </section>
       ))}
       <FormPanel lang={lang} title={{ mn: "Брэндийн талаар асуух", en: "Ask about a brand" }} lead={{ mn: "Хэрэгцээгээ бичээд үлдээгээрэй. Манай борлуулалтын инженер ажлын 1 өдрийн дотор холбогдоно.", en: "Tell us what you need. A sales engineer will contact you within one working day." }} />
@@ -275,31 +292,37 @@ export function ShowroomPage({ lang }: { lang: Locale }) {
           </p>
         </div>
       </section>
-      <section className={`${wrap} grid gap-4 pt-12 md:grid-cols-3`}>
-        <div className="md:col-span-2">
+      <RevealGroup as="section" className={`${wrap} grid gap-4 pt-12 md:grid-cols-3`}>
+        <RevealItem className="md:col-span-2">
           <Photo src="/photos/showroom-main.webp" alt={mn ? "Sennheiser шоурүм" : "Sennheiser showroom"} ratio="16 / 10" className="h-full" />
-        </div>
-        <div className="flex flex-col gap-4">
+        </RevealItem>
+        <RevealItem stretch={false} className="flex flex-col gap-4">
           <Photo src="/photos/showroom-audio.webp" alt={mn ? "Sennheiser, Neumann микрофоны хана" : "Sennheiser and Neumann microphone wall"} ratio="16 / 10" />
           <Photo src="/photos/showroom-studio.webp" alt={mn ? "GSS Audio подкаст студи" : "GSS Audio podcast studio"} ratio="16 / 10" />
-        </div>
-      </section>
+        </RevealItem>
+      </RevealGroup>
       <section className={`${wrap} pt-24`}>
-        <Kicker>{mn ? "Шоурүмын зургууд" : "Photos"}</Kicker>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <Kicker>{mn ? "Шоурүмын зургууд" : "Photos"}</Kicker>
+        </Reveal>
+        <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { src: "/photos/showroom-g1.webp", alt: mn ? "Шоурүмын танхим" : "Showroom hall" },
             { src: "/photos/showroom-sennheiser-sign.webp", alt: mn ? "Sennheiser тэмдэг" : "Sennheiser sign", pos: "50% 25%" },
             { src: "/photos/showroom-g3.webp", alt: mn ? "Neumann микрофон" : "Neumann microphone" },
             { src: "/photos/showroom-g4.webp", alt: "AMBEO Soundbar" },
           ].map((x) => (
-            <Photo key={x.src} src={x.src} alt={x.alt} ratio="4 / 5" pos={"pos" in x ? x.pos : undefined} />
+            <RevealItem key={x.src} stretch={false}>
+              <Photo src={x.src} alt={x.alt} ratio="4 / 5" pos={"pos" in x ? x.pos : undefined} />
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
       <section className={`${wrap} py-24`}>
-        <Kicker>{mn ? "Байршил" : "Location"}</Kicker>
-        <Location lang={lang} />
+        <Reveal>
+          <Kicker>{mn ? "Байршил" : "Location"}</Kicker>
+          <Location lang={lang} />
+        </Reveal>
       </section>
     </>
   );
@@ -328,7 +351,7 @@ export function NewsPage({ lang }: { lang: Locale }) {
         </p>
       </section>
       <section className={`${wrap} pt-10`}>
-        <div className="flex flex-wrap items-center gap-10 overflow-hidden rounded-[18px] border border-line bg-surface">
+        <Reveal className="flex flex-wrap items-center gap-10 overflow-hidden rounded-[18px] border border-line bg-surface">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={basePath + eventImage(latest.id, 1)} alt="" className="aspect-video w-full min-w-0 flex-[1_1_600px] object-cover" />
           <div className="min-w-0 flex-[1_1_360px] px-8 pb-8 md:py-8 md:pl-0">
@@ -337,11 +360,14 @@ export function NewsPage({ lang }: { lang: Locale }) {
             </p>
             <h2 className="text-[31px] font-semibold">{latest.title}</h2>
           </div>
-        </div>
+        </Reveal>
       </section>
       <section className={`${wrap} pt-20`}>
-        <Kicker>{mn ? "Шинэ бүтээгдэхүүн" : "New products"}</Kicker>
-        <div className="grid gap-5 md:grid-cols-2">
+        <Reveal>
+          <Kicker>{mn ? "Шинэ бүтээгдэхүүн" : "New products"}</Kicker>
+        </Reveal>
+        <RevealGroup className="grid gap-5 md:grid-cols-2">
+          <RevealItem>
           <a href="https://globalstore.mn/t/audio/headphones" target="_blank" rel="noopener noreferrer" className="group block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${basePath}/products/m5-banner-1280.webp`} alt="" loading="lazy" className="block aspect-video w-full rounded-2xl object-cover object-[78%_50%]" />
@@ -349,6 +375,8 @@ export function NewsPage({ lang }: { lang: Locale }) {
             <h3 className="text-[22px] font-semibold group-hover:text-accent">MOMENTUM 5 Wireless</h3>
             <p className="mt-1 text-steel">{mn ? "8 микрофонтой ANC, нэг цэнэглэлтээр 57 хүртэл цаг, сольж болох батарей." : "8-mic ANC, up to 57 hours per charge, replaceable battery."}</p>
           </a>
+          </RevealItem>
+          <RevealItem>
           <Link href={href(lang, ["contact"])} className="group block">
             <div className="flex aspect-video items-center rounded-2xl bg-[#eef1f4] px-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -358,13 +386,16 @@ export function NewsPage({ lang }: { lang: Locale }) {
             <h3 className="text-[22px] font-semibold group-hover:text-accent">Blackmagic Ethernet Switch 820</h3>
             <p className="mt-1 text-steel">{mn ? "SMPTE-2110 IP видео сүлжээний 100G свитч." : "A 100G switch for SMPTE-2110 IP video networks."}</p>
           </Link>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </section>
       <section className={`${wrap} pb-8 pt-20`}>
-        <Kicker>{mn ? "Арга хэмжээ, семинар" : "Events and seminars"}</Kicker>
-        <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <Kicker>{mn ? "Арга хэмжээ, семинар" : "Events and seminars"}</Kicker>
+        </Reveal>
+        <RevealGroup className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {rest.map((e) => (
-            <div key={e.id}>
+            <RevealItem key={e.id} stretch={false}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={basePath + eventImage(e.id, 1)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-2xl object-cover" />
               <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">
@@ -373,9 +404,9 @@ export function NewsPage({ lang }: { lang: Locale }) {
               <h3 className="text-[19px] font-semibold" lang="en">
                 {e.title}
               </h3>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
     </>
   );
@@ -401,7 +432,7 @@ export function ContactPage({ lang }: { lang: Locale }) {
         </p>
       </section>
       <section className={`${wrap} flex flex-wrap items-start gap-12 pt-14`}>
-        <div className="min-w-0 flex-[1_1_360px]">
+        <Reveal className="min-w-0 flex-[1_1_360px]">
           {row(mn ? "Борлуулалт" : "Sales", <a href={`tel:${contact.phones[0].tel}`}>{contact.phones[0].text}</a>)}
           {row(mn ? "Оффис" : "Office", <a href={`tel:${contact.phones[1].tel}`}>{contact.phones[1].text}</a>)}
           {row(mn ? "И-мэйл" : "Email", <a href={`mailto:${contact.email}`}>{contact.email}</a>)}
@@ -421,18 +452,18 @@ export function ContactPage({ lang }: { lang: Locale }) {
               {mn ? "Шоурүм" : "Showroom"} →
             </Link>
           </div>
-        </div>
-        <div className="min-w-0 flex-[1.4_1_520px] rounded-[20px] border border-line bg-surface p-7 md:p-10">
+        </Reveal>
+        <Reveal delay={0.1} className="min-w-0 flex-[1.4_1_520px] rounded-[20px] border border-line bg-surface p-7 md:p-10">
           <InquiryForm lang={lang} />
-        </div>
+        </Reveal>
       </section>
       <section className={`${wrap} pb-8 pt-16`}>
-        <div className="grid gap-5 md:grid-cols-2">
+        <RevealGroup className="grid gap-5 md:grid-cols-2">
           {[
             { k: mn ? "Оффис" : "Office", v: mn ? "UB Platinum, 5 давхар" : "UB Platinum, 5th floor", m: office },
             { k: mn ? "Шоурүм" : "Showroom", v: mn ? "Central Tower, 2 давхар, 209 тоот" : "Central Tower, 2nd floor, room 209", m: showroom },
           ].map((x) => (
-            <div key={x.k}>
+            <RevealItem key={x.k} stretch={false}>
               <div className="mb-3 flex items-baseline justify-between gap-4">
                 <p>
                   <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-accent">{x.k}</span>
@@ -443,9 +474,9 @@ export function ContactPage({ lang }: { lang: Locale }) {
                 </a>
               </div>
               <MapFrame src={x.m.embed} title={`${x.k} — ${x.v}`} ratio="4 / 3" />
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
     </>
   );

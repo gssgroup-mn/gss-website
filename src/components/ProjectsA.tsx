@@ -1,5 +1,7 @@
 "use client";
 
+import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
+
 import { useState } from "react";
 import type { Locale } from "@/content/site";
 import { basePath, t } from "@/lib/i18n";
@@ -61,7 +63,7 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
           </div>
         )}
         {first && (
-          <div className="mb-7 flex flex-wrap items-center gap-10 overflow-hidden rounded-[18px] border border-line bg-surface">
+          <Reveal key={`top-${cat}-${year}`} className="mb-7 flex flex-wrap items-center gap-10 overflow-hidden rounded-[18px] border border-line bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={basePath + projectImage(first.id)} alt="" className="aspect-video w-full min-w-0 flex-[1_1_560px] object-cover" />
             <div className="min-w-0 flex-[1_1_380px] px-8 pb-8 md:py-8 md:pl-2">
@@ -72,11 +74,12 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
               <p className="mb-4 text-[#b6c0cc]">{first.name[lang]}</p>
               <p className="text-[13px] text-steel">{first.brands.join(" · ")}</p>
             </div>
-          </div>
+          </Reveal>
         )}
-        <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Keyed on the filter so the cards come in again after it changes */}
+        <RevealGroup key={`${cat}-${year}`} className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((p) => (
-            <div key={p.id}>
+            <RevealItem key={p.id} stretch={false}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={basePath + projectImage(p.id)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-xl object-cover" />
               <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">
@@ -84,9 +87,9 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
               </p>
               <h3 className="text-[19px] font-semibold">{who(p)}</h3>
               <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </>
   );
