@@ -166,7 +166,7 @@ body:has(.theme-b) .hover\:text-tally:hover {
   font-family: var(--font-display);
   font-weight: 700;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.38);
+  -webkit-text-stroke: 1px #69b7ef;
   transition: color 0.3s, -webkit-text-stroke-color 0.3s;
   cursor: pointer;
 }
