@@ -497,6 +497,21 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   mask-image: linear-gradient(#000 45%, transparent);
   pointer-events: none;
 }
+.site-header-bg { transition: opacity 0.35s ease, background-color 0.35s ease; }
+/* Clear over a hero photo (About page): only a faint top shade keeps the menu readable */
+.site-header.is-clear .site-header-bg {
+  background: linear-gradient(180deg, rgb(7 9 13 / 0.55), rgb(7 9 13 / 0));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* After scrolling: a solid dark bar */
+.site-header.is-solid .site-header-bg {
+  inset: 0;
+  background: rgb(7 9 13 / 0.94);
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
 .nav-pill {
   display: block;
   padding: 0.5rem 0.875rem;
