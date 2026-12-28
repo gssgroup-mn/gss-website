@@ -13,8 +13,8 @@ const L = {
   eyebrow: { mn: "Шийдлүүд", en: "Solutions" },
   title: { mn: "Тун удахгүй", en: "Coming soon" },
   lead: {
-    mn: "Бид шийдлүүдийн хуудсыг шинэчилж байна. Удахгүй энд өргөн нэвтрүүлэг, мэргэжлийн аудио, дэлгэц, гэрэлтүүлэг, хурлын танхимын шийдлүүдээ дэлгэрэнгүй танилцуулна.",
-    en: "We are rebuilding our solutions pages. Broadcast, professional audio, displays, lighting and meeting-room solutions will be here shortly.",
+    mn: "Бид шийдлүүдийн хуудсыг шинэчилж байна. Удахгүй энд өргөн нэвтрүүлэг, мэргэжлийн аудио, дэлгэц, хурлын танхимын шийдлүүдээ дэлгэрэнгүй танилцуулна.",
+    en: "We are rebuilding our solutions pages. Broadcast, professional audio, displays and meeting-room solutions will be here shortly.",
   },
   live: { mn: "Бэлтгэл явагдаж байна", en: "In preparation" },
   now: { mn: "Одоо үзэх боломжтой:", en: "Available now:" },

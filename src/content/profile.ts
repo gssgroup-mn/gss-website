@@ -31,10 +31,9 @@ export const mission: TextList = {
 export const companyIntro: TextList = {
   mn: [
     "Глобалсмарт Солюшн ХХК нь телевиз, өргөн нэвтрүүлэг, кино болон контент үйлдвэрлэлийн тоног төхөөрөмж, мэргэжлийн аудио, видео систем шийдэл, орчуулгын болон зарлан мэдээлэх (PA) системийн төлөвлөлт, нийлүүлэлт, суурилуулалт, системийн интеграцийн чиглэлээр мэргэшсэн компани юм.",
-    "Бид салбартаа тэргүүлэгч брэндүүдийн дэвшилтэт технологи, тоног төхөөрөмжийг Монголын зах зээлд нэвтрүүлж, хэрэглэгчдийн хэрэгцээ, шаардлагад нийцсэн шийдэл, системийн цогц интеграци, мэргэжлийн суурилуулалт болон засвар үйлчилгээний үйлчилгээг хүргэдэг.",
   ],
   en: [
-    "Globalsmart Solution LLC specializes in supplying, installing, and integrating comprehensive solutions for television and broadcasting equipment, film and content production systems, professional audio and video systems, interpretation systems, and public address (PA) systems. We bring leading global brands and technologies to the Mongolian market, delivering high-quality audiovisual solutions, system integration, and installation services.",
+    "Globalsmart Solution LLC specializes in supplying, installing, and integrating comprehensive solutions for television and broadcasting equipment, film and content production systems, professional audio and video systems, interpretation systems, and public address (PA) systems.",
   ],
 };
 
@@ -380,7 +379,6 @@ export const solutionText: Record<SolutionKey, SolutionText> = {
 export const solutionPages: Record<string, SolutionKey> = {
   "solutions/proav/broadcast-video-production": "broadcast",
   "solutions/proav/professional-audio": "audio",
-  "solutions/corporate/lighting": "lighting",
   "solutions/corporate/displays-led-projection": "display",
   "solutions/corporate/conference-rooms": "conference",
 };

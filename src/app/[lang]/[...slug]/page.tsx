@@ -113,7 +113,6 @@ const fullPages: Record<string, (lang: Locale) => React.ReactNode> = {
   "solutions/proav/broadcast-video-production": (lang) => <SolutionDetailPage k="broadcast" lang={lang} />,
   "solutions/proav/professional-audio": (lang) => <SolutionDetailPage k="audio" lang={lang} />,
   "solutions/corporate/displays-led-projection": (lang) => <SolutionDetailPage k="display" lang={lang} />,
-  "solutions/corporate/lighting": (lang) => <SolutionDetailPage k="lighting" lang={lang} />,
   "solutions/corporate/conference-rooms": (lang) => <SolutionDetailPage k="conference" lang={lang} />,
   partners: (lang) => <PartnersPage lang={lang} />,
   news: (lang) => <NewsPage lang={lang} />,

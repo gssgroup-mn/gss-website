@@ -64,8 +64,8 @@ export const pages: PageNode[] = [
         slug: "corporate",
         title: { mn: "Байгууллагад", en: "Corporate" },
         summary: {
-          mn: "Дэлгэц, гэрэлтүүлэг, хурлын танхимын системийг байгууллагын хэрэгцээнд.",
-          en: "Displays, lighting and meeting-room systems for organisations.",
+          mn: "Дэлгэц, хурлын танхимын системийг байгууллагын хэрэгцээнд.",
+          en: "Displays and meeting-room systems for organisations.",
         },
         children: [
           {
@@ -74,14 +74,6 @@ export const pages: PageNode[] = [
             summary: {
               mn: "LED дэлгэц, проекц, видео хана, мэдээллийн дэлгэцийн систем.",
               en: "LED screens, projection, video walls and information displays.",
-            },
-          },
-          {
-            slug: "lighting",
-            title: { mn: "Мэргэжлийн гэрэлтүүлгийн шийдэл", en: "Professional Lighting Solutions" },
-            summary: {
-              mn: "Тоглолт, театр, телевиз, кино болон корпоратив арга хэмжээний гэрэлтүүлэг.",
-              en: "Lighting for concerts, theatre, TV, film and corporate events.",
             },
           },
           {
@@ -204,7 +196,8 @@ export const studioOpen = false;
 export const redirects: Record<string, string[]> = {
   "solutions/proav/live-audio": ["solutions", "proav", "professional-audio"],
   "solutions/proav/audio-studio": ["solutions", "proav", "professional-audio"],
-  "solutions/proav/stage-studio-lighting": ["solutions", "corporate", "lighting"],
+  "solutions/proav/stage-studio-lighting": ["solutions", "corporate"],
+  "solutions/corporate/lighting": ["solutions", "corporate"],
   "solutions/corporate/pa-systems": ["solutions", "corporate", "conference-rooms"],
   "solutions/corporate/corporate-others": ["solutions", "corporate"],
   "solutions/consumer": ["solutions", "sennheiser-hearing"],
