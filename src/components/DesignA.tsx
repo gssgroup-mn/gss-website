@@ -80,7 +80,7 @@ export function BrandMarquee() {
 const SOLUTIONS: { key: SolutionKey; group: "PRO AV" | "CORPORATE"; name: string; path: string[]; img: string }[] = [
   { key: "broadcast", group: "PRO AV", name: "Broadcast and Film", path: ["solutions", "proav", "broadcast-video-production"], img: "/photos/sol-broadcast.webp" },
   { key: "audio", group: "PRO AV", name: "Professional Audio Solutions", path: ["solutions", "proav", "professional-audio"], img: "/photos/sol-audio.webp" },
-  { key: "display", group: "CORPORATE", name: "Visual Display Solutions", path: ["solutions", "corporate", "displays-led-projection"], img: "/photos/hero-stage.webp" },
+  { key: "display", group: "CORPORATE", name: "Visual Display Solutions", path: ["solutions", "corporate", "displays-led-projection"], img: "/profile/project-23-v2.jpg" },
   { key: "conference", group: "CORPORATE", name: "Conference Room Solutions", path: ["solutions", "corporate", "conference-rooms"], img: "/profile/project-22.jpg" },
 ];
 
