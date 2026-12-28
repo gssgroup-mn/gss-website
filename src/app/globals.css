@@ -677,3 +677,21 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   .sa .sa-blip { opacity: 0.8; }
 }
 
+/* ---------- Meeting-room planner blueprint (RoomBlueprint.tsx) ---------- */
+.rb .rb-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: rb-ripple 2.2s ease-out infinite;
+}
+@keyframes rb-ripple {
+  0% { transform: scale(0.25); opacity: 0.75; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.rb .rb-signal { animation: rb-signal 0.9s linear infinite; }
+@keyframes rb-signal { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) {
+  .rb .rb-ripple, .rb .rb-signal { animation: none; }
+  .rb .rb-ripple { opacity: 0.35; }
+}
+
