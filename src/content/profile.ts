@@ -411,6 +411,8 @@ export type Project = {
   customer?: Text;
   /** Leave out when the year is not known: the project then lists last, with no year shown. */
   year?: number;
+  /** Last year, for work that ran over more than one year (shown as 2021–2022). */
+  until?: number;
   place: Text;
   brands: string[];
   category: SolutionKey;
@@ -430,8 +432,7 @@ export const projects: Project[] = [
   { id: 9, name: { mn: "Гэрэлтүүлгийн систем нийлүүлэлт болон угсралт", en: "Supply and installation of a lighting system" }, customer: { mn: "Монголын үндэсний олон нийтийн радио, телевиз", en: "Mongolian National Broadcaster" }, year: 2017, place: UB, brands: ["Canara Lighting"], category: "lighting" },
   { id: 10, name: { mn: "Видео хана нийлүүлэлт болон угсралт", en: "Supply and installation of a video wall" }, customer: { mn: "Монголын Үндэсний Их Сургууль", en: "Mongolian National University" }, year: 2020, place: UB, brands: ["DDW"], category: "display" },
   { id: 11, name: { mn: "LED дэлгэц нийлүүлэлт болон угсралт", en: "Supply and installation of LED" }, customer: { mn: "Төрийн ордон", en: "Government Palace" }, year: 2020, place: UB, brands: ["DDW"], category: "display" },
-  { id: 12, name: { mn: "Студийн системийн шийдэл", en: "Broadcast system solution" }, customer: { mn: "Сентрал ТВ", en: "Central TV" }, year: 2021, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Clear-Com", "Sennheiser", "Canare", "Crestron"], category: "broadcast" },
-  { id: 13, name: { mn: "Студийн камер ба аудио систем", en: "Broadcast camera and audio system" }, customer: { mn: "Сентрал ТВ", en: "Central TV" }, year: 2022, place: UB, brands: ["Panasonic", "Turbosound", "Sound Devices", "Sennheiser"], category: "broadcast" },
+  { id: 12, name: { mn: "Студийн системийн шийдэл, камер ба аудио систем", en: "Broadcast system solution, camera and audio system" }, customer: { mn: "Сентрал ТВ", en: "Central TV" }, year: 2021, until: 2022, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Clear-Com", "Sennheiser", "Canare", "Crestron", "Turbosound", "Sound Devices"], category: "broadcast" },
   { id: 14, name: { mn: "Студийн камерын систем", en: "Studio camera system" }, customer: { mn: "Bloomberg TV Mongolia", en: "Bloomberg TV Mongolia" }, year: 2022, place: UB, brands: ["Fujifilm", "Panasonic"], category: "broadcast" },
   { id: 15, name: { mn: "3–8 давхрын дижитал үзэсгэлэнгийн аудио, видео систем", en: "Audio and visual systems for the digital exhibition on floors 3–8" }, customer: { mn: "Чингис хааны үндэсний музей", en: "Chinggis Khaan National Museum" }, year: 2022, place: UB, brands: ["Panasonic", "Watchout", "Holosonic"], category: "display" },
   { id: 16, name: { mn: "Студийн камерын тохиргоо ба аудио систем", en: "Studio camera setup and audio system" }, customer: { mn: "Улаанбаатар Бродкастинг Систем (UBS)", en: "Ulaanbaatar Broadcasting System" }, year: 2022, place: UB, brands: ["Blackmagic Design", "Midas", "Sennheiser"], category: "broadcast" },
@@ -462,6 +463,9 @@ export const events = [
 // Photos replaced after launch get a new file name, so browsers and the CDN don't keep showing the old one.
 const REPLACED = new Set(["project-23", "event-8-1"]);
 const named = (base: string) => `/profile/${base}${REPLACED.has(base) ? "-v2" : ""}.jpg`;
+/** The year as shown on a card: "2021–2022" for work over several years, "" when unknown. */
+export const projectYears = (p: Project) => (p.year ? (p.until ? `${p.year}–${p.until}` : `${p.year}`) : "");
+
 export const projectImage = (id: number) => named(`project-${String(id).padStart(2, "0")}`);
 export const eventImage = (id: number, n: 1 | 2 | 3) => named(`event-${id}-${n}`);
 

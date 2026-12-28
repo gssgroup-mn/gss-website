@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { contact, eventImage, events, office, projectImage, projects, showroom, solutionText, type SolutionKey } from "@/content/profile";
+import { contact, eventImage, events, office, projectImage, projects, projectYears, showroom, solutionText, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import InquiryForm from "@/components/InquiryForm";
 import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
@@ -69,7 +69,7 @@ function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
     <Link href={href(lang, ["projects"])} className="group block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={basePath + projectImage(p.id)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-xl object-cover" />
-      <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">{p.year}</p>
+      <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">{projectYears(p)}</p>
       <h3 className="text-[19px] font-semibold group-hover:text-accent">{p.customer?.[lang] ?? p.name[lang]}</h3>
       <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>
     </Link>

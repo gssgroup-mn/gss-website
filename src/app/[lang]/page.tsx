@@ -4,7 +4,7 @@ import ToolIcon from "@/components/ToolIcon";
 import { BrandLogo } from "@/components/BrandLogo";
 import { company, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { contact, projects, projectImage } from "@/content/profile";
+import { contact, projects, projectYears, projectImage } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import HeroSlider from "@/components/HeroSlider";
 import InquiryForm from "@/components/InquiryForm";
@@ -161,7 +161,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               <Link href={href(lang, ["projects"])} className="group block">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={basePath + projectImage(id)} alt="" loading="lazy" className="block aspect-video w-full rounded-xl object-cover" />
-                <p className="mt-4 text-[13px] font-semibold text-accent">{p.year}</p>
+                <p className="mt-4 text-[13px] font-semibold text-accent">{projectYears(p)}</p>
                 <h3 className="mt-1 text-[19px] font-semibold group-hover:text-accent">{p.customer?.[lang]}</h3>
                 <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>
               </Link>

@@ -5,7 +5,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
 import { useState } from "react";
 import type { Locale } from "@/content/site";
 import { basePath, t } from "@/lib/i18n";
-import { categoryLabel, projectImage, projects, type SolutionKey } from "@/content/profile";
+import { categoryLabel, projectImage, projectYears, projects, type SolutionKey } from "@/content/profile";
 
 // Design A projects list: category and year filters (years from 2015, when GSS was founded).
 // The first match is shown as the large featured card. No project counts are shown (by request).
@@ -17,7 +17,7 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
   const [year, setYear] = useState<number | "all">("all");
   const list = [...projects]
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.id - a.id)
-    .filter((p) => (cat === "all" || p.category === cat) && (year === "all" || p.year === year));
+    .filter((p) => (cat === "all" || p.category === cat) && (year === "all" || (p.year !== undefined && p.year <= year && year <= (p.until ?? p.year))));
   const [first, ...rest] = list;
   const label = (c: SolutionKey | "all") => (c === "all" ? (lang === "mn" ? "Бүгд" : "All") : t(categoryLabel[c], lang));
   const who = (p: (typeof projects)[number]) => p.customer?.[lang] ?? p.name[lang];
@@ -68,7 +68,7 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
             <img src={basePath + projectImage(first.id)} alt="" className="aspect-video w-full min-w-0 flex-[1_1_560px] object-cover" />
             <div className="min-w-0 flex-[1_1_380px] px-8 pb-8 md:py-8 md:pl-2">
               <p className="mb-2.5 text-[13px] font-semibold text-accent">
-                {first.year ? `${first.year} · ` : ""}{t(categoryLabel[first.category], lang)}
+                {first.year ? `${projectYears(first)} · ` : ""}{t(categoryLabel[first.category], lang)}
               </p>
               <h2 className="mb-2.5 text-[27px] font-semibold leading-tight">{who(first)}</h2>
               {first.customer && <p className="mb-4 text-[#b6c0cc]">{first.name[lang]}</p>}
@@ -83,7 +83,7 @@ export default function ProjectsA({ lang }: { lang: Locale }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={basePath + projectImage(p.id)} alt="" loading="lazy" className="block aspect-[16/10] w-full rounded-xl object-cover" />
               <p className="mb-1 mt-4 text-[13px] font-semibold text-accent">
-                {p.year ? `${p.year} · ` : ""}{t(categoryLabel[p.category], lang)}
+                {p.year ? `${projectYears(p)} · ` : ""}{t(categoryLabel[p.category], lang)}
               </p>
               <h3 className="text-[19px] font-semibold">{who(p)}</h3>
               {p.customer && <p className="mt-1 text-[15px] text-steel">{p.name[lang]}</p>}
