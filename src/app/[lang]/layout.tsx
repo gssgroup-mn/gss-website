@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: mn
       ? "Мэргэжлийн дуу, дүрс, өргөн нэвтрүүлэг, хурлын танхимын системийг нийлүүлж, суурилуулдаг."
       : "Supplier and integrator of professional audio, video, broadcast and meeting-room systems.",
-    icons: { icon: `${basePath}/favicon-gss-blue.svg` },
+    icons: { icon: `${basePath}/favicon-gss-logo.svg` },
     robots: isStaging ? { index: false, follow: false } : undefined,
   };
 }
