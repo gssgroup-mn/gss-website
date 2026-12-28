@@ -443,6 +443,7 @@ export const projects: Project[] = [
   { id: 23, name: { mn: "Дотор, гадна LED систем", en: "Indoor and outdoor LED system" }, customer: { mn: "Эко Кар Центр", en: "Eco Car" }, year: 2025, place: UB, brands: ["ITC"], category: "display" },
   { id: 24, name: { mn: "Видео систем", en: "Video system" }, customer: { mn: "Монгол Улсын Дээд шүүх", en: "Supreme Court of Mongolia" }, year: 2025, place: UB, brands: ["Blackmagic Design"], category: "broadcast" },
   { id: 25, name: { mn: "Э-спортын нэвтрүүлгийн систем", en: "E-sport broadcast system" }, customer: { mn: "ESN телевиз", en: "ESN Television" }, year: 2025, place: UB, brands: ["Blackmagic Design", "Sennheiser", "Clear-Com"], category: "broadcast" },
+  { id: 26, name: { mn: "Тайзны гэрэлтүүлэг, дотоод гэрэлтүүлэг болон дуу, дүрсний системийн шийдэл, гүйцэтгэл (GL events-тэй хамтран)", en: "Stage lighting, interior lighting and audio-visual systems, design to delivery (with GL events)" }, customer: { mn: "COP17 | Blue Zone – Action Dome", en: "COP17 | Blue Zone – Action Dome" }, year: 2026, place: UB, brands: [], category: "lighting" },
 ];
 
 export const events = [
