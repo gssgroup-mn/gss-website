@@ -98,6 +98,8 @@ export type Milestone = {
   items: Text[];
   /** "group" = Global Telecom / Global Negdel before GSS; "gss" = GSS from 2015 */
   era: "group" | "gss";
+  /** Optional photo shown at the top of the card (path under public/). */
+  img?: string;
 };
 
 /**
@@ -269,6 +271,18 @@ export const history: Milestone[] = [
     title: { mn: "GSS 10 ЖИЛИЙН ОЙ", en: "GSS 10TH ANNIVERSARY" },
     items: [
       { mn: "GSS 10 жилийн ой", en: "GSS celebrated its 10th anniversary." },
+    ],
+  },
+  {
+    year: "2026",
+    era: "gss",
+    img: "/photos/history-cop17.webp",
+    title: { mn: "COP17 | BLUE ZONE – ACTION DOME", en: "COP17 | BLUE ZONE – ACTION DOME" },
+    items: [
+      {
+        mn: "COP17-ийн Blue Zone дахь Action Dome-ийн тайзны гэрэлтүүлэг, дотоод гэрэлтүүлэг болон дуу, дүрсний системийн шийдэл, гүйцэтгэлд GL events-тэй хамтран ажиллаж байна.",
+        en: "Working with GL events on the stage lighting, interior lighting and audio-visual systems for the Action Dome in the COP17 Blue Zone, from design to delivery.",
+      },
     ],
   },
 ];
