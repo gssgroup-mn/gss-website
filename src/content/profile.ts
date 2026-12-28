@@ -446,7 +446,7 @@ export const projects: Project[] = [
   { id: 24, name: { mn: "Видео систем", en: "Video system" }, customer: { mn: "Монгол Улсын Дээд шүүх", en: "Supreme Court of Mongolia" }, year: 2025, place: UB, brands: ["Blackmagic Design"], category: "broadcast" },
   { id: 25, name: { mn: "И-спорт нэвтрүүлгийн систем", en: "E-sport broadcast system" }, customer: { mn: "ESN телевиз", en: "ESN Television" }, year: 2025, place: UB, brands: ["Blackmagic Design", "Sennheiser", "Clear-Com"], category: "broadcast" },
   { id: 26, name: { mn: "Тайзны гэрэлтүүлэг, дотоод гэрэлтүүлэг болон дуу, дүрсний системийн шийдэл, гүйцэтгэл (GL events-тэй хамтран)", en: "Stage lighting, interior lighting and audio-visual systems, design to delivery (with GL events)" }, customer: { mn: "COP17 | Blue Zone – Action Dome", en: "COP17 | Blue Zone – Action Dome" }, year: 2026, place: UB, brands: [], category: "lighting" },
-  { id: 27, name: { mn: "ФМ радиогийн тоног төхөөрөмж нийлүүлэлт", en: "Supply of FM radio equipment" }, place: UB, brands: [], category: "broadcast" },
+  { id: 27, name: { mn: "Радио студийн систем", en: "Radio studio system" }, customer: { mn: "92.5 ФМ", en: "92.5 FM" }, year: 2025, place: UB, brands: [], category: "broadcast" },
 ];
 
 export const events = [
