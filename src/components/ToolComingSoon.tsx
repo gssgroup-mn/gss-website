@@ -3,6 +3,7 @@ import type { Locale } from "@/content/site";
 import { soonLabel, tools, toolsLabel } from "@/content/tools";
 import { href, t } from "@/lib/i18n";
 import { Crumbs, wrap } from "@/components/DesignA";
+import RoomBlueprint from "@/components/RoomBlueprint";
 
 // "Coming soon" for a planning tool that is not built yet, drawn as an engineering blueprint:
 // a grid background and a line drawing of what the tool will plan.
@@ -22,39 +23,6 @@ const L = {
 
 const C = "#7cc6ff";
 const label = { fill: C, stroke: "none", fontSize: 13, fontFamily: "var(--font-sans)" } as const;
-
-function RoomDrawing({ lang }: { lang: Locale }) {
-  const mn = lang === "mn";
-  return (
-    <svg viewBox="40 20 680 590" fill="none" stroke={C} strokeWidth="1.6" className="h-auto w-full" aria-hidden="true">
-      <rect x="80" y="90" width="540" height="420" strokeWidth="2.4" />
-      <rect x="230" y="60" width="240" height="14" fill="rgb(124 198 255 / .25)" />
-      <text x="350" y="50" textAnchor="middle" {...label}>{mn ? "LED / ДЭЛГЭЦ 4.0 м" : "LED / DISPLAY 4.0 m"}</text>
-      <rect x="210" y="230" width="280" height="130" rx="65" />
-      <g fill="rgb(124 198 255 / .15)">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <g key={i}>
-            <circle cx={240 + i * 55} cy="205" r="14" />
-            <circle cx={240 + i * 55} cy="385" r="14" />
-          </g>
-        ))}
-        <circle cx="185" cy="295" r="14" />
-        <circle cx="515" cy="295" r="14" />
-      </g>
-      <path d="M350 76 L250 220 M350 76 L450 220" strokeDasharray="5 6" opacity=".7" />
-      <circle cx="350" cy="295" r="10" />
-      <circle cx="350" cy="295" r="30" strokeDasharray="3 5" />
-      <circle cx="350" cy="295" r="55" strokeDasharray="3 7" opacity=".6" />
-      <path d="M600 110l-30 22" />
-      <circle cx="604" cy="106" r="8" />
-      <text x="548" y="152" {...label} fontSize={12}>{mn ? "PTZ камер" : "PTZ camera"}</text>
-      <path d="M80 560H620M80 552v16M620 552v16" />
-      <text x="350" y="585" textAnchor="middle" {...label} fontSize={14}>8.4 {mn ? "м" : "m"}</text>
-      <path d="M650 90V510M642 90h16M642 510h16" />
-      <text x="672" y="300" {...label} fontSize={14} transform="rotate(90 672 300)">6.2 {mn ? "м" : "m"}</text>
-    </svg>
-  );
-}
 
 function ProjectorDrawing({ lang }: { lang: Locale }) {
   const mn = lang === "mn";
@@ -130,7 +98,7 @@ export default function ToolComingSoon({ lang, slug }: { lang: Locale; slug: str
             </Link>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[680px]">{slug === "projector-calculator" ? <ProjectorDrawing lang={lang} /> : <RoomDrawing lang={lang} />}</div>
+        <div className="mx-auto w-full max-w-[680px]">{slug === "projector-calculator" ? <ProjectorDrawing lang={lang} /> : <RoomBlueprint lang={lang} />}</div>
       </div>
     </section>
   );
