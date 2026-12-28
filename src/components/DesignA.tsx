@@ -199,7 +199,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
         <div className={`${wrap} relative pb-8 md:pb-7`}>
           <Crumbs lang={lang} items={[{ label: { mn: "Бидний тухай", en: "About us" } }]} />
           <h1 className="max-w-[900px] text-[34px] font-semibold leading-[1.12] md:text-[47px]">
-            {lang === "mn" ? "2015 оноос мэргэжлийн дуу, дүрсний цогц шийдлийг хүргэж байна" : "Delivering complete audio-visual solutions since 2015"}
+            {lang === "mn" ? "2015 оноос хойш мэргэжлийн дуу, дүрсний технологийн цогц шийдлийг санал болгож байна." : "Offering complete professional audio-visual technology solutions since 2015."}
           </h1>
         </div>
       </section>

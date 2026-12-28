@@ -1,195 +1,178 @@
-// Animated line art for the four "how we work" cards (classes and keyframes: .sa-* in globals.css).
-// 0 radar sonar · 1 isometric blueprint · 2 audio spectrum & waves · 3 shield rings with a pulse line.
-// All drawn in a 200×160 box; each has its own glow filter id so the four can share a page.
+// Animated flat-gradient icons for the four "how we work" cards (deep navy + cyan).
+// 0 puzzle + magnifying glass · 1 blueprint + lightbulb · 2 server rack + plug + check badge · 3 support headset + heartbeat.
+// Each plays its move, holds for about 3 s and loops. Keyframes: .si-* in globals.css (paused off screen and for
+// visitors who prefer less motion). Drawn in a 200×160 box; gradient ids are per icon so all four share a page.
 
-function Glow({ id, color, blur = 2.4 }: { id: string; color: string; blur?: number }) {
-  return (
-    <filter id={id} x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation={blur} result="b" />
-      <feFlood floodColor={color} floodOpacity="0.75" />
-      <feComposite in2="b" operator="in" result="g" />
-      <feMerge>
-        <feMergeNode in="g" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  );
-}
+const NAVY = "#0E2A4F";
+const NAVY2 = "#1D4F8C";
+const CYAN = "#22D3EE";
+const CYAN2 = "#67E8F9";
 
-function Radar({ c }: { c: string }) {
+function Defs({ id }: { id: string }) {
   return (
     <>
-      <defs>
-        <Glow id="sa-g0" color={c} />
-        <linearGradient id="sa-sweep" x1="1" y1="1" x2="0.2" y2="0">
-          <stop offset="0" stopColor={c} stopOpacity="0.85" />
-          <stop offset="1" stopColor={c} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <circle cx="100" cy="80" r="62" fill={c} fillOpacity="0.12" />
-      <g stroke={c} fill="none">
-        {[22, 42, 62].map((r) => (
-          <circle key={r} cx="100" cy="80" r={r} strokeOpacity="0.6" strokeWidth="1.4" />
-        ))}
-        <path d="M38 80h124M100 18v124" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="2 4" />
-        {Array.from({ length: 24 }, (_, i) => {
-          const a = (i * Math.PI) / 12;
-          const r1 = i % 6 === 0 ? 56 : 59;
-          return (
-            <line key={i} x1={100 + Math.cos(a) * r1} y1={80 + Math.sin(a) * r1} x2={100 + Math.cos(a) * 62} y2={80 + Math.sin(a) * 62} strokeOpacity="0.85" strokeWidth="1.4" />
-          );
-        })}
-      </g>
-      {/* Outward ripples */}
-      <circle className="sa-ripple" cx="100" cy="80" r="62" fill="none" stroke={c} strokeWidth="2.2" />
-      <circle className="sa-ripple sa-d2" cx="100" cy="80" r="62" fill="none" stroke={c} strokeWidth="2.2" />
-      {/* Rotating sweep: a 70° wedge with its bright leading edge */}
-      <g className="sa-spin" style={{ transformOrigin: "100px 80px" }}>
-        <path d="M100 80 L162 80 A62 62 0 0 0 121.2 21.7 Z" fill="url(#sa-sweep)" />
-        <line x1="100" y1="80" x2="162" y2="80" stroke={c} strokeWidth="2.6" filter="url(#sa-g0)" />
-      </g>
-      {/* Target blips */}
-      <g fill={c} filter="url(#sa-g0)">
-        <circle className="sa-blip" cx="134" cy="54" r="3.6" />
-        <circle className="sa-blip sa-d1" cx="72" cy="104" r="3.2" />
-        <circle className="sa-blip sa-d2" cx="122" cy="118" r="3" />
-        <circle className="sa-blip sa-d3" cx="66" cy="50" r="2.8" />
-      </g>
-      <circle cx="100" cy="80" r="4.2" fill={c} filter="url(#sa-g0)" />
+      <linearGradient id={`${id}-navy`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={NAVY2} />
+        <stop offset="1" stopColor={NAVY} />
+      </linearGradient>
+      <linearGradient id={`${id}-cyan`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={CYAN2} />
+        <stop offset="1" stopColor="#0EA5E9" />
+      </linearGradient>
+      <radialGradient id={`${id}-glow`}>
+        <stop offset="0" stopColor={CYAN2} stopOpacity="0.85" />
+        <stop offset="1" stopColor={CYAN} stopOpacity="0" />
+      </radialGradient>
     </>
   );
 }
 
-function Blueprint({ c }: { c: string }) {
-  // Isometric rack: top face, sides and two shelves, plus a linked smaller unit.
-  const lines = [
-    "M100 22 L140 44 L100 66 L60 44 Z",
-    "M60 44 V104 L100 126 V66",
-    "M140 44 V104 L100 126",
-    "M60 64 L100 86 L140 64",
-    "M60 84 L100 106 L140 84",
-    "M150 98 L172 110 L150 122 L128 110 Z",
-    "M128 110 V128 L150 140 L172 128 V110",
-    "M140 74 C150 80 152 90 150 98",
-  ];
-  const nodes: [number, number][] = [
-    [100, 22],
-    [140, 44],
-    [60, 104],
-    [100, 126],
-    [172, 110],
-  ];
+// Puzzle piece: a 36×36 square with a knob (or socket) on its right and bottom sides.
+function piece(x: number, y: number, knobR: boolean, knobB: boolean) {
+  const s = 36;
+  const right = knobR ? `L${x + s} ${y + 12} a6 6 0 1 1 0 12` : `L${x + s} ${y + 12} a6 6 0 1 0 0 12`;
+  const bottom = knobB ? `L${x + 24} ${y + s} a6 6 0 1 1 -12 0` : `L${x + 24} ${y + s} a6 6 0 1 0 -12 0`;
+  return `M${x} ${y} H${x + s} ${right} L${x + s} ${y + s} ${bottom} L${x} ${y + s} Z`;
+}
+
+function Puzzle() {
   return (
     <>
       <defs>
-        <Glow id="sa-g1" color={c} blur={2} />
-        <pattern id="sa-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-          <path d="M10 0H0V10" fill="none" stroke={c} strokeOpacity="0.3" strokeWidth="0.7" />
-        </pattern>
+        <Defs id="i0" />
       </defs>
-      <rect x="10" y="6" width="180" height="148" fill="url(#sa-grid)" rx="6" />
-      <path d="M100 22 L140 44 L100 66 L60 44 Z" fill={c} fillOpacity="0.22" />
-      <path d="M60 44 V104 L100 126 V66 Z" fill={c} fillOpacity="0.1" />
-      <g fill="none" stroke={c} strokeWidth="2.3" strokeLinejoin="round" filter="url(#sa-g1)">
-        {lines.map((d, i) => (
-          <path key={i} d={d} pathLength={1} className="sa-draw" style={{ animationDelay: `${i * 0.25}s` }} />
-        ))}
+      <g stroke="#0B1F3A" strokeWidth="1.5" strokeLinejoin="round">
+        <path d={piece(58, 42, true, true)} fill="url(#i0-navy)" />
+        <path d={piece(58, 84, true, false)} fill="url(#i0-cyan)" />
+        <path d={piece(100, 84, false, false)} fill="url(#i0-navy)" />
+        {/* the detached top-right piece floats into its slot */}
+        <g className="si-piece">
+          <path d={piece(100, 42, false, true)} fill="url(#i0-cyan)" />
+        </g>
       </g>
-      {/* Dimension line */}
-      <g stroke={c} strokeWidth="1.4" strokeOpacity="0.9">
-        <path d="M54 48 L54 108 M50 48h8 M50 108h8" />
-        <path d="M44 112 L96 140" strokeDasharray="2 3" strokeOpacity="0.7" />
+      {/* magnifying glass searching over the puzzle */}
+      <g className="si-glass">
+        <circle cx="128" cy="78" r="24" fill="url(#i0-glow)" opacity="0.35" />
+        <circle cx="128" cy="78" r="18" fill="rgb(103 232 249 / .18)" stroke={NAVY} strokeWidth="5" />
+        <path d="M120 70a11 11 0 0 1 9-5" stroke="#fff" strokeOpacity="0.8" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+        <path d="M141 91l14 14" stroke={NAVY} strokeWidth="8" strokeLinecap="round" />
+        <path d="M143 93l10 10" stroke={CYAN} strokeWidth="2.5" strokeLinecap="round" />
       </g>
-      {/* Laser measuring rings on the nodes */}
-      {nodes.map(([x, y], i) => (
+    </>
+  );
+}
+
+function Blueprint() {
+  return (
+    <>
+      <defs>
+        <Defs id="i1" />
+        <clipPath id="i1-sheet">
+          <rect x="44" y="82" width="122" height="62" rx="4" />
+        </clipPath>
+      </defs>
+      {/* unrolled blueprint with its roll on the left */}
+      <g className="si-sheet">
+        <rect x="44" y="82" width="122" height="62" rx="4" fill="url(#i1-navy)" />
+        <g clipPath="url(#i1-sheet)" stroke={CYAN2} strokeOpacity="0.35" strokeWidth="1">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={`v${i}`} d={`M${54 + i * 10} 82v62`} />
+          ))}
+          {Array.from({ length: 6 }, (_, i) => (
+            <path key={`h${i}`} d={`M44 ${90 + i * 10}h122`} />
+          ))}
+        </g>
+        <path d="M70 128V100h34v28M104 112h32v16" stroke={CYAN} strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+        <circle cx="136" cy="100" r="5" stroke={CYAN} strokeWidth="2" fill="none" />
+      </g>
+      <rect x="36" y="78" width="14" height="70" rx="7" fill="url(#i1-cyan)" stroke={NAVY} strokeWidth="1.5" />
+      {/* lightbulb with rays */}
+      <g>
+        <circle cx="105" cy="46" r="30" fill="url(#i1-glow)" className="si-bulb-glow" />
+        <g stroke={CYAN} strokeWidth="2.6" strokeLinecap="round" className="si-rays">
+          {[-60, -30, 0, 30, 60].map((a) => {
+            const t = ((a - 90) * Math.PI) / 180;
+            return <path key={a} d={`M${(105 + Math.cos(t) * 26).toFixed(1)} ${(46 + Math.sin(t) * 26).toFixed(1)}L${(105 + Math.cos(t) * 34).toFixed(1)} ${(46 + Math.sin(t) * 34).toFixed(1)}`} />;
+          })}
+        </g>
+        <path d="M105 28a16 16 0 0 0-9 29c2 1.5 3 4 3 6h12c0-2 1-4.5 3-6a16 16 0 0 0-9-29Z" fill="url(#i1-cyan)" stroke={NAVY} strokeWidth="1.8" className="si-bulb-glass" />
+        <path d="M99 66h12M100 70h10" stroke={NAVY} strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </>
+  );
+}
+
+function Server() {
+  return (
+    <>
+      <defs>
+        <Defs id="i2" />
+      </defs>
+      {/* server rack */}
+      <rect x="48" y="44" width="62" height="96" rx="6" fill="url(#i2-navy)" />
+      {[0, 1, 2].map((i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="3.4" fill={c} filter="url(#sa-g1)" />
-          <circle className="sa-ping" cx={x} cy={y} r="9" fill="none" stroke={c} strokeWidth="1.8" style={{ animationDelay: `${i * 0.55}s`, transformOrigin: `${x}px ${y}px` }} />
+          <rect x="56" y={54 + i * 28} width="46" height="20" rx="3" fill="#163C6B" stroke={CYAN} strokeOpacity="0.35" />
+          <circle cx="64" cy={64 + i * 28} r="2.6" fill={CYAN} className="si-led" style={{ animationDelay: `${i * 0.3}s` }} />
+          <path d={`M72 ${64 + i * 28}h22`} stroke={CYAN2} strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
         </g>
       ))}
+      {/* port on the right side */}
+      <rect x="106" y="98" width="8" height="16" rx="2" fill="#0B1F3A" stroke={CYAN} strokeWidth="1.4" />
+      {/* plug sliding into the port */}
+      <g className="si-plug">
+        <path d="M113 102h-6M113 110h-6" stroke={CYAN2} strokeWidth="2.6" strokeLinecap="round" />
+        <rect x="113" y="96" width="22" height="20" rx="4" fill="url(#i2-cyan)" stroke={NAVY} strokeWidth="1.5" />
+        <path d="M135 106c14 0 18 8 30 8" stroke={NAVY2} strokeWidth="4" strokeLinecap="round" fill="none" />
+      </g>
+      {/* check badge pops in */}
+      <g className="si-check">
+        <circle cx="140" cy="54" r="22" fill="url(#i2-glow)" opacity="0.6" />
+        <circle cx="140" cy="54" r="15" fill="url(#i2-cyan)" stroke={NAVY} strokeWidth="1.8" />
+        <path d="M133 54l5 5 9-10" stroke={NAVY} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
     </>
   );
 }
 
-function Spectrum({ c }: { c: string }) {
-  const bars = Array.from({ length: 18 }, (_, i) => i);
-  const wave = (amp: number, len: number) => {
-    let d = "M0 80";
-    for (let x = 0; x <= 400; x += len / 2) d += ` Q${x + len / 4} ${80 - amp * (Math.round(x / (len / 2)) % 2 ? -1 : 1)} ${x + len / 2} 80`;
-    return d;
-  };
+function Headset() {
+  const beat = "M74 92h12l5-9 6 18 7-28 6 24 4-5h12";
   return (
     <>
       <defs>
-        <Glow id="sa-g2" color={c} blur={2.2} />
-        <linearGradient id="sa-bar" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor={c} stopOpacity="0.55" />
-          <stop offset="1" stopColor={c} stopOpacity="1" />
+        <Defs id="i3" />
+        <linearGradient id="i3-beat" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#F97316" />
+          <stop offset="1" stopColor="#EF4444" />
         </linearGradient>
-        <clipPath id="sa-clip2">
-          <rect x="10" y="10" width="180" height="140" rx="6" />
-        </clipPath>
       </defs>
-      <path d="M12 136h176" stroke={c} strokeOpacity="0.7" strokeWidth="1.4" />
-      <g filter="url(#sa-g2)">
-        {bars.map((i) => (
-          <rect
-            key={i}
-            className="sa-bar"
-            x={16 + i * 9.6}
-            y="44"
-            width="5.4"
-            height="92"
-            rx="2.4"
-            fill="url(#sa-bar)"
-            style={{ animationDelay: `${-((i * 37) % 11) / 10}s`, animationDuration: `${0.9 + ((i * 13) % 7) / 10}s` }}
-          />
-        ))}
+      {/* two refresh arrows turning clockwise */}
+      <g className="si-arrows" stroke={CYAN} strokeWidth="3.4" strokeLinecap="round" fill="none">
+        <path d="M100 22a58 58 0 0 1 54 37" />
+        <path d="M100 138a58 58 0 0 1-54-37" />
+        <path d="M156 47l-2 12-11-5" strokeLinejoin="round" />
+        <path d="M44 113l2-12 11 5" strokeLinejoin="round" />
       </g>
-      <g clipPath="url(#sa-clip2)" fill="none" strokeLinecap="round">
-        <path className="sa-wave" style={{ "--shift": "-160px" } as React.CSSProperties} d={wave(22, 80)} stroke={c} strokeWidth="2.8" filter="url(#sa-g2)" />
-        <g transform="translate(0 -8)">
-          <path className="sa-wave sa-slow" style={{ "--shift": "-168px" } as React.CSSProperties} d={wave(14, 56)} stroke="#9b7bff" strokeWidth="1.8" strokeOpacity="1" />
-        </g>
-      </g>
+      {/* headset */}
+      <path d="M66 90V80a34 34 0 0 1 68 0v10" stroke="url(#i3-navy)" strokeWidth="7" strokeLinecap="round" fill="none" />
+      <rect x="56" y="82" width="18" height="30" rx="8" fill="url(#i3-navy)" />
+      <rect x="126" y="82" width="18" height="30" rx="8" fill="url(#i3-navy)" />
+      <path d="M135 112c0 12-10 18-24 18" stroke={NAVY2} strokeWidth="3.5" strokeLinecap="round" fill="none" />
+      <rect x="100" y="125" width="12" height="9" rx="4.5" fill="url(#i3-cyan)" />
+      {/* heartbeat inside */}
+      <path d={beat} stroke="url(#i3-beat)" strokeOpacity="0.25" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={beat} pathLength={1} className="si-beat" stroke="url(#i3-beat)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </>
   );
 }
 
-function Shield({ c }: { c: string }) {
-  const ecg = "M44 82 H70 L76 74 L82 82 H88 L94 54 L102 108 L109 70 L114 82 H124 L130 76 L136 82 H156";
+export default function StepArt({ i }: { i: number; color?: string }) {
   return (
-    <>
-      <defs>
-        <Glow id="sa-g3" color={c} blur={2.4} />
-        <clipPath id="sa-clip3">
-          <circle cx="100" cy="80" r="44" />
-        </clipPath>
-      </defs>
-      <circle cx="100" cy="80" r="66" fill="none" stroke={c} strokeOpacity="0.25" strokeWidth="9" />
-      <circle cx="100" cy="80" r="44" fill={c} fillOpacity="0.14" />
-      <g className="sa-spin-slow" style={{ transformOrigin: "100px 80px" }}>
-        <circle cx="100" cy="80" r="64" fill="none" stroke={c} strokeWidth="2.6" strokeDasharray="14 8 3 8" strokeOpacity="1" filter="url(#sa-g3)" />
-      </g>
-      <g className="sa-spin-rev" style={{ transformOrigin: "100px 80px" }}>
-        <circle cx="100" cy="80" r="52" fill="none" stroke={c} strokeWidth="1.8" strokeDasharray="2 6" strokeOpacity="1" />
-        <path d="M100 26 v6 M100 128 v6 M46 80 h6 M148 80 h6" stroke={c} strokeWidth="2.4" />
-      </g>
-      <g clipPath="url(#sa-clip3)" fill="none" strokeLinejoin="round" strokeLinecap="round">
-        <path d={ecg} stroke={c} strokeOpacity="0.45" strokeWidth="1.8" />
-        <path d={ecg} pathLength={1} className="sa-pulse" stroke={c} strokeWidth="3" filter="url(#sa-g3)" />
-      </g>
-    </>
-  );
-}
-
-export default function StepArt({ i, color }: { i: number; color: string }) {
-  return (
-    <svg viewBox="0 0 200 160" className="sa h-full w-full overflow-visible" aria-hidden="true">
-      {i === 0 && <Radar c={color} />}
-      {i === 1 && <Blueprint c={color} />}
-      {i === 2 && <Spectrum c={color} />}
-      {i === 3 && <Shield c={color} />}
+    <svg viewBox="0 0 200 160" className="si h-full w-full overflow-visible" aria-hidden="true">
+      {i === 0 && <Puzzle />}
+      {i === 1 && <Blueprint />}
+      {i === 2 && <Server />}
+      {i === 3 && <Headset />}
     </svg>
   );
 }
