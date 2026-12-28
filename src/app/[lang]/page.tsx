@@ -41,7 +41,6 @@ const SOL: { group: string; path: string[]; title: string; d: Text; img: string;
   { group: "PRO AV", path: ["solutions", "proav", "broadcast-video-production"], title: "Broadcast and Film", d: { mn: "Телевиз, студи, кино үйлдвэрлэлийн мэргэжлийн тоног төхөөрөмж ба систем", en: "Professional equipment and systems for TV, studios and film" }, img: "/photos/sol-broadcast.webp", big: true },
   { group: "PRO AV", path: ["solutions", "proav", "professional-audio"], title: "Professional Audio Solutions", d: { mn: "Спикер систем, микрофон, студийн тоног төхөөрөмж", en: "Speaker systems, microphones and studio equipment" }, img: "/photos/sol-audio.webp", big: true },
   { group: "CORPORATE", path: ["solutions", "corporate", "displays-led-projection"], title: "Visual Display Solutions", d: { mn: "LED дэлгэц, проекц, мэдээллийн дэлгэц", en: "LED screens, projection and signage" }, img: "/photos/hero-stage.webp" },
-  { group: "CORPORATE", path: ["solutions", "corporate", "lighting"], title: "Professional Lighting Solutions", d: { mn: "Концерт, театр, студи, кино зураг авалтын гэрэлтүүлэг", en: "Lighting for concerts, theatre, studios and film" }, img: "/photos/sol-lighting.webp" },
   { group: "CORPORATE", path: ["solutions", "corporate", "conference-rooms"], title: "Conference Room Solutions", d: { mn: "Хурлын өрөө, дуу өсгөлт, зарлан мэдээлэх систем", en: "Meeting rooms, sound reinforcement and public address" }, img: "/photos/sol-conference.webp" },
 ];
 
