@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/content/site";
-import { t } from "@/lib/i18n";
+import { basePath, t } from "@/lib/i18n";
 import { history } from "@/content/profile";
 
 const COLORS = ["#3aa8ff", "#2fc4d3", "#2fd3a0", "#9b7bff", "#c77bff", "#ffb04a"];
@@ -97,7 +97,11 @@ export default function HistoryRow({ lang, heading }: { lang: Locale; heading: R
                   <div className="relative h-[18px] w-[18px] rounded-full border-[3px] bg-[#07090d]" style={{ borderColor: c, boxShadow: `0 0 0 6px ${c}22, 0 0 18px ${c}88` }} />
                 </div>
                 <div className="relative min-h-[150px] flex-1 overflow-hidden rounded-2xl border border-line bg-surface px-5 py-5">
-                  <div className="absolute left-0 right-0 top-0 h-[3px]" style={{ background: c }} aria-hidden="true" />
+                  <div className="absolute left-0 right-0 top-0 z-10 h-[3px]" style={{ background: c }} aria-hidden="true" />
+                  {h.img && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={basePath + h.img} alt={t(h.title, lang)} loading="lazy" className="-mx-5 -mt-5 mb-4 aspect-[2/1] w-[calc(100%+2.5rem)] max-w-none object-cover" />
+                  )}
                   <div className="mb-1.5 font-display text-[15px] font-semibold tracking-[0.04em]">{t(h.title, lang)}</div>
                   <div className="text-sm leading-relaxed text-steel">{h.items.map((x) => t(x, lang)).join(" ")}</div>
                 </div>
