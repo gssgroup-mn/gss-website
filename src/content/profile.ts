@@ -461,7 +461,7 @@ export const events = [
 ];
 
 // Photos replaced after launch get a new file name, so browsers and the CDN don't keep showing the old one.
-const REPLACED = new Set(["project-23", "event-8-1"]);
+const REPLACED = new Set(["project-15", "project-23", "event-8-1"]);
 const named = (base: string) => `/profile/${base}${REPLACED.has(base) ? "-v2" : ""}.jpg`;
 /** The year as shown on a card: "2021–2022" for work over several years, "" when unknown. */
 export const projectYears = (p: Project) => (p.year ? (p.until ? `${p.year}–${p.until}` : `${p.year}`) : "");
