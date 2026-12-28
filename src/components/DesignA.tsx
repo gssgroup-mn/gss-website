@@ -2,10 +2,11 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
-import { approach, approachLead, companyIntro, history, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
+import { approach, approachLead, companyIntro, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
 import { brandGroups } from "@/content/brands";
 import { Reveal, RevealGroup, RevealItem } from "@/components/MotionPrimitives";
 import StepCards from "@/components/StepCards";
+import HistoryRow from "@/components/HistoryRow";
 import { sennheiserCategories, sennheiserIntro, shopUrl } from "@/content/sennheiser";
 import InquiryForm from "@/components/InquiryForm";
 import SennheiserShowcase from "@/components/SennheiserShowcase";
@@ -185,10 +186,8 @@ export function SolutionsPage({ lang }: { lang: Locale }) {
 
 /* ------------------------------------------------------------------ About */
 
-const TL_COLORS = ["#3aa8ff", "#2fc4d3", "#2fd3a0", "#9b7bff", "#c77bff", "#ffb04a"];
 
 export function AboutPage({ lang }: { lang: Locale }) {
-  const gss = history.filter((h) => parseInt(h.year, 10) >= 2015 && h.era === "gss");
   return (
     <>
       <section className="relative -mt-px flex min-h-[520px] items-end md:min-h-[640px]">
@@ -251,33 +250,18 @@ export function AboutPage({ lang }: { lang: Locale }) {
       </section>
 
       <section className="border-t border-line">
-        <div className="mx-auto w-full max-w-[70rem] px-5 pb-10 pt-20 md:px-8">
+        <div className={`${wrap} pb-10 pt-20`}>
           <Reveal>
-            <p className="mb-3.5 text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{lang === "mn" ? "Бидний түүх" : "Our story"}</p>
-            <h2 className="mb-14 text-center text-[28px] font-semibold md:text-[33px]">2015–2025</h2>
+            <HistoryRow
+              lang={lang}
+              heading={
+                <>
+                  <p className="mb-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-accent">{lang === "mn" ? "Бидний түүх" : "Our story"}</p>
+                  <h2 className="text-[28px] font-semibold md:text-[33px]">1991–2026</h2>
+                </>
+              }
+            />
           </Reveal>
-          <div className="tl">
-            <div className="tl-line" aria-hidden="true" />
-            <ol>
-              {gss.map((h, i) => {
-                const c = TL_COLORS[Math.min(TL_COLORS.length - 1, Math.floor((i * TL_COLORS.length) / gss.length))];
-                const left = i % 2 === 0;
-                return (
-                  <Reveal as="li" key={`${h.year}-${h.title.en}`} className="tl-row">
-                    <div className={`${left ? "tl-l" : "tl-r"} relative overflow-hidden rounded-2xl border border-line bg-surface px-6 py-[22px]`}>
-                      <div className="absolute bottom-0 top-0 w-[3px]" style={{ background: c, [left ? "right" : "left"]: 0 }} aria-hidden="true" />
-                      <div className="font-display text-[28px] font-semibold leading-tight" style={{ color: c }}>
-                        {h.year.replace(", ", "–")}
-                      </div>
-                      <div className="mb-1.5 mt-2 font-display text-[15px] font-semibold tracking-[0.04em]">{t(h.title, lang)}</div>
-                      <div className="text-sm leading-relaxed text-steel">{h.items.map((x) => t(x, lang)).join(" ")}</div>
-                    </div>
-                    <div className="tl-dot h-[18px] w-[18px] rounded-full border-[3px] bg-[#07090d]" style={{ borderColor: c, boxShadow: `0 0 0 6px ${c}22, 0 0 18px ${c}88` }} aria-hidden="true" />
-                  </Reveal>
-                );
-              })}
-            </ol>
-          </div>
         </div>
       </section>
 

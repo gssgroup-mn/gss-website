@@ -728,3 +728,7 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   .pb .pb-flow, .pb .pb-axis, .pb .pb-breathe { animation: none; }
 }
 
+
+/* About history row: sideways scroller without a visible scrollbar (arrows and the progress bar show position) */
+.hr-row { scrollbar-width: none; }
+.hr-row::-webkit-scrollbar { display: none; }
