@@ -95,7 +95,7 @@ export function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
       />
       <div className="p-5">
         <p className="text-sm text-steel">
-          {p.year}, {p.place[lang]}
+          {p.year ? `${p.year}, ` : ""}{p.place[lang]}
         </p>
         <p className="mt-1 font-bold text-ink">{(p.customer ?? customerPending)[lang]}</p>
         <p className="mt-1 text-sm text-steel">{p.name[lang]}</p>
@@ -107,7 +107,7 @@ export function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
 /** Profile text, brands and related projects for a solution page. */
 export function SolutionProfile({ k, lang }: { k: SolutionKey; lang: Locale }) {
   const s = solutionText[k];
-  const related = projects.filter((p) => p.category === k).sort((a, b) => b.year - a.year);
+  const related = projects.filter((p) => p.category === k).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   return (
     <section className="container-site py-12 md:py-14">
       <div className="grid gap-10 md:grid-cols-12">

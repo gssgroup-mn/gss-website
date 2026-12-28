@@ -81,7 +81,7 @@ function ProjectCard({ id, lang }: { id: number; lang: Locale }) {
 export function SolutionDetailPage({ k, lang }: { k: SolutionKey; lang: Locale }) {
   const s = SOL[k];
   const txt = solutionText[k];
-  const related = projects.filter((p) => p.category === k).sort((a, b) => b.year - a.year);
+  const related = projects.filter((p) => p.category === k).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   return (
     <>
       <section className="relative -mt-px flex min-h-[560px] items-end">
