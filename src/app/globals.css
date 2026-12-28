@@ -645,36 +645,58 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   filter: drop-shadow(0 0 10px rgb(124 198 255 / 0.25));
 }
 
-/* ---------- About: animated line art in the step cards (StepArt.tsx) ---------- */
-.sa * { transform-box: view-box; }
-.sa .sa-spin { animation: sa-spin 4.5s linear infinite; }
-.sa .sa-spin-slow { animation: sa-spin 26s linear infinite; }
-.sa .sa-spin-rev { animation: sa-spin 18s linear infinite reverse; }
-@keyframes sa-spin { to { transform: rotate(360deg); } }
-.sa .sa-ripple { transform-origin: 100px 80px; animation: sa-ripple 3.6s ease-out infinite; opacity: 0; }
-.sa .sa-d1 { animation-delay: 0.9s; }
-.sa .sa-d2 { animation-delay: 1.8s; }
-.sa .sa-d3 { animation-delay: 2.7s; }
-@keyframes sa-ripple { 0% { transform: scale(0.15); opacity: 0.8; } 100% { transform: scale(1); opacity: 0; } }
-.sa .sa-blip { animation: sa-blip 3.6s ease-in-out infinite; opacity: 0.2; }
-@keyframes sa-blip { 0%, 100% { opacity: 0.15; } 12% { opacity: 1; } 40% { opacity: 0.35; } }
-.sa .sa-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: sa-draw 7s ease-in-out infinite; }
-@keyframes sa-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 35%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.sa .sa-ping { transform-box: fill-box; transform-origin: center; animation: sa-ping 2.8s ease-out infinite; opacity: 0; }
-@keyframes sa-ping { 0% { transform: scale(0.3); opacity: 0.9; } 70%, 100% { transform: scale(1.4); opacity: 0; } }
-.sa .sa-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: sa-bar 1.2s ease-in-out infinite alternate; }
-@keyframes sa-bar { 0% { transform: scaleY(0.18); } 100% { transform: scaleY(1); } }
-.sa .sa-wave { animation: sa-wave 3.2s linear infinite; }
-.sa .sa-slow { animation-duration: 5s; }
-@keyframes sa-wave { to { transform: translateX(var(--shift)); } }
-.sa .sa-pulse { stroke-dasharray: 0.22 0.78; animation: sa-pulse 2.4s linear infinite; }
-@keyframes sa-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* ---------- About: animated icons in the step cards (StepArt.tsx) ---------- */
+/* Each icon plays its move, holds ~3 s, then resets and loops. */
+.si * { transform-box: fill-box; transform-origin: center; }
+.si .si-piece { animation: si-piece 7s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes si-piece {
+  0% { transform: translate(14px, -14px) rotate(8deg); }
+  40%, 88% { transform: none; }
+  100% { transform: translate(14px, -14px) rotate(8deg); }
+}
+.si .si-glass { animation: si-glass 7s ease-in-out infinite; }
+@keyframes si-glass {
+  0% { transform: translate(-46px, 26px); }
+  18% { transform: translate(-30px, -6px); }
+  30% { transform: translate(-6px, 30px); }
+  42%, 88% { transform: none; }
+  100% { transform: translate(-46px, 26px); }
+}
+.si .si-sheet { transform-box: view-box; transform-origin: 44px 113px; animation: si-sheet 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes si-sheet { 0% { transform: scaleX(0.8); } 35%, 88% { transform: none; } 100% { transform: scaleX(0.8); } }
+.si .si-bulb-glow, .si .si-rays { animation: si-bulb 6.5s ease-in-out infinite; }
+@keyframes si-bulb {
+  0%, 8% { opacity: 0.08; }
+  16% { opacity: 1; }
+  24% { opacity: 0.55; }
+  32% { opacity: 1; }
+  42% { opacity: 0.65; }
+  52%, 86% { opacity: 0.95; }
+  100% { opacity: 0.08; }
+}
+.si .si-rays { transform-box: view-box; transform-origin: 105px 46px; }
+.si .si-bulb-glass { animation: si-glass-on 6.5s ease-in-out infinite; }
+@keyframes si-glass-on { 0%, 8% { opacity: 0.55; } 16%, 86% { opacity: 1; } 100% { opacity: 0.55; } }
+.si .si-plug { animation: si-plug 7s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes si-plug { 0% { transform: translateX(30px); } 30%, 88% { transform: none; } 100% { transform: translateX(30px); } }
+.si .si-check { animation: si-check 7s ease-out infinite; }
+@keyframes si-check {
+  0%, 30% { transform: scale(0); opacity: 0; }
+  38% { transform: scale(1.18); opacity: 1; }
+  44%, 88% { transform: scale(1); opacity: 1; }
+  96%, 100% { transform: scale(0); opacity: 0; }
+}
+.si .si-led { animation: si-led 1.3s ease-in-out infinite; }
+@keyframes si-led { 50% { opacity: 0.25; } }
+.si .si-arrows { transform-box: view-box; transform-origin: 100px 80px; animation: si-spin 7s linear infinite; }
+@keyframes si-spin { to { transform: rotate(360deg); } }
+.si .si-beat { stroke-dasharray: 0.32 1.4; animation: si-beat 5.5s linear infinite; }
+@keyframes si-beat { 0% { stroke-dashoffset: 0.32; } 42%, 100% { stroke-dashoffset: -1.05; } }
 /* Stop when off screen (set by StepCards) or when the visitor prefers less motion */
-.sa-paused .sa * { animation-play-state: paused !important; }
+.sa-paused .si * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
-  .sa * { animation: none !important; }
-  .sa .sa-ripple, .sa .sa-ping { opacity: 0; }
-  .sa .sa-blip { opacity: 0.8; }
+  .si * { animation: none !important; }
+  .si .si-beat { stroke-dasharray: none; }
 }
 
 /* ---------- Meeting-room planner blueprint (RoomBlueprint.tsx) ---------- */

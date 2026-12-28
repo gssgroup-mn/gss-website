@@ -292,7 +292,7 @@ export const solutionText: Record<SolutionKey, SolutionText> = {
         "With extensive experience collaborating with television broadcasters, production studios, film companies and media organisations across Mongolia, we have established ourselves as a trusted partner in delivering innovative and future-ready broadcast and film technology solutions.",
       ],
     },
-    brands: ["ARRI", "Ross Video", "Panasonic", "Blackmagic Design", "Fujifilm", "AJA", "Teradek", "Anton Bauer", "Sachtler", "Canare", "Libec", "Soliton", "Fortinge", "Dalet", "Datavideo", "HPE", "SmallHD", "mLogic", "Belden", "X-Pert", "Dynacore", "Konvision", "Tilta", "Hollyland"],
+    brands: ["ARRI", "Ross Video", "Panasonic", "Blackmagic Design", "Fujifilm", "AJA", "Teradek", "Sachtler", "Libec", "Soliton", "Fortinge", "Datavideo", "SmallHD", "X-Pert", "Hollyland"],
   },
   audio: {
     title: { mn: "Мэргэжлийн аудио шийдэл", en: "Professional audio" },
