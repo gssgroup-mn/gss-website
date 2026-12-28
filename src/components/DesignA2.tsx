@@ -13,7 +13,7 @@ import { Crumbs, FormPanel, Kicker, wrap } from "@/components/DesignA";
 const SOL: Record<SolutionKey, { name: string; group: string; path: string[]; img: string; img2: string }> = {
   broadcast: { name: "Broadcast and Film", group: "Pro AV", path: ["solutions", "proav", "broadcast-video-production"], img: "/photos/sol-broadcast.webp", img2: "/profile/project-06.jpg" },
   audio: { name: "Professional Audio Solutions", group: "Pro AV", path: ["solutions", "proav", "professional-audio"], img: "/photos/sol-audio.webp", img2: "/profile/project-18.jpg" },
-  display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/photos/hero-stage.webp", img2: "/profile/project-11.jpg" },
+  display: { name: "Visual Display Solutions", group: "Corporate", path: ["solutions", "corporate", "displays-led-projection"], img: "/profile/project-23-v2.jpg", img2: "/profile/project-11.jpg" },
   lighting: { name: "Professional Lighting Solutions", group: "Corporate", path: ["solutions", "corporate", "lighting"], img: "/photos/sol-lighting.webp", img2: "/profile/event-8-1-v2.jpg" },
   conference: { name: "Conference Room Solutions", group: "Corporate", path: ["solutions", "corporate", "conference-rooms"], img: "/profile/project-22.jpg", img2: "/profile/project-07.jpg" },
 };
