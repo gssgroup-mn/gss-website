@@ -305,7 +305,7 @@ export const solutionText: Record<SolutionKey, SolutionText> = {
         "With extensive experience collaborating with television broadcasters, production studios, film companies and media organisations across Mongolia, we have established ourselves as a trusted partner in delivering innovative and future-ready broadcast and film technology solutions.",
       ],
     },
-    brands: ["ARRI", "Ross Video", "Panasonic", "Blackmagic Design", "Fujifilm", "AJA", "Teradek", "Sachtler", "Libec", "Soliton", "Fortinge", "Datavideo", "SmallHD", "X-Pert", "Hollyland"],
+    brands: ["ARRI", "Ross Video", "Panasonic", "Blackmagic Design", "Fujifilm", "AJA", "Teradek", "Sachtler", "Libec", "Soliton", "Fortinge", "Datavideo", "SmallHD", "Hollyland"],
   },
   audio: {
     title: { mn: "Мэргэжлийн аудио шийдэл", en: "Professional audio" },
@@ -351,7 +351,7 @@ export const solutionText: Record<SolutionKey, SolutionText> = {
         "From concert stages and theatrical productions to television studios and film sets, we provide complete turnkey lighting solutions that combine cutting-edge technology, operational reliability and creative flexibility.",
       ],
     },
-    brands: ["Claypaky", "Aputure", "ITC"],
+    brands: ["Aputure", "ITC"],
   },
   conference: {
     title: { mn: "Хурлын танхимын шийдэл", en: "Conference room and PA" },
@@ -438,7 +438,7 @@ export const projects: Project[] = [
   { id: 17, name: { mn: "Телевизийн нэвтрүүлгийн тоног төхөөрөмж нийлүүлэх, суурилуулах", en: "Supply and installation of broadcast television equipment" }, customer: { mn: "Тэнгэр ТВ", en: "Tenger TV" }, year: 2022, place: UB, brands: ["Blackmagic Design", "Panasonic", "Midas", "Sennheiser"], category: "broadcast" },
   { id: 18, name: { mn: "Арга хэмжээний танхимын аудио, видео систем", en: "Event hall AV system" }, customer: { mn: "Достык ресторан", en: "Dostyk Restaurant" }, year: 2022, place: { mn: "Баян-Өлгий", en: "Bayan-Ölgii" }, brands: ["Turbosound", "Midas", "Sennheiser", "ITC"], category: "audio" },
   { id: 19, name: { mn: "Студийн систем, тоног төхөөрөмж нийлүүлэлт болон суурилуулалт", en: "Supply and installation of a broadcast system" }, customer: { mn: "Premier Sports Network", en: "Premier Sports Network" }, year: 2023, place: UB, brands: ["Ross Video", "AJA", "Blackmagic Design", "Panasonic", "Canare"], category: "broadcast" },
-  { id: 20, name: { mn: "Студийн камерын систем нийлүүлэх", en: "Supply of a broadcast camera system" }, customer: { mn: "TM телевиз", en: "TM Television" }, year: 2024, place: UB, brands: ["Blackmagic Design", "Fujifilm", "X-Pert", "YoloLiv"], category: "broadcast" },
+  { id: 20, name: { mn: "Студийн камерын систем нийлүүлэх", en: "Supply of a broadcast camera system" }, customer: { mn: "TM телевиз", en: "TM Television" }, year: 2024, place: UB, brands: ["Blackmagic Design", "Fujifilm", "YoloLiv"], category: "broadcast" },
   { id: 21, name: { mn: "(Hyper Converged) нэвтрүүлгийн систем", en: "Hyper-converged broadcast system" }, year: 2024, place: UB, brands: ["Ross Video", "Panasonic", "Blackmagic Design", "Midas"], category: "broadcast" },
   { id: 22, name: { mn: "Аудио хурлын систем", en: "Audio conference system" }, customer: { mn: "Дэлхийн банк", en: "World Bank" }, year: 2025, place: UB, brands: ["Taiden"], category: "conference" },
   { id: 23, name: { mn: "Дотор, гадна LED систем", en: "Indoor and outdoor LED system" }, customer: { mn: "Эко Кар Центр", en: "Eco Car" }, year: 2025, place: UB, brands: ["ITC"], category: "display" },

@@ -26,11 +26,9 @@ export const brandGroups: { title: Text; brands: Brand[] }[] = [
       { name: "Fortinge", site: "https://fortinge.com/", logo: "fortinge.png", ar: 7.48 },
       { name: "Dalet", site: "https://www.dalet.com/" },
       { name: "Datavideo", site: "https://datavideo.com/eu/", logo: "datavideo.png", ar: 4.88 },
-      { name: "HPE", site: "https://www.hpe.com/int/en/home.html", logo: "hpe.svg", ar: 3.5 },
       { name: "SmallHD", site: "https://smallhd.com/", logo: "smallhd.svg", ar: 6.3 },
       { name: "mLogic", site: "https://mlogic.com/", logo: "mlogic.png", ar: 2.06 },
       { name: "Belden", site: "https://www.belden.com/", logo: "belden.png", ar: 3.78 },
-      { name: "X-Pert", site: "https://x-pert.tv/" },
       { name: "Dynacore", site: "https://dynacore-battery.com/", logo: "dynacore.png", ar: 3.39 },
       { name: "Konvision", site: "https://www.konvision.com/", logo: "konvision.png", ar: 6.0 },
       { name: "Tilta", site: "https://tilta.com/", logo: "tilta.svg", ar: 5.93 },
@@ -66,7 +64,6 @@ export const brandGroups: { title: Text; brands: Brand[] }[] = [
   {
     title: { mn: "Гэрэлтүүлэг", en: "Lighting" },
     brands: [
-      { name: "Claypaky", site: "https://www.claypaky.it", logo: "claypaky.png", ar: 2.19 },
       { name: "Aputure", site: "https://www.aputure.com", logo: "aputure.svg", ar: 4.04 },
     ],
   },
