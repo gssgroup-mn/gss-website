@@ -695,3 +695,14 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
   .rb .rb-ripple { opacity: 0.35; }
 }
 
+/* ---------- Projector calculator blueprint (ProjectorBlueprint.tsx) ---------- */
+.pb .pb-flow { animation: pb-flow 1.6s linear infinite; }
+@keyframes pb-flow { to { stroke-dashoffset: -44; } }
+.pb .pb-axis { animation: pb-axis 1.1s linear infinite; }
+@keyframes pb-axis { to { stroke-dashoffset: -22; } }
+.pb .pb-breathe { animation: pb-breathe 2.8s ease-in-out infinite; }
+@keyframes pb-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pb .pb-flow, .pb .pb-axis, .pb .pb-breathe { animation: none; }
+}
+
