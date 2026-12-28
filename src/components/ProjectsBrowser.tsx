@@ -25,7 +25,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
     if (order.includes(h)) setCat(h);
   }, []);
 
-  const years = useMemo(() => [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a), []);
+  const years = useMemo(() => [...new Set(projects.flatMap((p) => (p.year ? [p.year] : [])))].sort((a, b) => b - a), []);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const p of projects) c[p.category] = (c[p.category] ?? 0) + 1;
@@ -33,7 +33,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
   }, []);
   const shown = projects
     .filter((p) => (cat === "all" || p.category === cat) && (year === "all" || p.year === year))
-    .sort((a, b) => b.year - a.year || a.id - b.id);
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.id - b.id);
 
   const chip = (active: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
@@ -87,7 +87,7 @@ export default function ProjectsBrowser({ lang }: { lang: Locale }) {
               />
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-sm text-steel">
-                  {p.year}, {p.place[lang]}
+                  {p.year ? `${p.year}, ` : ""}{p.place[lang]}
                 </p>
                 <h3 className="mt-1 text-lg font-bold text-ink">{p.customer?.[lang] ?? L.customerPending[lang]}</h3>
                 <p className="mt-1 text-steel">{p.name[lang]}</p>
