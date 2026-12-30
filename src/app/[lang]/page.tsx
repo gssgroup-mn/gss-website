@@ -31,9 +31,7 @@ const T = {
 } satisfies Record<string, unknown>;
 
 const NEWS: { img?: string; pos?: string; contain?: boolean; k: Text; title: Text; d: Text; href: string | string[] }[] = [
-  { img: "/products/m5-banner-1280.webp", pos: "78% 50%", k: { mn: "Шинэ бүтээгдэхүүн", en: "New product" }, title: { mn: "Sennheiser MOMENTUM 5 Wireless", en: "Sennheiser MOMENTUM 5 Wireless" }, d: { mn: "8 микрофонтой ANC, 57 цаг хүртэл, сольж болох батарей.", en: "8-mic ANC, up to 57 hours, replaceable battery." }, href: "https://globalstore.mn/t/audio/headphones" },
-  { img: "/products/bmd-switch-820-800.webp", contain: true, k: { mn: "Шинэ технологи", en: "New technology" }, title: { mn: "Blackmagic Ethernet Switch 820", en: "Blackmagic Ethernet Switch 820" }, d: { mn: "SMPTE-2110 IP видеоны 100G свитч.", en: "A 100G switch for SMPTE-2110 IP video." }, href: ["contact"] },
-  { img: "/profile/event-8-1-v2.jpg", pos: "50% 50%", k: { mn: "2025 · Арга хэмжээ", en: "2025 · Event" }, title: { mn: "Playtime 2025", en: "Playtime 2025" }, d: { mn: "GSS-ийн тайз, дуу, гэрлийн шийдэл.", en: "Stage, sound and lighting by GSS." }, href: ["news"] },
+  { img: "/products/m5-banner-1280.webp", pos: "55% 50%", k: { mn: "Шинэ бүтээгдэхүүн", en: "New product" }, title: { mn: "Sennheiser MOMENTUM 5 Wireless", en: "Sennheiser MOMENTUM 5 Wireless" }, d: { mn: "8 микрофонтой ANC, 57 цаг хүртэл, сольж болох батарей.", en: "8-mic ANC, up to 57 hours, replaceable battery." }, href: "https://globalstore.mn/t/audio/headphones" },
   { img: "/photos/news-gss10.webp", pos: "50% 50%", k: { mn: "2025", en: "2025" }, title: { mn: "GSS 10 жилийн ой", en: "GSS turns 10" }, d: { mn: "Мэргэжлийн дуу, дүрсний салбарт 10 жил.", en: "Ten years in professional audio-visual." }, href: ["about"] },
 ];
 
@@ -77,15 +75,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       {/* News */}
       <section className={`${wrap} pt-24`}>
         <Head title={T.newsH} more={{ label: T.allNews, to: ["news"] }} lang={lang} />
-        <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:gap-6">
           {NEWS.map((x) => {
             const inner = (
               <>
                 {x.img ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={basePath + x.img} alt="" loading="lazy" className={`block aspect-[4/3] w-full ${x.contain ? "bg-[#eef1f4] object-contain px-5 mix-blend-normal" : "bg-[#0c1016] object-cover"}`} style={{ objectPosition: x.pos }} />
+                  <img src={basePath + x.img} alt="" loading="lazy" className={`block aspect-[2/1] w-full ${x.contain ? "bg-[#eef1f4] object-contain px-5 mix-blend-normal" : "bg-[#0c1016] object-cover"}`} style={{ objectPosition: x.pos }} />
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center bg-[linear-gradient(135deg,#0077b6,#062c4a)]">
+                  <div className="flex aspect-[2/1] items-center justify-center bg-[linear-gradient(135deg,#0077b6,#062c4a)]">
                     <span className="font-display text-[75px] font-semibold tracking-tight text-white">10</span>
                   </div>
                 )}
