@@ -458,6 +458,7 @@ export const events = [
   { id: 6, title: "Culture and Arts Expo", year: 2024 },
   { id: 7, title: "Sennheiser technical seminar", year: 2024 },
   { id: 8, title: "Playtime", year: 2025 },
+  { id: 9, title: "COP17 | Blue Zone – Action Dome", year: 2026 },
 ];
 
 // Photos replaced after launch get a new file name, so browsers and the CDN don't keep showing the old one.
