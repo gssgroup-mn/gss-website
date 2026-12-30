@@ -731,3 +731,44 @@ main:has(.sh-showcase) + footer { margin-top: 0; }
 /* About history row: sideways scroller without a visible scrollbar (arrows and the progress bar show position) */
 .hr-row { scrollbar-width: none; }
 .hr-row::-webkit-scrollbar { display: none; }
+
+/* Home page tool-card art (ToolAnim.tsx): one 4.5 s clock for all three, no hover needed */
+.ta * { animation-duration: 4.5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45,0,.25,1); animation-fill-mode: both; }
+.ta .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ta .ln.fl { fill-opacity: 0; }
+.ta .pop, .ta .glow { transform-box: fill-box; transform-origin: center; }
+.ta .cone { transform-box: view-box; transform-origin: 32px 16px; }
+.ta .beam { transform-box: view-box; transform-origin: 30px 36px; }
+.sa-paused .ta * { animation-play-state: paused !important; }
+@keyframes ta-dA{0%,0%{stroke-dashoffset:1;opacity:1} 20%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-dB{0%,6%{stroke-dashoffset:1;opacity:1} 24%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-dC{0%,10%{stroke-dashoffset:1;opacity:1} 26%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-p0{0%,26%{opacity:0;transform:scale(.3)} 31%{opacity:1;transform:scale(1.12)} 34%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-p1{0%,30%{opacity:0;transform:scale(.3)} 35%{opacity:1;transform:scale(1.12)} 38%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-p2{0%,34%{opacity:0;transform:scale(.3)} 39%{opacity:1;transform:scale(1.12)} 42%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-p3{0%,38%{opacity:0;transform:scale(.3)} 43%{opacity:1;transform:scale(1.12)} 46%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-p4{0%,42%{opacity:0;transform:scale(.3)} 47%{opacity:1;transform:scale(1.12)} 50%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-p5{0%,46%{opacity:0;transform:scale(.3)} 51%{opacity:1;transform:scale(1.12)} 54%{opacity:1;transform:scale(1)} 88%{opacity:1;transform:scale(1)} 96%,100%{opacity:0;transform:scale(1)}}
+@keyframes ta-m1{0%,52%{stroke-dashoffset:1;opacity:1} 66%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-m2{0%,62%{stroke-dashoffset:1;opacity:1} 72%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-m3{0%,60%{stroke-dashoffset:1;opacity:1} 70%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-c0{0%,26%{stroke-dashoffset:1;opacity:1} 34%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-f0{0%,32%{fill-opacity:0;opacity:1} 38%{fill-opacity:1;opacity:1} 88%{opacity:1;fill-opacity:1} 96%,100%{opacity:0;fill-opacity:1}}
+@keyframes ta-c1{0%,30%{stroke-dashoffset:1;opacity:1} 38%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-f1{0%,36%{fill-opacity:0;opacity:1} 42%{fill-opacity:1;opacity:1} 88%{opacity:1;fill-opacity:1} 96%,100%{opacity:0;fill-opacity:1}}
+@keyframes ta-c2{0%,34%{stroke-dashoffset:1;opacity:1} 42%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-f2{0%,40%{fill-opacity:0;opacity:1} 46%{fill-opacity:1;opacity:1} 88%{opacity:1;fill-opacity:1} 96%,100%{opacity:0;fill-opacity:1}}
+@keyframes ta-c3{0%,38%{stroke-dashoffset:1;opacity:1} 46%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-f3{0%,44%{fill-opacity:0;opacity:1} 50%{fill-opacity:1;opacity:1} 88%{opacity:1;fill-opacity:1} 96%,100%{opacity:0;fill-opacity:1}}
+@keyframes ta-c4{0%,42%{stroke-dashoffset:1;opacity:1} 50%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-f4{0%,48%{fill-opacity:0;opacity:1} 54%{fill-opacity:1;opacity:1} 88%{opacity:1;fill-opacity:1} 96%,100%{opacity:0;fill-opacity:1}}
+@keyframes ta-cone{0%,52%{opacity:0;transform:scale(0)} 55%{opacity:1} 72%{opacity:1;transform:none} 88%{opacity:1;transform:none} 96%,100%{opacity:0;transform:none}}
+@keyframes ta-beam{0%,28%{opacity:0;transform:scaleX(0)} 31%{opacity:1} 50%{opacity:1;transform:none} 88%{opacity:1;transform:none} 96%,100%{opacity:0;transform:none}}
+@keyframes ta-glow{0%,28%{opacity:0} 32%{opacity:1} 40%{opacity:.35} 48%{opacity:1} 88%{opacity:1;} 96%,100%{opacity:0;}}
+@keyframes ta-t1{0%,54%{stroke-dashoffset:1;opacity:1} 72%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ta-t2{0%,66%{stroke-dashoffset:1;opacity:1} 76%{stroke-dashoffset:0;opacity:1} 88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0;stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce) {
+  .ta * { animation: none !important; }
+  .ta .ln { stroke-dashoffset: 0; }
+  .ta .ln.fl { fill-opacity: 1; }
+}

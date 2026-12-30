@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { soonLabel, tools } from "@/content/tools";
-import ToolIcon from "@/components/ToolIcon";
+import ToolAnim from "@/components/ToolAnim";
 import { BrandLogo } from "@/components/BrandLogo";
 import Marquee from "@/components/Marquee";
 import { company, type Locale, type Text } from "@/content/site";
@@ -210,9 +210,13 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             <RevealItem key={x.slug}>
             <Link href={href(lang, [x.slug])} className="group relative block rounded-[14px] border border-line bg-surface p-7 transition-colors hover:border-white/25">
               {!x.ready && (
-                <span className="absolute right-5 top-5 rounded-full border border-white/15 px-2.5 py-1 text-[12px] font-medium text-steel">{t(soonLabel, lang)}</span>
+                <span className="absolute right-9 top-9 z-10 rounded-full bg-[#0f172a]/85 px-2.5 py-1 text-[12px] font-medium text-white">{t(soonLabel, lang)}</span>
               )}
-              <ToolIcon icon={x.icon} size="lg" />
+              <div className="mb-1 grid aspect-[16/10] place-items-center rounded-[10px] border border-white/10 bg-[#f8fafc] bg-[linear-gradient(#e8edf3_1px,transparent_1px),linear-gradient(90deg,#e8edf3_1px,transparent_1px)] bg-[length:16px_16px]">
+                <div className="h-[78%] aspect-square">
+                  <ToolAnim icon={x.icon} />
+                </div>
+              </div>
               <h3 className="mt-4 text-[21px] font-semibold">{t(x.title, lang)}</h3>
               <p className="mt-1.5 text-[15px] text-steel">{t(x.desc, lang)}</p>
             </Link>
