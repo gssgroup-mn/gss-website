@@ -2,6 +2,7 @@ import Link from "next/link";
 import { soonLabel, tools } from "@/content/tools";
 import ToolIcon from "@/components/ToolIcon";
 import { BrandLogo } from "@/components/BrandLogo";
+import Marquee from "@/components/Marquee";
 import { company, type Locale, type Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { contact, projects, projectYears, projectImage } from "@/content/profile";
@@ -173,19 +174,17 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       <section className={`${wrap} pt-20`}>
         <Reveal>
         <p className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em] text-steel">{t(T.clientsH, lang)}</p>
-        <div className="brand-marquee">
-          <div className="brand-marquee-track" style={{ animationDuration: "40s" }}>
-            {[0, 1].map((c) => (
-              <ul key={c} aria-hidden={c === 1 ? true : undefined} className="flex shrink-0 items-center">
-                {CLIENTS.map((x) => (
-                  <li key={x.en} className="whitespace-nowrap border-l border-white/10 px-7 font-display text-[22px] font-semibold text-[#c9d1da]">
-                    {t(x, lang)}
-                  </li>
-                ))}
-              </ul>
+        <Marquee seconds={40} copy={CLIENTS.map((x) => (
+              <li key={x.en} className="whitespace-nowrap border-l border-white/10 px-7 font-display text-[22px] font-semibold text-[#c9d1da]">
+                {t(x, lang)}
+              </li>
+            ))}>
+          {CLIENTS.map((x) => (
+              <li key={x.en} className="whitespace-nowrap border-l border-white/10 px-7 font-display text-[22px] font-semibold text-[#c9d1da]">
+                {t(x, lang)}
+              </li>
             ))}
-          </div>
-        </div>
+        </Marquee>
         </Reveal>
       </section>
       <section className={`${wrap} pt-12`}>
@@ -261,18 +260,16 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
 function BrandMarquee() {
   return (
-    <div className="brand-marquee">
-      <div className="brand-marquee-track" style={{ animationDuration: "90s" }}>
-        {[0, 1].map((c) => (
-          <ul key={c} aria-hidden={c === 1 ? true : undefined} className="flex shrink-0 items-center">
-            {brands.map((b) => (
-              <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
-                <BrandLogo b={b} size="strip" decorative={c === 1} />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
+    <Marquee seconds={90} copy={brands.map((b) => (
+        <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
+          <BrandLogo b={b} size="strip" decorative={true} />
+        </li>
+      ))}>
+      {brands.map((b) => (
+        <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
+          <BrandLogo b={b} size="strip" decorative={false} />
+        </li>
+      ))}
+    </Marquee>
   );
 }

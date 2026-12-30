@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import Marquee from "@/components/Marquee";
 import type { Locale, Text } from "@/content/site";
 import { basePath, href, t } from "@/lib/i18n";
 import { approach, approachLead, companyIntro, mission, solutionText, vision, type SolutionKey } from "@/content/profile";
@@ -60,19 +61,17 @@ export function FormPanel({ lang, title, lead }: { lang: Locale; title: Text; le
 const allBrands = brandGroups.flatMap((g) => g.brands);
 export function BrandMarquee() {
   return (
-    <div className="brand-marquee">
-      <div className="brand-marquee-track" style={{ animationDuration: "90s" }}>
-        {[0, 1].map((c) => (
-          <ul key={c} aria-hidden={c === 1 ? true : undefined} className="flex shrink-0 items-center">
-            {allBrands.map((b) => (
-              <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
-                <BrandLogo b={b} size="strip" decorative={c === 1} />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
+    <Marquee seconds={90} copy={allBrands.map((b) => (
+        <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
+          <BrandLogo b={b} size="strip" decorative={true} />
+        </li>
+      ))}>
+      {allBrands.map((b) => (
+        <li key={b.name} className="flex h-16 items-center border-l border-white/10 px-8">
+          <BrandLogo b={b} size="strip" decorative={false} />
+        </li>
+      ))}
+    </Marquee>
   );
 }
 
